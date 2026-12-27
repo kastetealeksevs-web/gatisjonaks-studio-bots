@@ -59,7 +59,7 @@ export default {
       const msg = update.message;
       if (!msg?.text || !msg.chat?.id) return new Response("OK");
       const chatId = String(msg.chat.id);
-      if (env.ALLOWED_CHAT_ID && chatId !== env.ALLOWED_CHAT_ID) return new Response("OK");
+      if (!env.ALLOWED_CHAT_ID || chatId !== env.ALLOWED_CHAT_ID) return new Response("OK");
       let reply;
       try {
         reply = await handleCommand(msg.text, env);
