@@ -42,6 +42,21 @@ async function handleCommand(text, env) {
       `• ${x.name}: ${x.conclusion || x.status} (${new Date(x.updated_at).toLocaleString("en-IE", { timeZone: "Europe/Dublin" })})`
     ).join("\n");
   }
+  if (command === "/kanali") {
+    return "Mūsu kanāli:\n• Gatisjonak Music\n• Gatisjonaks Fun\n• Gatisjonaks Kid\n• Gatisjonaks Mechanic";
+  }
+  if (command === "/dziesma") {
+    const raw = text.trim().replace(/^\\/dziesma(?:@\\S+)?\\s*/i, "");
+    const parts = raw.split("|").map(x => x.trim());
+    const title = parts[0] || "";
+    const hook = parts.slice(1).join(" | ").slice(0, 300);
+    if (!title) return "Lieto šādi:\n/dziesma Dziesmas nosaukums | spēcīgākā dziesmas rinda";
+    await github(env, `/repos/${OWNER}/${REPO}/actions/workflows/music-campaign.yml/dispatches`, "POST", {
+      ref: "main",
+      inputs: { song_title: title.slice(0, 120), hook_line: hook }
+    });
+    return `Pieņemts! 🎵 Sagatavoju kampaņas komplektu dziesmai: ${title.slice(0, 120)}. Kad GitHub pabeigs darbu, rezultāts būs repo mapē output/music_campaign.md. Šobrīd tiek ģenerēts kampaņas teksts, nevis video.`;
+  }
   if (["/turpinat", "/turpināt"].includes(command)) {
     await github(env, `/repos/${OWNER}/${REPO}/actions/workflows/continue.yml/dispatches`, "POST", { ref: "main" });
     return "Komanda pieņemta. GitHub palaida darba ciklu. Ziņošu par rezultātu, ja paziņojumu kanāls ir konfigurēts.";
