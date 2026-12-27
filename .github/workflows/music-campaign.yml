@@ -31,8 +31,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Generate campaign brief
+        env:
+          SONG_TITLE: ${{ inputs.song_title }}
+          HOOK_LINE: ${{ inputs.hook_line }}
         run: |
-          python scripts/create_music_campaign.py --title "${{ inputs.song_title }}" --hook "${{ inputs.hook_line }}"
+          python scripts/create_music_campaign.py --title "$SONG_TITLE" --hook "$HOOK_LINE"
       - name: Save campaign brief
         run: |
           git config user.name "gatisjonaks-studio-bot"
