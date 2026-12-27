@@ -118,11 +118,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Gatisjonaks Studio workflow bots")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("audit")
+    sub.add_parser("team", help="Show the 13-module team and verified implementation status")
     p = sub.add_parser("package"); p.add_argument("--id", required=True)
     m = sub.add_parser("media"); m.add_argument("--path", required=True)
     a = sub.add_parser("analytics"); a.add_argument("--csv", required=True)
     args = parser.parse_args()
     if args.command == "audit": return audit()
+    if args.command == "team":
+        from studio_bots.team import print_team_status
+        return print_team_status()
     if args.command == "package": return package(args.id)
     if args.command == "media": return media(args.path)
     if args.command == "analytics": return analytics(args.csv)
