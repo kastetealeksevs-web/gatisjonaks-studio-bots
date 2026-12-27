@@ -32,7 +32,7 @@ async function github(env, path, method = "GET", body) {
 async function handleCommand(text, env) {
   const command = text.trim().split(/\s+/)[0].split("@")[0].toLowerCase();
   if (["/start", "/help"].includes(command)) {
-    return "Gatisjonaks Studio vadība 🎵\n/status - pēdējās pārbaudes\n/dziesma Nosaukums | spēcīgākā rinda - izveidot dziesmas kampaņas komplektu\n/kanali - mūsu četri kanāli\n/turpinat - palaist nākamo drošo darba ciklu\n/palidziba - komandas";
+    return "Gatisjonaks Studio vadība 🎵\n/status - pēdējās pārbaudes\n/boti - visu 13 moduļu statuss\n/dziesma Nosaukums | spēcīgākā rinda - izveidot dziesmas kampaņas komplektu\n/kanali - mūsu četri kanāli\n/turpinat - palaist nākamo drošo darba ciklu\n/palidziba - komandas";
   }
   if (command === "/status") {
     const data = await github(env, `/repos/${OWNER}/${REPO}/actions/runs?per_page=8`);
@@ -42,7 +42,7 @@ async function handleCommand(text, env) {
       `• ${x.name}: ${x.conclusion || x.status} (${new Date(x.updated_at).toLocaleString("en-IE", { timeZone: "Europe/Dublin" })})`
     ).join("\n");
   }
-  if (command === "/kanali") {
+  if (command === "/boti") {\n    return "BOTU KOMANDA: 13 moduļi\\n\\n✅ Darbojas: Telegram Control Bot (komandas un webhook).\\n🟡 Daļēji: Studio Manager, Views, Content, Video QA, Voice, Analytics, Quality.\\n⚪ Vēl jāuzbūvē: Growth, Trend, Competitor, Publishing un Monetization.\\n\\nPiezīme: daļēji nozīmē, ka ir tikai daļa funkciju. Visi 13 vēl nav autonomi.";\n  }\n  if (command === "/kanali") {
     return "Mūsu kanāli:\n• Gatisjonak Music\n• Gatisjonaks Fun\n• Gatisjonaks Kid\n• Gatisjonaks Mechanic";
   }
   if (command === "/dziesma") {
