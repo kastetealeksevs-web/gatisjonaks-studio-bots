@@ -3,15 +3,15 @@ from __future__ import annotations
 BOTS = [
     ("Studio Manager", "Coordinates the work queue and checks", "partial", "Daily audit and controlled continuation workflows exist; no autonomous decision engine."),
     ("Views", "Reads real platform performance and retention", "partial", "CSV totals and engagement rate work; live platform APIs and retention are not connected."),
-    ("Growth", "Turns performance findings into organic growth experiments", "planned", "No experiment engine or platform execution yet."),
-    ("Trend", "Collects and scores current trends", "planned", "No live trend data source connected."),
-    ("Competitor", "Tracks public competitor content and patterns", "planned", "No collection or comparison pipeline yet."),
+    ("Growth", "Plans measurable organic growth experiments", "partial", "Weekly experiment briefs are generated; automatic optimization and execution are not connected."),
+    ("Trend", "Reviews dated trend observations", "partial", "Structured trend intake and weekly reporting exist; no live trend feed is connected."),
+    ("Competitor", "Reviews public competitor observations", "partial", "Structured competitor intake and weekly reporting exist; no automatic scraping is connected."),
     ("Content", "Creates briefs, captions and publishing metadata", "partial", "Music campaign pack and metadata package exist; full AI content pipeline is not connected."),
     ("Video", "Builds and validates video assets", "partial", "Media file validation exists; automated premium video rendering is not implemented."),
     ("Voice", "Generates narration from a local Piper model", "partial", "A Piper wrapper exists; CLI integration and model/runtime verification remain."),
-    ("Publishing", "Publishes through approved official platform APIs", "planned", "Publishing is deliberately disabled; official API permissions are not connected."),
+    ("Publishing", "Checks publication readiness and approval gates", "partial", "Approval checklist exists; platform publishing is disabled until official API permissions and human approval."),
     ("Analytics", "Aggregates and reports performance data", "partial", "CSV aggregation exists; automated platform ingestion and dashboards remain."),
-    ("Monetization", "Tracks eligible revenue and opportunities", "planned", "No platform revenue connections or financial ledger."),
+    ("Monetization", "Tracks revenue and costs", "partial", "EUR ledger and net-revenue summary exist; platform revenue feeds are not connected."),
     ("Quality", "Checks assets and workflow rules", "partial", "Queue checks and basic media validation exist; premium visual/audio QA is not automated."),
     ("Telegram Control", "Accepts commands and reports workflow status", "working", "Telegram webhook and command menu respond; commands dispatch limited GitHub workflows.")
 ]
