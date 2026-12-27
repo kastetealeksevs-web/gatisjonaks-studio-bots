@@ -15,5 +15,18 @@ class StudioConfigTests(unittest.TestCase):
         ids = [item["id"] for item in data["items"]]
         self.assertEqual(len(ids), len(set(ids)))
 
+class BotTeamTests(unittest.TestCase):
+    def test_thirteen_modules_are_registered(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "src"))
+        from studio_bots.team import BOTS
+        self.assertEqual(len(BOTS), 13)
+
+    def test_bot_statuses_are_explicit(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "src"))
+        from studio_bots.team import BOTS
+        self.assertTrue(all(bot[2] in {"working", "partial", "planned"} for bot in BOTS))
+
 if __name__ == "__main__":
     unittest.main()
