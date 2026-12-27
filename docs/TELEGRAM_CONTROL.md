@@ -1,5 +1,7 @@
 # Telegram control bot
 
+Deployed Worker endpoint: `https://gatisjonaks-studio-telegram.cgug-casino.workers.dev/`
+
 This is a Cloudflare Worker webhook. It does not run on the phone and uses Telegram's official Bot API.
 
 ## Commands
