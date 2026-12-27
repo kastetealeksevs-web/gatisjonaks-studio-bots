@@ -43,3 +43,23 @@ Rediģē `data/content_queue.json`. Katram ierakstam vajag `id`, `channel`, `tit
 - Gatisjonaks Mechanic
 
 Budžets: 0 €. Neievieto repozitorijā paroles, tokenus vai privātus video failus.
+
+## Operations, growth and finance workflows
+
+Run a weekly operations brief:
+
+```bash
+python -m studio_bots.cli ops-report
+```
+
+The brief combines the four-channel queue with user-supplied trend observations, competitor observations and measurable growth experiments. It does not claim to scrape platforms or discover live trends automatically. Add dated, sourced observations to `data/market_signals.json`.
+
+Track actual income and costs:
+
+```bash
+python -m studio_bots.cli revenue
+```
+
+Record verified amounts in `data/revenue.csv`. The report calculates income, costs and net result. No revenue is assumed.
+
+The publication gate stays manual. The system can prepare and audit a publication package, but it does not post without official platform API access and explicit human approval. The project remains €0-budget; no paid services are enabled.
