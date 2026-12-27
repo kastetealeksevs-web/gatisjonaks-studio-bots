@@ -22,6 +22,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run project audit
+        env:
+          PYTHONPATH: src
         run: python -m studio_bots.cli audit
       - name: Run tests
         env:
