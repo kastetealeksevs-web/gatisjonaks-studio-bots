@@ -46,8 +46,11 @@ async function handleCommand(text, env) {
     await github(env, `/repos/${OWNER}/${REPO}/actions/workflows/weekly-operations.yml/dispatches`, "POST", { ref: "main" });
     return "Nedēļas biznesa atskaite palaista. 📊 Rezultāts būs GitHub Actions artefaktos: weekly-operations-brief.";
   }
-  if (command === "/boti") {\n    return "BOTU KOMANDA: 13 moduļi\\n\\n✅ Darbojas: Telegram Control Bot (komandas un webhook).\\n🟡 Daļēji: Studio Manager, Views, Content, Video QA, Voice, Analytics, Quality.\\n⚪ Vēl jāuzbūvē: Growth, Trend, Competitor, Publishing un Monetization.\\n\\nPiezīme: daļēji nozīmē, ka ir tikai daļa funkciju. Visi 13 vēl nav autonomi.";\n  }\n  if (command === "/kanali") {
-    return "Mūsu kanāli:\n• Gatisjonak Music\n• Gatisjonaks Fun\n• Gatisjonaks Kid\n• Gatisjonaks Mechanic";
+  if (command === "/boti") {
+    return "BOTU KOMANDA: 13 moduļi\\n\\n✅ Darbojas: Telegram Control Bot (komandas un webhook).\\n🟡 Daļēji: Studio Manager, Views, Growth, Trend, Competitor, Content, Video, Voice, Publishing, Analytics, Monetization un Quality.\\n\\nDaļēji nozīmē, ka ir izveidotas atsevišķas funkcijas, nevis pilnīgi autonomi boti.";
+  }
+  if (command === "/kanali") {
+    return "Mūsu kanāli:\\n• Gatisjonak Music\\n• Gatisjonaks Fun\\n• Gatisjonaks Kid\\n• Gatisjonaks Mechanic";
   }
   if (command === "/dziesma") {
     const raw = text.trim().slice(command.length).trim();
