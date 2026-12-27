@@ -42,7 +42,11 @@ async function handleCommand(text, env) {
       `• ${x.name}: ${x.conclusion || x.status} (${new Date(x.updated_at).toLocaleString("en-IE", { timeZone: "Europe/Dublin" })})`
     ).join("\n");
   }
-  if (command === "/atskaite") {\n    await github(env, `/repos/${OWNER}/${REPO}/actions/workflows/weekly-operations.yml/dispatches`, "POST", { ref: "main" });\n    return "Nedēļas biznesa atskaite palaista. 📊 Rezultāts būs GitHub Actions artefaktos: weekly-operations-brief.";\n  }\n  if (command === "/boti") {\n    return "BOTU KOMANDA: 13 moduļi\\n\\n✅ Darbojas: Telegram Control Bot (komandas un webhook).\\n🟡 Daļēji: Studio Manager, Views, Content, Video QA, Voice, Analytics, Quality.\\n⚪ Vēl jāuzbūvē: Growth, Trend, Competitor, Publishing un Monetization.\\n\\nPiezīme: daļēji nozīmē, ka ir tikai daļa funkciju. Visi 13 vēl nav autonomi.";\n  }\n  if (command === "/kanali") {
+  if (command === "/atskaite") {
+    await github(env, `/repos/${OWNER}/${REPO}/actions/workflows/weekly-operations.yml/dispatches`, "POST", { ref: "main" });
+    return "Nedēļas biznesa atskaite palaista. 📊 Rezultāts būs GitHub Actions artefaktos: weekly-operations-brief.";
+  }
+  if (command === "/boti") {\n    return "BOTU KOMANDA: 13 moduļi\\n\\n✅ Darbojas: Telegram Control Bot (komandas un webhook).\\n🟡 Daļēji: Studio Manager, Views, Content, Video QA, Voice, Analytics, Quality.\\n⚪ Vēl jāuzbūvē: Growth, Trend, Competitor, Publishing un Monetization.\\n\\nPiezīme: daļēji nozīmē, ka ir tikai daļa funkciju. Visi 13 vēl nav autonomi.";\n  }\n  if (command === "/kanali") {
     return "Mūsu kanāli:\n• Gatisjonak Music\n• Gatisjonaks Fun\n• Gatisjonaks Kid\n• Gatisjonaks Mechanic";
   }
   if (command === "/dziesma") {
