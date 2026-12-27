@@ -9,6 +9,11 @@ Bezmaksas Python rīku komplekts četru kanālu satura darba plūsmai: Music, Fu
 - **Metadata bot** no satura rindas izveido publicēšanas pakotni Markdown formātā.
 - **Analytics bot** apkopo no platformām eksportētu CSV statistiku, aprēķina skatījumu un iesaistes rādītājus.
 - **Scheduler bot** palaiž ikdienas auditu GitHub Actions vidē un saglabā atskaiti kā artefaktu.
+- **Botu komandas reģistrs** parāda visu 13 moduļu pārbaudīto statusu ar `python -m studio_bots.cli team`.
+
+## Botu komandas statusa nozīme
+
+`working` nozīmē pārbaudītu darbību, `partial` nozīmē daļēji ieviestas funkcijas, bet `planned` nozīmē, ka modulis vēl nav uzbūvēts. Reģistrs ir caurspīdīgs progresa panelis, nevis apgalvojums, ka visi 13 boti jau darbojas autonomi.
 
 ## Svarīgi ierobežojumi
 
@@ -18,6 +23,7 @@ Bezmaksas Python rīku komplekts četru kanālu satura darba plūsmai: Music, Fu
 
 ```bash
 python -m studio_bots.cli audit
+python -m studio_bots.cli team
 python -m studio_bots.cli package --id fun-angel-ep01
 python -m studio_bots.cli media --path media/episode.mp4
 python -m studio_bots.cli analytics --csv data/analytics.csv
