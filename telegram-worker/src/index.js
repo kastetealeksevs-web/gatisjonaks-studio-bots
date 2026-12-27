@@ -32,7 +32,7 @@ async function github(env, path, method = "GET", body) {
 async function handleCommand(text, env) {
   const command = text.trim().split(/\s+/)[0].split("@")[0].toLowerCase();
   if (["/start", "/help"].includes(command)) {
-    return "Gatisjonaks Studio vadība\n/status - pēdējās pārbaudes\n/turpinat - palaist nākamo drošo darba ciklu\n/palidziba - komandas";
+    return "Gatisjonaks Studio vadība 🎵\n/status - pēdējās pārbaudes\n/dziesma Nosaukums | spēcīgākā rinda - izveidot dziesmas kampaņas komplektu\n/kanali - mūsu četri kanāli\n/turpinat - palaist nākamo drošo darba ciklu\n/palidziba - komandas";
   }
   if (command === "/status") {
     const data = await github(env, `/repos/${OWNER}/${REPO}/actions/runs?per_page=8`);
