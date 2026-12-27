@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "fun-angel-ep01",
+      "channel": "Gatisjonaks Fun",
+      "series": "Eņģeļi bija aizņemti",
+      "title": "Eņģeļi bija aizņemti | 1. sērija",
+      "language": "lv",
+      "status": "published",
+      "caption": "Rūdis, Buksis un Lucis. Trīs tēli, viens piedzīvojums un pamatīgs haoss.",
+      "hashtags": ["EņģeļiBijaAizņemti", "Animation", "Cartoon", "GatisjonaksFun"],
+      "asset_path": "",
+      "publish_approved": true,
+      "published_platforms": ["TikTok"],
+      "verification_note": "Publicēšanu TikTok apstiprinājis lietotājs 2026-12-27."
+    }
+  ]
+}

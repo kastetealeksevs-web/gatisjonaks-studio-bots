@@ -1,2 +1,39 @@
-# gatisjonaks-studio-bots
-Free Python automation toolkit for Gatisjonaks Studio's four content channels
+# Gatisjonaks Studio Bots
+
+Bezmaksas Python rīku komplekts četru kanālu satura darba plūsmai: Music, Fun, Kid un Mechanic.
+
+## Ko šie boti dara
+
+- **Planner/Audit bot** pārbauda satura rindas laukus, kanālu nosaukumus, termiņus un publicēšanas apstiprinājumus.
+- **Production QA bot** pārbauda, vai norādītie video faili eksistē, vai nav tukši, un vai pieejams `ffprobe`, pārbauda to tehnisko informāciju.
+- **Metadata bot** no satura rindas izveido publicēšanas pakotni Markdown formātā.
+- **Analytics bot** apkopo no platformām eksportētu CSV statistiku, aprēķina skatījumu un iesaistes rādītājus.
+- **Scheduler bot** palaiž ikdienas auditu GitHub Actions vidē un saglabā atskaiti kā artefaktu.
+
+## Svarīgi ierobežojumi
+
+Šī sistēma pati nerada premium 3D video un tai nav bezmaksas universāla LLM API. Idejas un scenārijus sagatavo esošie ChatGPT darba procesi/automatizācijas; šis Python slānis tos strukturē, pārbauda un sagatavo. Publicēšana ir drošības režīmā: kods neko nepublicē un neprasa platformu paroles vai API atslēgas. Platformu publicēšanas integrācijas pievienojamas tikai pēc oficiālo API atļauju un bezmaksas kvotu pārbaudes.
+
+## Ātra palaišana
+
+```bash
+python -m studio_bots.cli audit
+python -m studio_bots.cli package --id fun-angel-ep01
+python -m studio_bots.cli media --path media/episode.mp4
+python -m studio_bots.cli analytics --csv data/analytics.csv
+```
+
+Python 3.11+, tikai standarta bibliotēka. `ffprobe` nav obligāts, bet dod detalizētāku video pārbaudi.
+
+## Satura rindas rediģēšana
+
+Rediģē `data/content_queue.json`. Katram ierakstam vajag `id`, `channel`, `title`, `language`, `status`, `caption`, `hashtags`, `asset_path`, `publish_approved`. Statusi: `idea`, `script_ready`, `asset_ready`, `qa_passed`, `ready_to_publish`, `published`. `published` drīkst iestatīt tikai pēc faktiskas platformas pārbaudes.
+
+## Kanāli
+
+- Gatisjonak Music
+- Gatisjonaks Fun
+- Gatisjonaks Kid
+- Gatisjonaks Mechanic
+
+Budžets: 0 €. Neievieto repozitorijā paroles, tokenus vai privātus video failus.

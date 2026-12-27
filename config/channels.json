@@ -1,0 +1,11 @@
+{
+  "channels": [
+    "Gatisjonak Music",
+    "Gatisjonaks Fun",
+    "Gatisjonaks Kid",
+    "Gatisjonaks Mechanic"
+  ],
+  "languages": ["lv", "ru", "en"],
+  "budget_eur": 0,
+  "auto_publish": false
+}
