@@ -122,6 +122,8 @@ def main() -> int:
     p = sub.add_parser("package"); p.add_argument("--id", required=True)
     m = sub.add_parser("media"); m.add_argument("--path", required=True)
     a = sub.add_parser("analytics"); a.add_argument("--csv", required=True)
+    sub.add_parser("ops-report", help="Build weekly growth, trend, competitor and publishing brief")
+    sub.add_parser("revenue", help="Summarize the revenue and cost ledger")
     args = parser.parse_args()
     if args.command == "audit": return audit()
     if args.command == "team":
@@ -130,6 +132,12 @@ def main() -> int:
     if args.command == "package": return package(args.id)
     if args.command == "media": return media(args.path)
     if args.command == "analytics": return analytics(args.csv)
+    if args.command == "ops-report":
+        from studio_bots.operations import ops_report
+        return ops_report()
+    if args.command == "revenue":
+        from studio_bots.operations import revenue_report
+        return revenue_report()
     return 0
 
 if __name__ == "__main__":
