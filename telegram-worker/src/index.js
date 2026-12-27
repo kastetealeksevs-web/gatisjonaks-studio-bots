@@ -46,7 +46,7 @@ async function handleCommand(text, env) {
     return "Mūsu kanāli:\n• Gatisjonak Music\n• Gatisjonaks Fun\n• Gatisjonaks Kid\n• Gatisjonaks Mechanic";
   }
   if (command === "/dziesma") {
-    const raw = text.trim().replace(/^\\/dziesma(?:@\\S+)?\\s*/i, "");
+    const raw = text.trim().slice(command.length).trim();
     const parts = raw.split("|").map(x => x.trim());
     const title = parts[0] || "";
     const hook = parts.slice(1).join(" | ").slice(0, 300);
