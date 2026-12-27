@@ -1,0 +1,29 @@
+name: Weekly Studio Operations Brief
+
+on:
+  schedule:
+    - cron: "15 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  operations-brief:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate weekly operations brief
+        env:
+          PYTHONPATH: src
+        run: python -m studio_bots.cli ops-report
+      - name: Upload operations brief
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-operations-brief
+          path: reports/weekly_operations_brief.md
+          if-no-files-found: error
+          retention-days: 30
