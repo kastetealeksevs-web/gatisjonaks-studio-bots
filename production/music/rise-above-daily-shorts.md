@@ -6,7 +6,21 @@
 **Source material:** existing 30-second Instagram Reel “RISE ABOVE. The chorus is coming.” (published 2026-12-26) and the existing private 16-second YouTube Short. The full 4:19 YouTube music video remains private.  
 **Critical audio rule:** use only the real approved Rise Above recording. Do not write substitute lyrics, synthesize a replacement song, or publish a guessed lyric. Extract the strongest 8–15 second musical moment from the approved master/teaser once the source file is available.
 
+## Creative direction
+A cinematic, emotionally uplifting daily music campaign using the approved original Rise Above recording and a consistent premium visual identity.
+
+## Visual direction
+Vertical 9:16 edits with dramatic light, bold readable typography, fast first-second hooks, controlled camera movement and a distinct visual change each day.
+
+## Caption draft
+Use the daily caption variants below, adapting the date and release status truthfully.
+
+## Publication gate
+Do not publish until the original master is available, the rendered MP4 passes full playback and audio QA, rights are confirmed, and the owner has approved the platform publishing action.
+
 ## Daily publishing concept
+## Beat-by-beat storyboard
+Each daily edit follows: 0–1s hook title; 1–4s visual reveal; 4–12s approved song highlight; final 2s release CTA. Use the day-specific edit direction in the table.
 
 One distinct vertical Short per day. Keep the song recognisable, but change the first-second hook, crop, visual pacing, typography and end card. The same master audio can support a sequence of different edits; do not pretend each edit is a new song. No promise of virality: test hooks and judge by retention, replays, shares and saves.
 
