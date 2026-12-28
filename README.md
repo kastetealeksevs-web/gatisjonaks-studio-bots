@@ -60,7 +60,7 @@ Track actual income and costs:
 python -m studio_bots.cli revenue
 ```
 
-Record verified amounts in `data/revenue.csv`. The report calculates income, costs and net result. No revenue is assumed.
+Record verified amounts in `data/revenue.csv`. Keep `income_eur` as legacy gross income (or fill `gross_eur`), and record `platform_fee_eur`, `processor_fee_eur`, `cost_eur`, `payout_status`, `payout_method`, `payout_reference` and `evidence_ref` where available. The report reconciles gross income, fees, other costs, net income and payout states. No revenue is assumed.
 
 The publication gate stays manual. The system can prepare and audit a publication package, but it does not post without official platform API access and explicit human approval. The project remains €0-budget; no paid services are enabled.
 
