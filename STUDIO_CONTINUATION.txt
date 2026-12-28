@@ -133,3 +133,20 @@ CONTROLLER UPDATE — 2026-12-28 19:00 UTC
 - NOT YET COMPLETE: API key setup/secure transfer to the Cloudflare Worker, deployment, and live request test remain outstanding. OpenAI API usage is billed separately; do not enable it or incur charges without owner approval of the budget.
 - IMPORTANT LIMITATION: this creates a separate OpenAI API agent, not a way to inject messages into or read replies from the user's existing ChatGPT consumer conversation. The requested same-chat controller round trip remains unresolved.
 - Exact next action: add OPENAI_API_KEY as a Worker secret through the secure Cloudflare dashboard flow, obtain explicit approval for API spend, then enable OPENAI_API_ENABLED and deploy/test. After that, continue researching supported ways to bridge the same ChatGPT conversation without private APIs or session-cookie automation.
+
+
+SESSION UPDATE — 2026-12-28 19:21 UTC — VIDEO FACTORY REMEDIATION
+- Re-read current mission handoff, autonomous rules, business status, README, queue, owner actions, monetization docs/config, production briefs, renderer, workflow and current GitHub Actions evidence.
+- Confirmed queue still has one user-confirmed published TikTok episode (Fun ep01) and four script-ready items; no verified generated video asset is present in the queue.
+- Confirmed monetization is not active: Ko-fi/PayPal page setup, platform creator-programme verification and affiliate/sponsorship tracks still require owner/account steps. No revenue evidence is recorded.
+- Verified GitHub-hosted standard runners for public repositories are free (official docs: https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
+- Fixed missing `json` import in tests/test_production.py. Test run 52367331188 succeeded: all 13 tests and production readiness audit passed. Link: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52367331188
+- Diagnosed three Blender 5 incompatibilities from actual failed logs and patched: engine identifier, legacy Action.fcurves, and video media_type before FFMPEG. Blender API note: https://projects.blender.org/blender/blender/issues/152175
+- Current post-fix cloud render run 52367481414 was still in_progress at 19:21 UTC during package installation; no MP4 artifact is yet verified. Link: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52367481414
+- No public posts, paid services, account changes, Worker changes, secret changes or bot-module changes were made.
+
+NEXT ACTION
+1. Verify run 52367481414. If successful, inspect the real MP4 and QA artifact; if failed, use the exact latest log error to patch, never guess.
+2. Do not mark the prototype as finished content. It must become a complete 60–75s Mechanic explainer with verified technical facts, audio, captions and full QA.
+3. Continue to Fun/Kid after the renderer is stable. Keep Music Shorts blocked until the approved Rise Above master/teaser bytes are available.
+4. Prepare Ko-fi and platform monetization owner tasks only; do not activate accounts, payments or contracts.
