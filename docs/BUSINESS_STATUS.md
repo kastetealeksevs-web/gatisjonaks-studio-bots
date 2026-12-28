@@ -216,3 +216,16 @@ Avoti: https://research.google.com/colaboratory/intl/en-GB/faq.html ; https://ww
 - Ledger atjauninājuma CI run `52342247580`: unit testu, komandas un production-audit soļi visi atgrieza `success`; artefakts `production-readiness-audit` (ID `18068139063`, 742 bytes) jau ir izveidots. GitHub run gala statuss pārbaudes brīdī vēl bija `in_progress`, tāpēc gala workflow `completed/success` vēl nav apgalvots.
 
 Pierādījums: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52342247580
+
+
+## 18. €0 video renderēšanas kandidāts atrasts — 2026-12-28 17:00 UTC
+
+- Atrasts publisks Hugging Face ZeroGPU Space: `zerogpu-aoti/wan2-2-fp8da-aoti-faster`; lapā pārbaudes brīdī statuss bija `Running on Zero`.
+- Pārbaudīts Space kods: Wan2.2 14B image-to-video, FP8 kvantizācija, Lightning LoRA un AOTI; ievade ir attēls + kustības prompts; rezultāts ir MP4 + seed. Parametri: 16 fps, 8–80 kadri (~0.5–5 s), 480–832 px robežas; 4–8 soļu optimizēta ģenerēšana.
+- Oficiālā Hugging Face ZeroGPU dokumentācija norāda, ka esošie ZeroGPU Spaces ir bez maksas; dokumentētā bezmaksas konta kvota ir 5 GPU minūtes dienā, neautentificētam 2 minūtes. Kvota un rindas prioritāte ir ierobežotas, tāpēc tas nav 24/7 garantēts renderētājs.
+- Wan2.2 oficiālais modelis un konkrētais Diffusers modelis ir Apache 2.0. Wan komanda norāda, ka nepretendē uz ģenerētā satura tiesībām, ievērojot licences un likumus. Tas ir drošāks komerciālais kandidāts nekā vecais LTX-Video 0.9.x, kura RAIL-M licence atļauj tikai akadēmiskus/pētniecības nolūkus.
+- LTX-2.5 ir jaunāks un tā Community License atļauj komerciālu ražošanu bez maksas zem 10 miljonu USD gada ieņēmumu sliekšņa, ievērojot ierobežojumus; taču publiskie ZeroGPU demo, ko pārbaudīju, pieprasa Space īpašnieka HF_TOKEN un gated modeļa piekļuvi. Tāpēc pašlaik izvēlēts Wan2.2 ZeroGPU kā praktiskāks testa kandidāts.
+- Izveidots `docs/VIDEO_RENDERING_ZERO_GPU.md` un pievienota saite README. Dokumentā skaidri nošķirts kandidāta statuss no verificēta gala MP4.
+- Statuss: kandidāts dokumentāri pārbaudīts, bet reāla ģenerēšana, MP4 lejupielāde, vizuālā/skaņas QA vēl nav izpildīta. Nepieciešama viena owner darbība: atvērt Space, pieslēgties Hugging Face kontam un veikt īsu testu ar oriģinālu, ne-konfidenciālu Studio attēlu. Neprasīt tokenu čatā un neievietot to repozitorijā.
+
+Avoti: https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster ; https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster/blob/main/app.py ; https://huggingface.co/docs/hub/spaces-zerogpu ; https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers ; https://github.com/Wan-Video/Wan2.2 ; https://huggingface.co/Lightricks/LTX-2.5 ; https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x ; https://static.lightricks.com/legal/ltxv-09-railm-license.pdf
