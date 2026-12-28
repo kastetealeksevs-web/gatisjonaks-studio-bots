@@ -82,4 +82,5 @@ Do not mark a revenue route active until the platform/account is approved and a 
 ## Pilnais biznesa stāvoklis un autonomā turpināšana
 
 - `docs/BUSINESS_STATUS.md` ir kanoniskā tabula par paveikto, procesā esošo, bloķēto un vēl nesākto visos četros kanālos, tehniskajā infrastruktūrā un monetizācijā.
+- `docs/VIDEO_RENDERING_ZERO_GPU.md` dokumentē pārbaudīto €0 Wan 2.2 ZeroGPU kandidātu, Apache 2.0 licenci, ikdienas kvotu un ražošanas ierobežojumus.
 - `AUTONOMOUS_STUDIO_RULES.txt` nosaka, ka operators katrā V, atsākšanā un jaunā sarunā pilnībā pārlasa noteikumus un biznesa statusu, pārbauda pierādījumus un turpina no nākamā nepabeigtā uzdevuma.
