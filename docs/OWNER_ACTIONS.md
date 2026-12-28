@@ -1,0 +1,39 @@
+# Owner actions requiring account access
+
+Only these actions require the owner's login, identity or account-level approval. The Studio work continues independently on all tasks that do not require these actions.
+
+## 1. Activate direct support
+
+- Open https://ko-fi.com/
+- Create the Gatisjonaks Studio page in EUR.
+- Connect the owner's PayPal account.
+- In Ko-fi Payment Settings, explicitly opt out of Contributor/Standard mode and select Free mode for 0% Ko-fi service fee on one-time tips. PayPal processing fees still apply.
+- Review the prepared copy: `marketing/KOFI_PAGE_COPY.md`.
+- Do not announce the page as live until a real test payment is received and reconciled.
+
+## 2. Confirm TikTok account identity
+
+- Open https://www.tiktok.com/tiktokstudio
+- The connected analytics account currently appears as “Kārumniece💣” with 40 followers. Confirm this is the intended Gatisjonaks Studio account before these metrics are used publicly.
+- Check Monetization → Creator Rewards Program for the account's actual availability and eligibility.
+
+## 3. Check YouTube monetisation
+
+- Open https://studio.youtube.com/channel/UC8OQhEjHrJKPIfW990o2o_A/monetization
+- The connected channel appears as “Gatisjonak”. Check the Earn tab and confirm whether this is the intended Music channel or another Studio channel.
+- Separate Music, Fun, Kid and Mechanic channel ownership/URLs are not verified by the current connector.
+
+## 4. Check Instagram monetisation
+
+- Open https://www.instagram.com/
+- The connected account is @gatisonaks with 237 followers in the latest connector snapshot.
+- Review Professional Dashboard → Monetization and account status. The follower count is below the 5,000 threshold documented in the current readiness matrix for Gifts.
+
+## 5. Google Ads account
+
+- Google Ads is known to be installed on the owner's phone, but no Google Ads account is currently shown among the connected analytics accounts.
+- If account-level campaign reporting is wanted later, connect it from https://ads.google.com/ . No paid campaign will be launched without an explicit budget and approval.
+
+## Safety
+
+Do not send passwords, one-time codes, payment details or API tokens in chat or commit them to GitHub. No paid ads, financial transfers, contracts, account-region changes or public monetisation claims are made by this checklist.
