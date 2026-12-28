@@ -27,7 +27,7 @@
       "series": "Original music shorts",
       "title": "Nakts signāls | muzikāls teaser",
       "language": "lv",
-      "status": "idea",
+      "status": "script_ready",
       "caption": "Īss muzikāls stāsts ar spēcīgu pirmo sekundi. Koncepts jāpielāgo gatavam oriģinālam skaņdarbam.",
       "hashtags": [
         "GatisjonakMusic",
@@ -35,7 +35,8 @@
         "NewMusic"
       ],
       "asset_path": "",
-      "publish_approved": false
+      "publish_approved": false,
+      "production_brief": "production/music/nakts-signals-teaser.md"
     },
     {
       "id": "kid-first-concept",
@@ -43,7 +44,7 @@
       "series": "Mazie lielie jautājumi",
       "title": "Kāpēc mēness seko mums?",
       "language": "lv",
-      "status": "idea",
+      "status": "script_ready",
       "caption": "Bērniem saprotams, vizuāli aizraujošs skaidrojums par perspektīvu un attālumu. Jāpārbauda scenārija vecumam atbilstošums.",
       "hashtags": [
         "GatisjonaksKid",
@@ -51,7 +52,8 @@
         "CuriousKids"
       ],
       "asset_path": "",
-      "publish_approved": false
+      "publish_approved": false,
+      "production_brief": "production/kid/meness-seko.md"
     },
     {
       "id": "mechanic-first-concept",
@@ -59,7 +61,7 @@
       "series": "Mehānika 3D",
       "title": "Turbo: kā gaiss nonāk motorā",
       "language": "lv",
-      "status": "idea",
+      "status": "script_ready",
       "caption": "Premium 3D vizualizācijas koncepts, kas soli pa solim parāda turbokompresora darbības principu. Tehniskie fakti jāpārbauda pirms ražošanas.",
       "hashtags": [
         "GatisjonaksMechanic",
@@ -68,7 +70,8 @@
         "3DAnimation"
       ],
       "asset_path": "",
-      "publish_approved": false
+      "publish_approved": false,
+      "production_brief": "production/mechanic/turbo-gaiss.md"
     }
   ]
 }
