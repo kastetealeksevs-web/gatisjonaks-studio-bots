@@ -25,3 +25,7 @@ jobs:
         env:
           PYTHONPATH: src
         run: python -m studio_bots.cli team
+      - name: Check production readiness gates
+        env:
+          PYTHONPATH: src
+        run: python -m studio_bots.cli production-audit
