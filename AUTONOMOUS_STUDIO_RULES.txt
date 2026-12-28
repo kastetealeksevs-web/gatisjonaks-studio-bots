@@ -102,3 +102,31 @@ CONVERSATION CONTINUITY LIMIT: a new_chat scheduled run may not receive the full
 - Canva's default advanced video engine returned `upgrade_required` in the connected account. Do not select a paid plan. The provider offered a different model; use it only after the owner explicitly accepts that alternative in the current conversation. Never assume that acceptance from a general "continue" instruction or from a prior chat.
 - Runway's current authenticated workspace has no available video-generation models and reports a Level 100 access gate. Do not retry generation or upgrade unless the workspace entitlement changes.
 - Keep the premium video task BLOCKED until an actually available €0 generation/rendering route produces a real export that passes playback and quality checks. Storyboards, guide selections and prompts are not video deliverables.
+
+
+14. ERROR DETECTION, RECOVERY AND OWNER ALERTS — 2026-12-28
+
+Recognize and report operational errors instead of hiding them or silently stopping.
+
+A. CHATGPT / TOOL STREAM ERROR
+- The owner supplied a Library screenshot (file 8180.webp, 2026-12-28 12:08) showing the exact orange warning: **“Apturēta saziņa ar call_tool”** and **“Kļūda ziņojumu plūsmā”** (English meaning: communication with call_tool stopped / error in the message stream).
+- Treat this as a tool-call or conversation-stream interruption, not automatically as a bug in the Studio application or the user's business data. The screenshot does not expose the underlying tool error code, so do not invent a root cause.
+- If a tool call returns an error, timeout, malformed/empty result, or the execution stream stops: record the exact visible error text/code, tool/action name, task being attempted, timestamp (UTC), and whether any partial side effect may have happened. Never include API keys, tokens, passwords or private credentials.
+- Check whether the action actually completed before retrying. For read-only actions, retry once after checking arguments/connection. For writes, uploads, publishing, payments or other side effects, first inspect the current state to avoid duplicate execution. Do not blindly replay a write.
+- If the second attempt fails, or the cause is outside the operator's access, mark the task BLOCKED, continue independent safe work, and immediately notify the parent conversation using the available automation notification action. The notification must contain: exact error, failing action, business impact, what was checked, retry/recovery result, and the smallest owner action if needed. Do not wait until the end-of-run report for a blocking failure.
+- If the issue is only a transient stream failure and a safe retry succeeds, log it as RECOVERED, include the successful retry evidence, and continue without an unnecessary owner interruption.
+
+B. GITHUB / TELEGRAM AUTHORIZATION ERROR
+- A separate previously observed Telegram `/atskaite` error was **“Resource not accessible by personal access token”** (2026-12-27). This is an authorization/permissions error, not the same as the orange ChatGPT stream warning.
+- Diagnose the specific GitHub endpoint and token permission scope. Do not expose the token. If owner-side token rotation or Cloudflare secret editing is required, send an owner alert with the exact settings page and required permission; do not pretend the stream error and PAT error have the same cause.
+
+C. ALERT FORMAT
+Use a short structured alert:
+1. STATUS: BLOCKED or RECOVERED
+2. EXACT ERROR: quoted text/code
+3. WHERE: tool/action and task
+4. IMPACT: what could not be completed
+5. RECOVERY: check and retry result
+6. OWNER ACTION: only if genuinely required, with direct link
+
+Do not label a UI warning as a confirmed application outage. Distinguish errors observed in the assistant/tool stream from errors returned by GitHub, Cloudflare, Telegram, media providers or the Studio's own code.
