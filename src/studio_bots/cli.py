@@ -124,6 +124,7 @@ def main() -> int:
     a = sub.add_parser("analytics"); a.add_argument("--csv", required=True)
     sub.add_parser("ops-report", help="Build weekly growth, trend, competitor and publishing brief")
     sub.add_parser("revenue", help="Summarize the revenue and cost ledger")
+    sub.add_parser("production-audit", help="Audit production briefs, assets and publishing gates")
     args = parser.parse_args()
     if args.command == "audit": return audit()
     if args.command == "team":
