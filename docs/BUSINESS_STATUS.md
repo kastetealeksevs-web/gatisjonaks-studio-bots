@@ -329,3 +329,11 @@ Svarīgi: Telegram bots + GitHub audita palaidējs + ikdienas ChatGPT automatiz�
 1. Pārbaudīt run 52367481414 līdz gala stāvoklim; ja sekmīgs, lejupielādēt artefaktu un pārbaudīt MP4/frames/aspect/duration/audio ar ffprobe un reālu vizuālu apskati.
 2. Ja renderis atkal neizdodas, labot tikai konkrēto API kļūdu no žurnāla un palaist vēl vienu drošu testu.
 3. Ja prototips tiek eksportēts, paplašināt Mechanic scenāriju līdz pilnam 60–75 sekunžu skaidrojumam un izveidot Fun/Kid rendera variantus; Music turēt bloķētu līdz īstajam master.
+
+
+## 16. Headless Blender runtime — 2026-12-28 19:22 UTC
+
+- ✓ Pēc Blender 5 iestatījumu labojumiem renderis sasniedza pašas ainas inicializāciju, bet process avarēja ar `Couldn't open libEGL.so.1` un exit code 134. Pierādījums: run 52367481414 žurnāls. Tāpēc pievienotas Mesa/EGL runtime pakotnes `libegl1`, `libgl1`, `libxkbcommon0`, `libxrender1` un vide `LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless`.
+- … Pēc EGL labojuma palaists jauns renderis run 52367638500; pēdējā pārbaudē tas vēl bija `in_progress`, `Install free render tools` solī. Nav MP4/artefakta pierādījuma: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52367638500
+- ✓ Testu komplekts 13/13 ir sekmīgs run 52367331188 un atkārtotais CI pēc dokumentācijas izmaiņām run 52367595904. Jaunākā workflow izpilde pēc EGL commit vēl bija rindā/izpildē.
+- X Video nav pabeigts un nav publicējams. Ja EGL risinājums nepalīdz, nākamais drošais variants ir pārslēgt Blender renderi uz CPU-only Workbench/Cycles vai izmantot atsevišķu Blender 4.5 LTS runner pakotni; neieslēgt maksas GPU runner.
