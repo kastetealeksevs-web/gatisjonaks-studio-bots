@@ -72,6 +72,7 @@ Monetisation is an active workstream, not a future-only phase. The verified plat
 - `marketing/KOFI_PAGE_COPY.md` (prepared direct-support page copy; owner must connect PayPal)
 - `docs/MONETISATION_NOW.md`
 - `docs/MONETISATION_READINESS_MATRIX.md`
+- `docs/OWNER_ACTIONS.md` (only owner-only account approvals, with direct links)
 - `config/monetization.json`
 
 Do not mark a revenue route active until the platform/account is approved and a real earning event is recorded. Do not commit payout email addresses, credentials or account identifiers. PayPal is a preferred destination only where the platform officially supports it and the fee/payout rules make sense. Amazon.ie currently pays by bank transfer with a minimum threshold, not PayPal.
