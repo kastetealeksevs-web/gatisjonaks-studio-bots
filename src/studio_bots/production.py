@@ -12,7 +12,7 @@ REQUIRED_BRIEF_GROUPS = {
     "storyboard": ("## scene plan", "## script and storyboard", "## beat-by-beat storyboard", "## creative direction"),
     "visual direction": ("## visual direction", "## creative direction"),
     "caption": ("## caption draft",),
-    "publication gate": ("## publication gate",),
+    "publication gate": ("## publication gate", "**publication gate:**"),
 }
 
 
