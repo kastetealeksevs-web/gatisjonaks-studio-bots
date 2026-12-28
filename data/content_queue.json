@@ -72,6 +72,24 @@
       "asset_path": "",
       "publish_approved": false,
       "production_brief": "production/mechanic/turbo-gaiss.md"
+    },
+    {
+      "id": "music-rise-above-daily-shorts",
+      "channel": "Gatisjonak Music",
+      "series": "Rise Above release countdown",
+      "title": "RISE ABOVE | daily Shorts countdown",
+      "language": "en/lv",
+      "status": "script_ready",
+      "caption": "Six distinct daily Shorts leading to the full Rise Above release on 2 January 2027 at 18:00 Ireland time.",
+      "hashtags": [
+        "GatisjonakMusic",
+        "RiseAbove",
+        "OriginalMusic",
+        "Shorts"
+      ],
+      "asset_path": "",
+      "publish_approved": false,
+      "production_brief": "production/music/rise-above-daily-shorts.md"
     }
   ]
 }
