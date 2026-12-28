@@ -63,3 +63,14 @@ python -m studio_bots.cli revenue
 Record verified amounts in `data/revenue.csv`. The report calculates income, costs and net result. No revenue is assumed.
 
 The publication gate stays manual. The system can prepare and audit a publication package, but it does not post without official platform API access and explicit human approval. The project remains €0-budget; no paid services are enabled.
+
+
+## Monetisation — immediate priority
+
+Monetisation is an active workstream, not a future-only phase. The verified platform requirements, account eligibility gates, payout constraints and next actions are tracked in:
+
+- `docs/MONETISATION_NOW.md`
+- `docs/MONETISATION_READINESS_MATRIX.md`
+- `config/monetization.json`
+
+Do not mark a revenue route active until the platform/account is approved and a real earning event is recorded. Do not commit payout email addresses, credentials or account identifiers. PayPal is a preferred destination only where the platform officially supports it and the fee/payout rules make sense. Amazon.ie currently pays by bank transfer with a minimum threshold, not PayPal.
