@@ -96,3 +96,9 @@ EVERY time the owner sends V, every time this operator resumes, and at the start
 - Then continue from the highest-priority unfinished item. Do not only summarize the matrix; execute safe work.
 
 CONVERSATION CONTINUITY LIMIT: a new_chat scheduled run may not receive the full historical transcript of the previous chat. Never claim to have reread a transcript that is unavailable. The canonical BUSINESS_STATUS.md is the complete handoff ledger for prior decisions and project state; preserve every new owner decision there so future runs can recover it. If prior conversation context is available, review it too and reconcile it with the ledger. If there is a conflict, use the newest verifiable owner instruction and evidence.
+
+
+13. VIDEO PROVIDER GATES — 2026-12-28
+- Canva's default advanced video engine returned `upgrade_required` in the connected account. Do not select a paid plan. The provider offered a different model; use it only after the owner explicitly accepts that alternative in the current conversation. Never assume that acceptance from a general "continue" instruction or from a prior chat.
+- Runway's current authenticated workspace has no available video-generation models and reports a Level 100 access gate. Do not retry generation or upgrade unless the workspace entitlement changes.
+- Keep the premium video task BLOCKED until an actually available €0 generation/rendering route produces a real export that passes playback and quality checks. Storyboards, guide selections and prompts are not video deliverables.
