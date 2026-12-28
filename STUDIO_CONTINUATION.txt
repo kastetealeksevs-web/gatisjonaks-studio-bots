@@ -72,3 +72,17 @@ NEXT ACTION
 1. Continue searching for a genuinely usable €0 video-generation/rendering route that requires no private owner credential or unapproved alternate engine.
 2. If no such route is available, prepare the smallest owner-only step (HF account login/token through a secure supported secret handoff, or explicit approval for a specified alternative engine) and keep video production BLOCKED; do not call a script, still, or test artifact a finished video.
 3. Continue other independent, safe business tasks without touching account identity, legal, tax, payment, contract, or public publishing actions.
+
+
+SESSION UPDATE — 2026-12-28 18:25 UTC — CONTROLLER INSTALL CHECK
+- Owner operating constraint: owner works only from a phone. All future owner-facing steps must be Android/mobile-compatible; do not assume desktop access.
+- Re-checked ChatGPT Studio Operator automation ID 6b32a332d02081918fffc5e6a918709f: enabled, daily flexible schedule in Europe/Dublin, thread_mode=existing_chat. Next scheduled window is 2026-12-28 19:00 UTC. Prior run history was empty. An immediate run_now request was accepted with the instruction to execute its saved prompt in this same conversation; that is not proof of an autonomous background run or a persistent controller loop.
+- Re-checked Cloudflare Worker gatisjonaks-studio-telegram using the deployed architecture view. Its six-hour cron, workers.dev endpoint, AI and KV bindings are present. The deployed Worker remains a bounded status evaluator that may dispatch the existing audit/test workflow; it does not send messages into this ChatGPT conversation or receive ChatGPT replies.
+- Read current cloudflare/telegram-worker.js and .github/workflows/continue.yml. continue.yml only runs Python audit and unit tests. Browser connector exposes list_tabs/get_tab_context only, both read-only; no supported action was found to type/send into this ChatGPT conversation or capture its reply.
+- Therefore the exact requested external loop (Cloudflare bot sends V to this ChatGPT conversation, reads the actual answer, repeats autonomously) is NOT INSTALLED and cannot be honestly implemented with the currently connected supported interfaces. Do not call the Telegram Worker, GitHub dispatch, or daily ChatGPT schedule an equivalent.
+- No secrets, bindings, 13 bot modules, Worker code, publishing permissions, or schedules were changed. No paid API or separate billed model was created.
+
+NEXT ACTION
+1. Keep the existing daily same-chat Studio Operator automation enabled; verify its first actual scheduled run and output after its scheduled window.
+2. Do not create another automation: the account is at its active automation limit and the existing daily task is the same-chat route currently available.
+3. If a supported ChatGPT capability becomes available that lets an authorized external agent send and read messages in this exact conversation, implement and test a harmless V round-trip before claiming the controller works. Until then, report this as a platform integration blocker, not as installed.
