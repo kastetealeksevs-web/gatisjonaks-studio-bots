@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import csv
 import json
+from collections import Counter
 from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -14,6 +16,35 @@ CHANNELS = ROOT / "config" / "channels.json"
 
 def load_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def money(value: str | None) -> Decimal:
+    try:
+        return Decimal(value or "0")
+    except (InvalidOperation, TypeError):
+        return Decimal("0")
+
+
+def summarize_revenue_rows(rows: list[dict[str, str]]) -> dict:
+    gross = platform_fees = processor_fees = other_costs = Decimal("0")
+    payout_states: Counter[str] = Counter()
+    for row in rows:
+        # income_eur is retained as the legacy gross-income column.
+        gross += money(row.get("gross_eur") or row.get("income_eur"))
+        platform_fees += money(row.get("platform_fee_eur"))
+        processor_fees += money(row.get("processor_fee_eur"))
+        other_costs += money(row.get("cost_eur"))
+        payout_states[(row.get("payout_status") or "untracked").strip().lower()] += 1
+    net = gross - platform_fees - processor_fees - other_costs
+    return {
+        "entries": len(rows),
+        "gross_income_eur": round(float(gross), 2),
+        "platform_fees_eur": round(float(platform_fees), 2),
+        "processor_fees_eur": round(float(processor_fees), 2),
+        "other_costs_eur": round(float(other_costs), 2),
+        "net_eur": round(float(net), 2),
+        "payout_status_counts": dict(sorted(payout_states.items())),
+    }
 
 
 def ops_report() -> int:
@@ -60,7 +91,7 @@ def ops_report() -> int:
         "1. Add real platform analytics exports to the analytics workflow.",
         "2. Add dated trend and competitor observations with source URLs.",
         "3. Run one small organic experiment per channel and compare results after 7 days.",
-        "4. Record eligible platform revenue and costs in data/revenue.csv."
+        "4. Record eligible platform revenue and payout evidence in data/revenue.csv."
     ]
     out = ROOT / "reports" / "weekly_operations_brief.md"
     out.parent.mkdir(exist_ok=True)
@@ -73,17 +104,12 @@ def revenue_report() -> int:
     if not REVENUE.exists():
         print(f"Revenue ledger missing: {REVENUE}")
         return 2
-    income = costs = 0.0
-    rows = 0
     with REVENUE.open(newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         required = {"date", "channel", "source", "income_eur", "cost_eur", "note"}
         if not required.issubset(set(reader.fieldnames or [])):
             print("Revenue CSV must contain: " + ", ".join(sorted(required)))
             return 2
-        for row in reader:
-            rows += 1
-            income += float(row.get("income_eur") or 0)
-            costs += float(row.get("cost_eur") or 0)
-    print(json.dumps({"entries": rows, "income_eur": round(income, 2), "cost_eur": round(costs, 2), "net_eur": round(income-costs, 2)}, indent=2))
+        summary = summarize_revenue_rows(list(reader))
+    print(json.dumps(summary, indent=2))
     return 0
