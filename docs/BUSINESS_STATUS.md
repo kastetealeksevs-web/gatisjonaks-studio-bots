@@ -119,3 +119,24 @@ KATRĀ jaunā sarunā, katrā ieplānotā izpildē un katru reizi, kad tiek saņ
 5. Izveido īsu iekšēju lēmumu kopsavilkumu: kas VERIFIED_DONE, kas IN_PROGRESS, kas BLOCKED, kas NOT_STARTED, kurš ir nākamais konkrētais uzdevums.
 6. Turpini no augstākās prioritātes nepabeigtā uzdevuma. Nekad nesāc no nulles, neprasi lietotājam atkārtot jau fiksētus lēmumus un neveido dublikātus.
 7. Ja iepriekšējās sarunas pilns transkripts nav pieejams, nemelo, ka esi to izlasījis. Izmanto šo kanonisko statusa failu un citus projekta pierādījumus kā pilnu nodoto kontekstu. Pievieno jaunus lēmumus šim failam, lai tie saglabātos nākamajai sarunai.
+
+
+## 10. Svaiga pārbaude — 2026-12-28 16:50 UTC
+
+### Video ģenerēšanas pieejamība
+- **Runway Free:** autentifikācija un piesaistītā darba telpa pārbaudīta tieši. Pieejami 480 plāna kredīti, bet `availableVideoGenerationModels` ir tukšs un nav pieejams neviens video ģenerēšanas modelis. Pieejami tikai attēlu modeļi; 3D modeļu, mūzikas, skaņas efektu un runas modeļi šajā darba telpā nav pieejami. Video ģenerēšanai kontā norādīts Level 100 plāna ierobežojums. Statuss: **BLOCKED**. Pierādījums: šīs dienas Runway `whoami` pārbaude.
+- **Ima Studio Free:** publiskā lapa apgalvo bezmaksas teksta/attēla video ģenerēšanu bez dienas limita un bez konta. Taču Terms of Service negarantē komerciālu izmantošanu; lietotājs pats uzņemas komerciālā tiesiskuma risku, un publiski koplietotam saturam tiek piešķirta papildu mārketinga/distribūcijas licence platformai un partneriem. Tāpēc nav apstiprināts kā drošs Gatisjonaks Studio monetizētam saturam; nav izmantots.
+- **Fliki Free:** publiski norādītas 3 video minūtes mēnesī, 720p un ūdenszīme; komerciālās tiesības norādītas maksas plānam. Neatbilst premium gala produkta prasībām.
+- **Renderforest Free:** publiski norādīta 480p eksporta kvalitāte ar ūdenszīmi. Neatbilst premium gala produkta prasībām.
+- **Secinājums:** šajā pārbaudē nav atrasts apstiprināts €0 ceļš, kas vienlaikus nodrošina premium 3D video, komerciāli drošus noteikumus un pārbaudāmu eksportu. Neizmantot zemas kvalitātes vai juridiski neskaidru pakalpojumu tikai tāpēc, ka tas reklamējas kā bezmaksas. Turpināt meklēt atvērtā koda renderēšanu vai oficiālu grantu; līdz tam premium video ražošana paliek **BLOCKED**.
+
+### Automatizācijas grafiks
+- Autonomais Studio Operator ir aktīvs `new_chat` režīmā ar ikdienas elastīgu grafiku ap 19:00 Europe/Dublin. Pārbaude 2026-12-28 ap 16:48 UTC apstiprināja, ka četru stundu intervāls nav konfigurēts. Noteikumu failā jau fiksēts, ka plāns neatbalsta stundas atkārtojumu; neapgalvot nepārtrauktu darbu starp izpildēm.
+- Manuāla tūlītēja izpilde tika pieprasīta 2026-12-28; izpilde šajā sarunā tika uzsākta. Tas pats par sevi nenozīmē, ka operators turpinās strādāt fonā pēc sarunas beigām.
+
+### Jaunākā repozitorija pārbaude
+- Jaunākais commit: `dd2c69d4512b84f5a551e31324e1c5bb24f503c2` (README saite uz kanonisko biznesa statusu).
+- Jaunākais GitHub Actions tests: run `52340356510`, rezultāts `success`.
+- Iepriekšējā production audit run `52316016627` ir `success`, bet artefaktu API atgrieza `total_count: 0`. Production readiness artefakts nav pierādīts kā lejupielādējams.
+
+Avoti: https://www.imastudio.com/ai-video-generator ; https://imastudio.com/terms-and-conditions ; https://fliki.ai/features/ai-video-generator ; https://www.renderforest.com/ai-video-generator ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52340356510 ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52316016627
