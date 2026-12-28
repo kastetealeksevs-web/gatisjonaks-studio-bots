@@ -105,3 +105,20 @@ NEXT ACTION
 2. Verify test run 52359157714 passes.
 3. Inspect the exported MP4 and frames for visual quality and audio. Do not mark the asset ready or publish based only on workflow success.
 4. Extend the same cloud renderer to Fun and Kid after the first render passes QA. Music Shorts require the real approved audio master; do not fabricate replacement audio.
+
+
+SESSION UPDATE — 2026-12-28 18:55 UTC — CONTROLLER ROUND-TRIP RECHECK
+- Re-read the canonical business status, continuation handoff, autonomous rules, controller contract, current Cloudflare Worker source and GitHub continuation workflow.
+- Confirmed the desired loop remains Controller → this exact ChatGPT conversation → Controller → this exact ChatGPT conversation. The owner should only inspect progress about once daily; the controller cadence requested is after each ChatGPT work session.
+- Confirmed no supported action in the currently available Browser connector can type/send a message into this exact ChatGPT conversation or retrieve the resulting assistant reply. Browser actions available here are read-only tab listing/context retrieval.
+- Confirmed Cloudflare Worker remains a bounded GitHub audit dispatcher with Telegram notifications. The GitHub continuation workflow runs only Python audit/tests. Neither provides ChatGPT conversation round-trip.
+- Checked the available Automations parent-notification capability. It can notify a parent thread from an automation child, but it does not provide an external controller with a verified send-and-read loop for every ChatGPT work session.
+- Re-checked automation ID 6b32a332d02081918fffc5e6a918709f: enabled, daily flexible schedule in Europe/Dublin, next run around 19:00 UTC on 2026-12-28; run history still empty at check time. This is not the requested per-session controller. The separate Autonomous Studio Operator remains paused.
+- No new automation was created. No Worker code, secrets, bindings, 13 bot modules, schedules, publishing permissions or paid services were changed.
+- RESULT: Controller round-trip remains BLOCKED by the absence of a supported same-conversation send/read interface. No V round-trip was attempted because no legitimate input path exists. No claim of completion is made.
+
+NEXT ACTION
+1. Keep the existing daily same-chat Studio Operator as a limited fallback, and verify its first real run/result after the scheduled window.
+2. Do not call the Telegram Worker, GitHub audit workflow, or daily automation a replacement for the requested per-session Controller.
+3. Re-test only if a supported same-conversation message-send and reply-read capability becomes available; then run a harmless round-trip before enabling repeated continuation.
+4. Resume the Studio business mission through the existing same-chat operator and safe cloud-side work; retain the €0 limit and all owner-only action boundaries.
