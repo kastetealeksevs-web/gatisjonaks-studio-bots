@@ -140,3 +140,16 @@ KATRĀ jaunā sarunā, katrā ieplānotā izpildē un katru reizi, kad tiek saņ
 - Iepriekšējā production audit run `52316016627` ir `success`, bet artefaktu API atgrieza `total_count: 0`. Production readiness artefakts nav pierādīts kā lejupielādējams.
 
 Avoti: https://www.imastudio.com/ai-video-generator ; https://imastudio.com/terms-and-conditions ; https://fliki.ai/features/ai-video-generator ; https://www.renderforest.com/ai-video-generator ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52340356510 ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52316016627
+
+
+## 11. Izpilde un papildu video vārti — 2026-12-28 16:52 UTC
+
+- **Tūlītējā izpilde:** `Autonomous Studio Operator` manuālā palaišana pieņemta ar `success: true`. Rīks nodeva uzdevumu izpildei šajā sarunā (inline run). Tas nav pierādījums, ka darbs turpināsies fonā pēc sarunas beigām.
+- **Četru stundu grafiks:** mēģinājums mainīt operatora grafiku uz `FREQ=HOURLY;INTERVAL=4` tika noraidīts ar `automation_schedule_not_available`: pašreizējais plāns atbalsta tikai once/daily/weekly/monthly/yearly. Operatoram saglabāts aktīvais daily grafiks ap 19:00 Europe/Dublin.
+- **Četru stundu atgādinājums:** atsevišķa vienreizēja atgādinājuma izveide tika noraidīta ar `too_many_active_automations`: pašreiz ir 3 no 3 atļautajām automatizācijām. Neizslēgt citu uzdevumu bez īpašnieka norādes.
+- **Canva video:** noklusētā video ģenerēšana atgrieza `upgrade_required`; maksas plāns nav izvēlēts. Rīks piedāvā alternatīvu modeli, bet tā izmantošanai vajadzīgs īpašnieka skaidrs apstiprinājums šajā sarunā. Līdz tam nav ģenerēts video. Nekādas maksas darbības neveikt.
+- **Runway video:** 2026-12-28 16:50 UTC autentificētās darba telpas pārbaude uzrādīja 480 plāna kredītus, bet tukšu pieejamo video modeļu sarakstu un Level 100 piekļuves ierobežojumu; nav izmantots un nav veikta ģenerēšana.
+- **Produkcijas fakts:** pašlaik nav jauna verificēta MP4 faila. Fun 2. sērija, Kid un Mechanic paliek bez gala video; Music gaida oriģinālo audio master un tiesības.
+- **Nākamais prioritārais solis:** pēc īpašnieka atbildes par Canva alternatīvo modeli pārbaudīt, vai pieejams €0 ģenerēšanas ceļš; ja nav, neiet uz maksas plānu un pāriet uz nākamo likumīgo bezmaksas atvērtā koda/renderēšanas ceļu.
+
+Avoti: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BUSINESS_STATUS.md
