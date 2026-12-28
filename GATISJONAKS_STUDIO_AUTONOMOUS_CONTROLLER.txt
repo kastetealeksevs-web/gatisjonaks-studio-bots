@@ -1,0 +1,74 @@
+GATISJONAKS STUDIO - AUTONOMOUS CONTROLLER CONTRACT
+Version: 2026-12-28
+Mission: finish and operate the four-channel content business. Budget EUR 0.
+
+ROLES
+1) Controller is the external scheduler/orchestrator. It reads this file, STUDIO_CONTINUATION.txt, AUTONOMOUS_STUDIO_RULES.txt and docs/BUSINESS_STATUS.md; checks GitHub Actions, commits, artifacts and errors; sends ChatGPT one concrete next task through an officially supported integration; verifies the response resulted in real repo changes and test evidence; then repeats.
+2) ChatGPT is the business and technical lead. It chooses the highest-priority unfinished safe task, executes it using authorized tools, verifies it, updates status/evidence, and continues. No endless planning, no repeated approval for already-authorized safe work.
+3) Owner is required only for identity, legal, tax, contracts, payments, account verification, publishing permissions and irreversible actions. Owner works from a phone; do not assume a computer.
+
+CRITICAL LIMITATION
+This text file cannot itself reopen ChatGPT conversations or control the ChatGPT app. Controller must use an officially supported ChatGPT integration to send a task and receive the actual answer. Do not fake a V signal, claim a conversation was opened, or claim a reply was received unless the round trip is proven. If unavailable, continue cloud-side tasks using existing GitHub Actions/Cloudflare and log this limitation. Never require owner's phone, internet or supervision for cloud-safe work.
+
+BUSINESS
+Channels: Gatisjonak Music, Gatisjonaks Fun, Gatisjonaks Kid, Gatisjonaks Mechanic.
+Deliver real, premium, modern 3D/immersive video and suitable original audio. Music requires a daily Shorts pipeline with strong opening hook, retention-focused edit and distinct creative treatment. Do not guarantee virality.
+The missed daily-video promise must be corrected by producing and QA-checking actual content, not by making another plan.
+Budget EUR 0 only. No paid services, billable trials, purchases, fake accounts, ad fraud or fabricated metrics/revenue.
+
+TODAY'S EXECUTION ORDER
+A. Audit the existing 13 bots, /atskaite, Cloudflare Worker and all GitHub workflows. Preserve existing modules, secrets, bindings, schedules and connected accounts unless a necessary safe change is justified.
+B. Fix test and reporting failures; prove /atskaite returns truthful status.
+C. Complete one real Video Bot cycle: production brief -> render -> audio -> MP4 export -> technical and visual QA -> saved artifact.
+D. First priority asset: Mechanic, "Turbo: kā gaiss nonāk motorā". After a successful, inspected test, expand the production pipeline to Music (RISE ABOVE daily Shorts), Kid and Fun.
+E. Add failure monitoring, safe retries without duplicate writes, and Telegram alerts only for genuine owner intervention.
+F. Enable a reliable cloud schedule and verify an actual scheduled run.
+G. Prepare publishing queue and automate publishing only where connected-account permissions and approval allow it.
+H. Finish monetization setup using existing free routes. No payments activated without owner approval.
+
+KNOWN CURRENT STATE / BLOCKERS
+- Cloud Video Factory test previously failed on Blender 5.0.1 because BLENDER_EEVEE_NEXT is not an available engine enum; installed Blender exposes BLENDER_EEVEE.
+- Studio Bot Tests previously failed because tests hard-coded 4 queue items / 3 briefs while the queue had 5 items / 4 briefs.
+- Test adjustment commit: f9536213980ea0123955c0f27040e9c97593431d.
+- Video Factory schedule was changed to 08:15 UTC by commit b2eba300c12717bf6e37e3252f9a02957b0e8851. Verify actual workflow execution and handle daylight-saving changes.
+- Previous Canva/Runway routes required paid plans or owner acceptance. Do not use them. Wan 2.2 route required owner's HF_TOKEN/quota; do not invent or expose tokens.
+- Cloudflare Worker previously performed bounded status checks/workflow dispatch, not a proven full ChatGPT command/response loop.
+- The Fun episode 1 is published, but do not claim its original MP4 is stored unless verified. Other scripts/briefs are not completed videos.
+
+VIDEO ACCEPTANCE GATE
+A video is complete only if a real playable MP4 exists; ffprobe verifies duration, size, resolution, frame rate and audio; representative frames have been inspected for visual quality; content matches the channel brief; QA evidence is saved as a workflow artifact or existing free storage. A script, still image, Blender project, green workflow status or uninspected MP4 is not a finished video.
+Never publish without rights, verified account permissions, QA and required owner approval.
+
+OPERATING RULES
+- Read current file and SHA before editing. Never overwrite stale content.
+- Verify every change and CI result. Save evidence.
+- Retry safe reads once. Never blindly repeat writes or create duplicate content.
+- On failure, record exact error, action, time and check partial side effects.
+- Never expose secrets, tokens or passwords in logs or repo.
+- Never claim revenue without payment evidence.
+- Continue independent safe work when one item is blocked.
+- Do not claim background execution unless an actual run record proves it.
+- Do not stop after writing a plan. Stop only when safe work is done or a real owner-only blocker remains.
+
+STATUS MARKERS
+✓ = completed and verified
+… = in progress
+X = not done / blocked
+
+AFTER EACH RUN
+Update STUDIO_CONTINUATION.txt, docs/BUSINESS_STATUS.md, relevant QA reports and content_queue.json. Record exact result, commit/run/artifact links, verification, blockers and one precise next action.
+
+CONTROLLER LOOP
+1. Read this contract and current repo state.
+2. Inspect latest commits, Actions runs, jobs, logs and artifacts.
+3. Choose the highest-priority unfinished safe task.
+4. Send ChatGPT that exact task and its acceptance criteria via supported integration.
+5. ChatGPT executes and verifies; Controller checks repo evidence.
+6. Update status and repeat without waiting for owner or phone.
+7. If ChatGPT round-trip control is unsupported, state so honestly and continue cloud-side work.
+
+BUSINESS IS DONE ONLY WHEN
+All four channels have verified production pipelines; Video Bot produces real QA-passed MP4s for each; cloud schedule and monitoring have proven runs; publishing is working where authorized or owner steps are precisely documented; daily Shorts can be consistently produced; monetization routes are prepared; docs and metrics reflect reality.
+
+NEXT ACTION
+Immediately inspect workflow runs after b2eba300c12717bf6e37e3252f9a02957b0e8851. Fix Blender and test failures, rerun, obtain and inspect a real MP4 artifact, then continue to the next channel.
