@@ -13,7 +13,7 @@ This is an execution specification, not a claim that monetisation is already act
 
 ## Fastest direct-support route: Ko-fi → owner's PayPal
 
-Ko-fi is the first direct-support route to set up because it sends each supporter payment directly to the connected PayPal or Stripe account, without a Ko-fi-held balance or minimum payout. On Ko-fi Free mode, one-time tips carry 0% Ko-fi service fee; PayPal/Stripe processing fees still apply. Keep EUR as the page currency to avoid unnecessary currency conversion. Set a sensible suggested support amount (for example €3 or €5), not €0.01, because fixed payment-processing fees make tiny payments uneconomic. The owner must create the page and connect PayPal. Do not mark this route live until the page is public and a real test payment is reconciled.
+Ko-fi is the first direct-support route to set up because it sends each supporter payment directly to the connected PayPal or Stripe account, without a Ko-fi-held balance or minimum payout. Ko-fi Free mode charges 0% service fee on one-time tips; PayPal/Stripe processing fees still apply. Important: Ko-fi currently starts new creators in Contributor status, which charges 5% on one-time tips. The owner must explicitly opt out of Contributor/Standard mode in Payment Settings to use Free mode and the 0% one-time-tip rate. Keep EUR as the page currency to avoid unnecessary currency conversion. Set a sensible suggested support amount (for example €3 or €5), not €0.01, because fixed payment-processing fees make tiny payments uneconomic. The owner must create the page and connect PayPal. Do not mark this route live until the page is public and a real test payment is reconciled.
 
 Prepared page copy: `marketing/KOFI_PAGE_COPY.md`.
 
@@ -24,7 +24,7 @@ Official references:
 
 ## Revenue tracks to activate in parallel
 
-1. **Direct support (Ko-fi → PayPal)** — create the page, use EUR, choose Ko-fi Free/0% one-time tip fee mode, connect PayPal, test and reconcile.
+1. **Direct support (Ko-fi → PayPal)** — create the page, use EUR, explicitly opt out of the default Contributor/Standard mode to select Free (0% one-time-tip service fee), connect PayPal, test and reconcile.
 2. **Platform creator monetisation** — check eligibility, country availability, age/account requirements, minimum audience/watch thresholds, payout methods and tax onboarding for each connected account. Apply as soon as eligible.
 2. **Affiliate revenue** — identify relevant, reputable affiliate programmes for each channel (music tools, creator gear, family-safe educational products, automotive tools/parts). Apply only where the programme permits the channel's content and audience. Disclose affiliate relationships clearly.
 3. **Direct commercial offers** — prepare a media kit and simple rate card for sponsorships, product demonstrations and licensed original music. Do not claim audience figures that have not been verified.
