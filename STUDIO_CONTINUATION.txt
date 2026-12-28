@@ -86,3 +86,22 @@ NEXT ACTION
 1. Keep the existing daily same-chat Studio Operator automation enabled; verify its first actual scheduled run and output after its scheduled window.
 2. Do not create another automation: the account is at its active automation limit and the existing daily task is the same-chat route currently available.
 3. If a supported ChatGPT capability becomes available that lets an authorized external agent send and read messages in this exact conversation, implement and test a harmless V round-trip before claiming the controller works. Until then, report this as a platform integration blocker, not as installed.
+
+
+SESSION UPDATE — 2026-12-28 18:34 UTC — CLOUD VIDEO FACTORY INSTALLED / FIRST RUNNING
+- User explicitly directed immediate execution and asked that the cloud system continue even if the phone breaks or is offline.
+- Added production/render/turbo_air_power.py: a Blender EEVEE Next vertical 3D turbocharger explainer renderer (720x1280, 24 fps, 6 seconds), with animated turbine blades, metallic materials, studio lighting and typography.
+- Added .github/workflows/cloud-video-factory.yml: GitHub-hosted Ubuntu runner installs Blender and FFmpeg, renders MP4, validates existence/size/duration using ffprobe, then uploads MP4 + QA metadata as a 14-day artifact.
+- Enabled three execution routes: daily schedule at 07:15 UTC, manual workflow_dispatch, and push trigger when the renderer/workflow changes. No owner phone, local computer, paid API, publishing token or new secret is required for this prototype.
+- The first actual cloud render run is running: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52359090858 (run id 52359090858). At handoff time it was still in_progress; no MP4 artifact or successful QA is yet verified.
+- Added documentation docs/CLOUD_VIDEO_FACTORY.md.
+- Added production/music/rise-above-daily-shorts.md to the content queue. It defines six daily distinct Shorts edits for the 28 Dec–2 Jan countdown. The brief now contains required storyboard, visual direction, caption and publication gate sections.
+- The first three CI runs after adding the campaign failed because the new brief lacked required sections. Root cause confirmed from workflow logs; fixed in commit 23dc1b1f342ab3eda59d2dd2c29b72fba681380a. Replacement test run 52359157714 was queued at handoff time.
+- The first renderer is only a Mechanic channel prototype. Four-channel production, Music source integration, final-quality review, and publishing are NOT complete. No auto-publishing was enabled.
+- No changes were made to the 13 bot modules, Cloudflare Worker, secrets, bindings, connected accounts, or publishing permissions.
+
+NEXT ACTION
+1. Poll cloud render run 52359090858 and inspect its exact logs/artifact. Fix only verified errors, then rerun safely.
+2. Verify test run 52359157714 passes.
+3. Inspect the exported MP4 and frames for visual quality and audio. Do not mark the asset ready or publish based only on workflow success.
+4. Extend the same cloud renderer to Fun and Kid after the first render passes QA. Music Shorts require the real approved audio master; do not fabricate replacement audio.
