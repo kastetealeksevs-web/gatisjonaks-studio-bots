@@ -139,6 +139,9 @@ def main() -> int:
     if args.command == "revenue":
         from studio_bots.operations import revenue_report
         return revenue_report()
+    if args.command == "production-audit":
+        from studio_bots.production import production_audit
+        return production_audit()
     return 0
 
 if __name__ == "__main__":
