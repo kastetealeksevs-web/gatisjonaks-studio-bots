@@ -1,0 +1,121 @@
+# Gatisjonaks Studio — pilnais biznesa stāvoklis
+Pēdējais pārskats: 2026-12-28
+Budžets: €0
+Avoti: projekta sarunu konteksts līdz 2026-12-28, GitHub repozitorijs, satura rinda, ražošanas briefi, monetizācijas dokumenti, savienoto kontu analītikas momentuzņēmums un pārbaudītie GitHub Actions rezultāti.
+
+## Statusu nozīme
+- VERIFIED_DONE: pabeigts un pierādījums pārbaudīts.
+- IN_PROGRESS: daļēji izveidots vai darbojas, bet nav pilnībā pārbaudīts.
+- BLOCKED: nepieciešama ārēja piekļuve, konta tiesības, tehnoloģija vai īpašnieka darbība.
+- NOT_STARTED: nav izveidots vai nav pierādījuma par izpildi.
+- READY_FOR_QA: gatavs pārbaudei, bet vēl nav apstiprināts kā pabeigts.
+
+Svarīgi: dokumenta esamība, plāns vai sekmīgs tests pats par sevi nenozīmē, ka bizness, video ražošana, publicēšana vai ieņēmumi ir pilnībā darbībā.
+
+## 1. Biznesa mērķis un nemainīgie nosacījumi
+
+| Joma | Mērķis / lēmums | Statuss | Piezīme |
+|---|---|---|---|
+| Biznesa zīmols | Gatisjonaks Studio | VERIFIED_DONE | Aktīvais projekts. Vecais CGUG/kazino projekts nav šī biznesa daļa. |
+| Kanāli | Gatisjonak Music, Gatisjonaks Fun, Gatisjonaks Kid, Gatisjonaks Mechanic | VERIFIED_DONE | Četri atsevišķi zīmoli un satura plūsmas. |
+| Budžets | €0 | VERIFIED_DONE | Nekādu maksas plānu, API, reklāmu vai automātisku maksājumu bez īpašnieka atļaujas. |
+| Kvalitāte | Premium, moderna 3D/immersive vizuālā un audio kvalitāte | IN_PROGRESS | 3D–8D ir kvalitātes/imersijas mērķis, nevis burtisks formāts. Zemas kvalitātes 2D prototipi nav gala produkts. |
+| Valodas | Angļu, krievu, latviešu un valodneitrāls vizuālais saturs atbilstoši kanālam | IN_PROGRESS | Nevajag katru video mehāniski dublēt visās trīs valodās. |
+| Monetizācija | Sākt pēc iespējas ātrāk ar likumīgiem bezmaksas ceļiem | IN_PROGRESS | Ieņēmumi nav apstiprināti, kamēr nav īsta maksājuma pierādījuma. |
+| Automatizācija | Mākoņos, nevis lietotāja telefonā | IN_PROGRESS | Bezmaksas infrastruktūra negarantē 24/7 nepārtrauktu darbu. |
+| Īpašnieka robežas | Īpašnieks veic identitāti, juridiskos, nodokļu, līgumu, kontu un maksājumu apstiprinājumus | VERIFIED_DONE | Operators sagatavo precīzu nodošanu, nevis izliekas par īpašnieku. |
+
+## 2. Četru kanālu satura progress
+
+| Kanāls / saturs | Kas izdarīts | Statuss | Kas vēl jādara |
+|---|---|---|---|
+| Gatisjonaks Fun — “Eņģeļi bija aizņemti | 1. sērija” | Lietotājs apstiprināja, ka pilnā 2 minūšu epizode publicēta TikTok 2026-12-27. Satura rindā atzīmēta publicēta tikai TikTok platformā. | Pārbaudīt publisko URL un konta identitāti; nepiedēvēt citām platformām. |
+| Gatisjonaks Fun — 2. sērija | Izveidots pilns 9:16 premium 3D ražošanas briefs ar ainu plānu, humoru, skaņu un publicēšanas vārtiem. | IN_PROGRESS | Jāizveido reāls 3D video fails, skaņa, subtitri, QA; tikai tad publicēšana. |
+| Gatisjonak Music — “Nakts signāls” | Izveidots 45–60 sekunžu 9:16 3D teaser briefs. | BLOCKED | Nepieciešams apstiprināts oriģinālais audio master/stems un tiesību apstiprinājums; tad renderēt un pārbaudīt. |
+| Gatisjonaks Kid — “Kāpēc mēness seko mums?” | Izveidots 50–65 sekunžu 9:16 izglītojošs 3D briefs, ar perspektīvas skaidrojumu un faktu atrunām. | IN_PROGRESS | Izveidot reālu video, veikt pieaugušā satura/vecumam atbilstošuma pārbaudi un Made-for-Kids iestatījumu pārbaudi. |
+| Gatisjonaks Mechanic — “Turbo: kā gaiss nonāk motorā” | Izveidots 60–75 sekunžu 9:16 tehnisks 3D briefs ar gaisa plūsmas shēmu un drošības/faktu vārtiem. | IN_PROGRESS | Izveidot reālu 3D renderu, tehniski pārbaudīt detaļu izvietojumu un stāstījumu. |
+| Premium video ražošana | Ir ražošanas briefi, satura rindas un QA pārbaudes rīks. | BLOCKED | Pašreizējā GitHub/Python sistēma pati nerenderē premium 3D video. Nepieciešams reāli pieejams bezmaksas renderēšanas/generēšanas ceļš. |
+| Publicēšana | TikTok publicēta 1 Fun epizode pēc lietotāja apstiprinājuma. Publicēšanas vārti Python sistēmā ir manuāli. | IN_PROGRESS | Oficiālo API piekļuves, atsevišķu kanālu kontu un publicēšanas atļauju pārbaude; automātiska publicēšana paliek izslēgta. |
+
+## 3. Tehniskā infrastruktūra un automatizācija
+
+| Komponents | Kas izdarīts / pierādījums | Statuss | Atlikušais darbs |
+|---|---|---|---|
+| GitHub projekts | Publisks repozitorijs https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots | VERIFIED_DONE | Turpināt izmantot kā koda un progresa avotu. |
+| Python rīku komplekts | Audit, team, package, media, analytics, ops-report, revenue un production-audit komandas dokumentētas. | IN_PROGRESS | Pārbaudīt katru komandu un tās reālo lietojumu; neuzskatīt reģistru par pilnu autonomiju. |
+| 13 moduļu reģistrs | Telegram Control ir working; pārējie 12 ir partial: Studio Manager, Views, Growth, Trend, Competitor, Content, Video, Voice, Publishing, Analytics, Monetization, Quality. | IN_PROGRESS | Pabeigt pa vienam ar testiem un reālu integrāciju. |
+| Telegram Worker | Cloudflare Worker “gatisjonaks-studio-telegram”; komandas /status, /boti, /dziesma, /kanali, /turpinat, /palidziba, /atskaite. | IN_PROGRESS | End-to-end pārbaudīt visas komandas un kļūdu paziņojumus. |
+| GitHub Actions | Nedēļas operāciju atskaite palaista; artefakta nosaukums weekly-operations-brief; iepriekšējais veiksmīgais run ID 52282213327. | VERIFIED_DONE | Pārbaudīt katru jauno artefaktu pirms apgalvot, ka tas pieejams. |
+| Production audit | production.py, tests/test_production.py un CLI production-audit ieviesti. CI run 52315896581 izgāja 12 testus; run 52316016627 veiksmīgi izpildīja workflow soļus. | VERIFIED_DONE | Artefakta pieejamība pēc pēdējā run vēl nebija neatkarīgi apstiprināta; neapgalvot, ka tas lejupielādējams, kamēr pārbaudīts. |
+| Ražošanas failu validācija | Pārbauda brief failu, 9:16, video aktīva faila esamību, QA pierādījumus un publicēšanas apstiprinājumu. | VERIFIED_DONE | Tas ir validācijas rīks, nevis video renderētājs. |
+| Autonomās darbības noteikumi | AUTONOMOUS_STUDIO_RULES.txt izveidots un pārbaudīts GitHub. | VERIFIED_DONE | Jāievēro katrā jaunā automātiskā izpildē un katrā V turpinājumā. |
+| Sarunu pāreja / konteksts | Operators konfigurēts darbam new_chat režīmā un lasa GitHub noteikumus. | IN_PROGRESS | Pilna iepriekšējās sarunas transkripta automātiska izgūšana nav garantēta. Kanoniskajam statusa failam jāglabā visi lēmumi un progress. |
+| Apstiprinājumu paziņojumi Telegram | Telegram vadības bots pastāv, bet automātiska approval/V/continue ķēde nav end-to-end pārbaudīta. | BLOCKED | Izveidot un testēt reālu paziņojumu, pauzes, V saņemšanas un atsākšanas mehānismu. |
+| Nepārtraukta 24/7 izpilde | Ir ieplānotas mākoņa automatizācijas, nevis nepārtraukts process. | BLOCKED | Nedrīkst solīt 24/7; jāpārbauda plāna biežuma ierobežojumi un jāizvēlas bezmaksas alternatīva, ja iespējams. |
+
+## 4. Monetizācija un auditorija
+
+| Ieņēmumu ceļš / platforma | Kas zināms | Statuss | Nākamais solis |
+|---|---|---|---|
+| Ko-fi tiešais atbalsts | Sagatavots lapas teksts, EUR cenu ieteikumi €3/€5/€10 un iestatīšanas instrukcijas. Lapa nav pierādīta kā izveidota. | BLOCKED | Īpašniekam izveidot lapu, pieslēgt PayPal, izvēlēties Free režīmu un pārbaudīt īstu testa maksājumu. https://ko-fi.com/ |
+| PayPal | Vēlamais izmaksu galamērķis tikai tad, ja platforma to oficiāli atbalsta un komisijas ir pieņemamas. | BLOCKED | Īpašnieka konta pieslēgšana un pārbaude. |
+| TikTok analītika | Savienotais konts uzrāda “Kārumniece💣”, 40 sekotājus un 28 konta video skatījumus 28 dienās. | BLOCKED | Īpašniekam jāapstiprina, ka tas ir pareizais Studio konts; TikTok Studio jāpārbauda Creator Rewards pieejamība. https://www.tiktok.com/tiktokstudio |
+| Instagram analītika | @gatisonaks, 237 sekotāji, 501 dienas skatījumu summa, 335 dienas reach summa, +5 sekotāji, 7 likes, 2 komentāri. Reach summa nav unikālais 28 dienu reach. | IN_PROGRESS | Pārbaudīt konta identitāti un Professional Dashboard monetizācijas statusu. https://www.instagram.com/ |
+| Instagram Gifts | Pašreizējais 237 sekotāju skaits ir zem readiness dokumentā minētā 5,000 sliekšņa. | NOT_STARTED | Audzēt auditoriju un pārbaudīt aktuālo in-app eligibility. |
+| YouTube analītika | Savienotais “Gatisjonak” kanāls: 72 views, 77 watch minutes, 2 likes, 2 shares, 0 net subscribers periodā. | IN_PROGRESS | Īpašniekam jāapstiprina, kuram no četriem kanāliem tas pieder. |
+| YouTube YPP | Īrija ir paplašinātā YPP pieejamības sarakstā; kanālu atsevišķie sliekšņi un atbilstība nav pārbaudīta. | NOT_STARTED | Katram kanālam atsevišķi pārbaudīt Studio Earn cilni. |
+| TikTok Creator Rewards | Publicētie programmas sliekšņi un reģiona pieejamība nav pierādīti konkrētajam kontam; Īrijas pieejamība nav apstiprināta. | NOT_STARTED | Pārbaudīt pašā TikTok Studio; nemainīt reģionu un neapiet ierobežojumus. |
+| Amazon.ie affiliate | Dokumentēti pieteikšanās un izmaksu nosacījumi; nav pierādījuma par apstiprinātu partnera kontu. Izmaksa bankas pārskaitījumā, nevis PayPal. | NOT_STARTED | Vispirms izveidot pietiekamu oriģinālu publisku saturu un auditoriju, tad pieteikties, ja atbilst. |
+| Sponsori | Nav apstiprinātu sponsorēšanas līgumu vai ieņēmumu. | NOT_STARTED | Sagatavot patiesu media kit pēc kontu identitātes un metrikas pārbaudes; līgumus apstiprina īpašnieks. |
+| Oriģinālās mūzikas licences | Ieņēmumu virziens identificēts, bet nav gatava kataloga/licences dokumentu. | NOT_STARTED | Sagatavot tikai pēc tiesību un master failu apstiprinājuma. |
+| Digitālie produkti | Ideja/ieņēmumu virziens dokumentēts, bet nav publicēta produkta. | NOT_STARTED | Izveidot vienu pārbaudāmu produktu, ievērojot €0 budžetu un Kid kanāla vecāku/audzinātāju mērķēšanu. |
+| Google Ads | Lietotnē uz lietotāja telefona instalēts Google Ads, bet nav pierādīta savienota vai aktīva reklāmas konta darbība. | NOT_STARTED | Nekādas maksas kampaņas bez budžeta un īpašnieka skaidras atļaujas. |
+| Reāli ieņēmumi | Repozitorijā ir ieņēmumu uzskaites struktūra, bet nav pārbaudīta ienākuma maksājuma. | NOT_STARTED | Ieņēmumus atzīmēt tikai pēc maksājuma pierādījuma un komisiju saskaņošanas. |
+
+## 5. AI rīki, bezmaksas kredīti un alternatīvas
+
+| Rīks / ceļš | Pārbaudītais stāvoklis | Statuss | Nākamais solis |
+|---|---|---|---|
+| Free.ai | Kontā iepriekš rādīja 30,000 bezmaksas tokenu dienā; katalogā bija video modeļi, bet pieejamajos savienotajos rīkos nebija video ģenerēšanas darbības. | IN_PROGRESS | Katrā izpildē atkārtoti pārbaudīt rīku darbības un kvotu; modeļa nosaukums katalogā nav pierādījums ģenerēšanas pieejamībai. |
+| Runway | Free plāns iepriekš bija 480/500 kredītu; video ģenerēšana bija bloķēta plāna tiesību dēļ. | BLOCKED | Neveikt upgrade un neatkārtot to pašu bloķēto ģenerēšanu; pārbaudīt tikai tad, ja mainās konta pieejamība. |
+| Higgsfield Grants | Oficiāla iespēja atlasītiem autoriem saņemt līdz 200,000 kredītu; prasīts vismaz 1 minūtes pabeigts publisks Open Project video; atlase nav garantēta, projektam jāpaliek publiskam 3 mēnešus. | BLOCKED | Vispirms likumīgi izveidot kvalitatīvu 1 minūtes projektu bez maksas, tad īpašnieks/Operators var sagatavot godīgu pieteikumu. https://higgsfield.ai/grants |
+| Reklāmu skatīšanās kredīti | Automatizēta reklāmu skatīšanās, klikšķi vai cilvēka imitēšana ir aizliegta. | VERIFIED_DONE | Nekad neizmantot; meklēt oficiālus grantus un promo kredītus. |
+| Atvērtā koda renderēšana | Vēl nav pierādīts pilns gala video process ar pieejamo aparatūru/infrastruktūru. | NOT_STARTED | Pārbaudīt reāli izpildāmu bezmaksas renderēšanas ķēdi un kvalitāti. |
+
+## 6. Īpašnieka darbības, kas tiešām nepieciešamas
+1. Apstiprināt, vai TikTok analītikas konts “Kārumniece💣” ir pareizais Gatisjonaks Studio konts.
+2. Apstiprināt, kuram kanālam pieder YouTube “Gatisjonak” konts; pārējie trīs YouTube kanāli nav pierādīti.
+3. Izveidot Ko-fi lapu, pieslēgt PayPal, izvēlēties Free režīmu un veikt testa maksājumu.
+4. Pārbaudīt TikTok/Instagram/YouTube monetizācijas statusu pašās kontu vadības lapās.
+5. Nodrošināt oriģinālo “Nakts signāls” audio master un tiesību apstiprinājumu.
+6. Veikt juridiskas, nodokļu, identitātes, līgumu un maksājumu darbības tikai pašam īpašniekam.
+
+## 7. Prioritārais izpildes saraksts operatoram
+1. Izveidot un pārbaudīt īstu premium 3D video ražošanas ceļu ar €0, sākot ar Fun 2. sēriju; ja pēc diviem jēgpilniem mēģinājumiem neizdodas, fiksēt bloķētāju un pāriet uz nākamo kanālu.
+2. Pārbaudīt pieejamos bezmaksas AI/renderēšanas rīkus un oficiālos grantus; neveikt maksas darbības.
+3. Izveidot īstus renderētus video Kid un Mechanic briefiem, pārbaudīt faktus, skaņu, subtitrus un failu atskaņošanu.
+4. Music: gaidīt oriģinālo master failu; sagatavot visu pārējo, ko iespējams izdarīt bez tā.
+5. Pabeigt Telegram vadības komandu un paziņojumu testus; atsevišķi pierādīt approval → V → resume ķēdi.
+6. Pabeigt monetizācijas kontu eligibility pārbaudes, sagatavot īpašnieka handoff un veidot reālus ienākumu ceļus.
+7. Pabeigt 12 partial moduļus tikai pēc tam, kad video/ieņēmumu galvenie šķēršļi ir risināti.
+8. Katrā izpildē atjaunināt šo failu ar datumu, pierādījumu saitēm un statusa maiņām.
+
+## 8. Pamatfaili un tiešās saites
+- Autonomās darbības noteikumi: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/AUTONOMOUS_STUDIO_RULES.txt
+- README: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/README.md
+- Monetizācijas plāns: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/MONETISATION_NOW.md
+- Monetizācijas matrica: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/MONETISATION_READINESS_MATRIX.md
+- Īpašnieka darbības: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/OWNER_ACTIONS.md
+- Ko-fi lapas teksts: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/marketing/KOFI_PAGE_COPY.md
+- Platformu analītikas momentuzņēmums: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/reports/platform_metrics_snapshot_2026-12-28.md
+- Satura rinda: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/data/content_queue.json
+
+## 9. Pārlasīšanas un konteksta atjaunošanas protokols
+KATRĀ jaunā sarunā, katrā ieplānotā izpildē un katru reizi, kad tiek saņemts V:
+1. No sākuma līdz beigām pārlasi AUTONOMOUS_STUDIO_RULES.txt.
+2. No sākuma līdz beigām pārlasi šo BUSINESS_STATUS.md.
+3. Pārlasi README.md, data/content_queue.json, docs/OWNER_ACTIONS.md, monetizācijas dokumentus, jaunāko platform_metrics_snapshot atskaiti, ražošanas briefus, pēdējo statusa/ops atskaiti un jaunākos GitHub commits/workflow rezultātus.
+4. Salīdzini failos norādīto ar faktisko kontu/artefaktu stāvokli. Ja ir pretruna, dod priekšroku jaunākam pārbaudāmam pierādījumam, nevis vecam tekstam.
+5. Izveido īsu iekšēju lēmumu kopsavilkumu: kas VERIFIED_DONE, kas IN_PROGRESS, kas BLOCKED, kas NOT_STARTED, kurš ir nākamais konkrētais uzdevums.
+6. Turpini no augstākās prioritātes nepabeigtā uzdevuma. Nekad nesāc no nulles, neprasi lietotājam atkārtot jau fiksētus lēmumus un neveido dublikātus.
+7. Ja iepriekšējās sarunas pilns transkripts nav pieejams, nemelo, ka esi to izlasījis. Izmanto šo kanonisko statusa failu un citus projekta pierādījumus kā pilnu nodoto kontekstu. Pievieno jaunus lēmumus šim failam, lai tie saglabātos nākamajai sarunai.
