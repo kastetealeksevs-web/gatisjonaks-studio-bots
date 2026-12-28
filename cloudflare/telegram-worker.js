@@ -2,6 +2,7 @@ const OWNER = "kastetealeksevs-web";
 const REPO = "gatisjonaks-studio-bots";
 const API = "https://api.github.com";
 const MODEL = "@cf/ibm-granite/granite-4.0-h-micro";
+const OPENAI_MODEL = "gpt-6-luna";
 const MAX_AI_CALLS_PER_DAY = 4;
 
 async function tg(token, method, body) {
@@ -90,15 +91,42 @@ async function runAgent(env, scheduled = false) {
     "OPEN AGENT ISSUE:\n" + JSON.stringify(issue ? {title:issue.title, body:issue.body, state:issue.state} : null),
     "RECENT WORKFLOW RUNS:\n" + JSON.stringify(runSummary)
   ].join("\n\n");
-  const answer = await env.AI.run(MODEL, {
-    messages: [
-      { role: "system", content: "Atgriez tikai JSON objektu. Nepievieno Markdown." },
-      { role: "user", content: prompt }
-    ],
-    max_tokens: 220,
-    temperature: 0.1
-  });
-  const raw = answer?.choices?.[0]?.message?.content || "";
+  let raw = "";
+  if (env.OPENAI_API_ENABLED === "true") {
+    if (!env.OPENAI_API_KEY) throw new Error("OpenAI API ir ieslēgts, bet Worker secret OPENAI_API_KEY nav pievienots.");
+    const response = await fetch("https://api.openai.com/v1/responses", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${env.OPENAI_API_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        model: OPENAI_MODEL,
+        instructions: "Tu esi Gatisjonaks Studio operāciju aģents. Atgriez tikai derīgu JSON objektu bez Markdown.",
+        input: prompt,
+        max_output_tokens: 300
+      })
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data?.error?.message || `OpenAI API kļūda ${response.status}`);
+    raw = (data.output || [])
+      .filter(item => item.type === "message")
+      .flatMap(item => item.content || [])
+      .filter(item => item.type === "output_text")
+      .map(item => item.text || "")
+      .join("\\n");
+    if (!raw) throw new Error("OpenAI Responses API neatgrieza teksta atbildi.");
+  } else {
+    const answer = await env.AI.run(MODEL, {
+      messages: [
+        { role: "system", content: "Atgriez tikai JSON objektu. Nepievieno Markdown." },
+        { role: "user", content: prompt }
+      ],
+      max_tokens: 220,
+      temperature: 0.1
+    });
+    raw = answer?.choices?.[0]?.message?.content || "";
+  }
   let decision;
   try {
     const match = raw.match(/\{[\s\S]*\}/);
