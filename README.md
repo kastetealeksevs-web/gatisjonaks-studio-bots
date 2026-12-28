@@ -69,6 +69,7 @@ The publication gate stays manual. The system can prepare and audit a publicatio
 
 Monetisation is an active workstream, not a future-only phase. The verified platform requirements, account eligibility gates, payout constraints and next actions are tracked in:
 
+- `marketing/KOFI_PAGE_COPY.md` (prepared direct-support page copy; owner must connect PayPal)
 - `docs/MONETISATION_NOW.md`
 - `docs/MONETISATION_READINESS_MATRIX.md`
 - `config/monetization.json`
