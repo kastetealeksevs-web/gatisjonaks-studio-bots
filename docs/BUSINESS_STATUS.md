@@ -270,3 +270,16 @@ Pierādījumi: https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-fast
 - Premium video ražošana: **BLOCKED** līdz reāli pieejamam €0 renderēšanas ceļam vai īpašnieka droši nodotam HF tokenam / skaidri apstiprinātam alternatīvam dzinējam.
 - Trīs nepublicētie video: joprojām nav reālu eksportētu mediju failu; saglabājas iepriekšējie IN_PROGRESS/BLOCKED stāvokļi.
 - Nākamā operatora darbība: pārbaudīt citu likumīgu €0 renderēšanas ceļu bez īpašnieka privātām piekļuves atslēgām. Ja tāda nav, sagatavot vienu precīzu īpašnieka darbību un turpināt citus neatkarīgus, drošus biznesa uzdevumus.
+
+
+## 13. ChatGPT turpināšanas kontroliera pārbaude — 2026-12-28
+
+| Komponents | Pārbaudītais stāvoklis | Statuss | Atlikušais darbs |
+|---|---|---|---|
+| ChatGPT Studio Operator | Esošā automatizācija ir aktīva, daily flexible, existing_chat režīmā; nākamais plānotais logs 2026-12-28 19:00 UTC. Iepriekšējā izpildes vēsture bija tukša. | IN_PROGRESS | Pārbaudīt pirmo faktisko plānoto izpildi un tās saturu. |
+| Tūlītēja izpilde | run_now pieprasījums pieņemts ar norādi izpildīt saglabāto uzdevumu šajā sarunā. | IN_PROGRESS | Tas nav pierādījums fonā strādājošam nepārtrauktam aģentam. |
+| Cloudflare Telegram Worker | Deployed Worker, sešu stundu cron, AI un KV bindings ir pārbaudīti. | IN_PROGRESS | Tas izvērtē statusu un var palaist tikai esošo GitHub audita/testu workflow; tas nevada šo ChatGPT sarunu. |
+| ChatGPT ziņojumu ievade/atbildes nolasīšana | Savienotais Browser piedāvā tikai atvērto cilņu nolasīšanu; nav atbalstītas darbības, kas nosūta ziņojumu šai sarunai un nolasa atbildi. | BLOCKED | Nepieciešama oficiāli atbalstīta ChatGPT ārējās vadības integrācija. Neizmantot privātas API vai neapstiprinātus apiešanas ceļus. |
+| Īpašnieka ierīce | Īpašnieks strādā tikai no telefona. | VERIFIED_DONE | Visi turpmākie īpašnieka soļi jāpielāgo Android/mobilajai videi; nepieprasīt datoru. |
+
+Svarīgi: Telegram bots + GitHub audita palaidējs + ikdienas ChatGPT automatizācija nav tas pats, kas ārējs bots, kurš sūta V šai sarunai un saņem tās atbildes. Šāds round-trip nav uzstādīts vai pārbaudīts. Netika mainīti Worker kodi, noslēpumi, bindings, 13 moduļi vai publicēšanas iestatījumi. Netika aktivizēti maksas pakalpojumi.
