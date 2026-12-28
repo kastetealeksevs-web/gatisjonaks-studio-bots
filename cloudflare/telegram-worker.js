@@ -114,7 +114,7 @@ async function runAgent(env, scheduled = false) {
       .flatMap(item => item.content || [])
       .filter(item => item.type === "output_text")
       .map(item => item.text || "")
-      .join("\\n");
+      .join("\n");
     if (!raw) throw new Error("OpenAI Responses API neatgrieza teksta atbildi.");
   } else {
     const answer = await env.AI.run(MODEL, {
