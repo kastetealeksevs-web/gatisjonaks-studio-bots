@@ -1,3 +1,5 @@
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -43,6 +45,25 @@ class ProductionAuditTests(unittest.TestCase):
                 "production_brief": "../outside.md", "asset_path": "",
             }, root)
             self.assertTrue(any("outside the repository" in issue for issue in result["issues"]))
+
+
+    def test_production_audit_cli_writes_report(self):
+        root = Path(__file__).resolve().parents[1]
+        report = root / "reports" / "production_readiness.md"
+        if report.exists():
+            report.unlink()
+        env = os.environ.copy()
+        env["PYTHONPATH"] = str(root / "src")
+        result = subprocess.run(
+            [sys.executable, "-m", "studio_bots.cli", "production-audit"],
+            cwd=root, env=env, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue(report.is_file())
+        content = report.read_text(encoding="utf-8")
+        self.assertIn("# Production readiness audit", content)
+        self.assertIn("Queue items: 4", content)
+        self.assertIn("Verified assets: 0", content)
 
 
 if __name__ == "__main__":
