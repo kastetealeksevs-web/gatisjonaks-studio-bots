@@ -1,6 +1,11 @@
 name: Cloud Video Factory
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/cloud-video-factory.yml"
+      - "production/render/**"
   workflow_dispatch:
     inputs:
       channel:
