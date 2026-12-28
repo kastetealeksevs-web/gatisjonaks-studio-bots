@@ -199,3 +199,20 @@ Avoti: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/ru
 - Secinājums: auditēšanas un artefakta ceļš tagad ir funkcionāls un pierādīts. Tas **nav** pierādījums, ka video ir saražoti. Music/Kid/Mechanic joprojām nav gala MP4; premium video ģenerēšanas/renderēšanas ceļš paliek galvenais ražošanas bloķētājs.
 
 Pierādījumi: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52342153323 ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52342130493 ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/src/studio_bots/cli.py ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/tests/test_production.py
+
+
+## 16. Bezmaksas GPU maršruta pārbaude — 2026-12-28 16:59 UTC
+
+- Pārbaudīti oficiālie Google Colab resursu noteikumi: bezmaksas GPU pieejamība ir ierobežota un mainīga, nav garantēta, aparatūras tips un lietošanas limiti mainās; bezmaksas notebook sesijas var ilgt līdz 12 stundām atkarībā no pieejamības. Tas nav drošs pamats autonomai, garantētai video ražošanai.
+- Pārbaudīta Kaggle oficiālā notebook dokumentācija: norādītas P100 vai T4 x2 GPU konfigurācijas un līdz 12 stundām sesijai. Tomēr šī ir interaktīva notebook vide, nevis nepārtraukts serviss.
+- Salīdzināts ar oficiālo Wan 2.2 TI2V-5B dokumentāciju: vienas GPU 720p inference prasība ir vismaz 24 GB VRAM. Kaggle dokumentētā P100/T4 konfigurācija šo viena GPU prasību nepierāda; divu GPU apvienošanu nevar pieņemt kā garantētu risinājumu. Tāpēc netiek solīts, ka Kaggle bezmaksas tier spēs renderēt premium video.
+- Secinājums: bezmaksas GPU notebook ir iespējams izmēģinājuma ceļš tikai pēc konkrētas pieejamās aparatūras pārbaudes, bet tas nav drošs autonoms production backend. Šobrīd nav konstatēts verificēts €0 GPU ceļš, kas izpilda 3D/video kvalitātes un uzticamības prasības.
+
+Avoti: https://research.google.com/colaboratory/intl/en-GB/faq.html ; https://www.kaggle.com/docs/notebooks ; https://github.com/Wan-Video/Wan2.2
+
+## 17. Jaunākā izpildes pārbaude — 2026-12-28 16:59 UTC
+
+- Production audit CLI defekts novērsts un regresijas tests pievienots; iepriekšējās sadaļas 15. pierādījumi saglabājas.
+- Ledger atjauninājuma CI run `52342247580`: unit testu, komandas un production-audit soļi visi atgrieza `success`; artefakts `production-readiness-audit` (ID `18068139063`, 742 bytes) jau ir izveidots. GitHub run gala statuss pārbaudes brīdī vēl bija `in_progress`, tāpēc gala workflow `completed/success` vēl nav apgalvots.
+
+Pierādījums: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52342247580
