@@ -254,3 +254,19 @@ Pierādījumi: https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-fast
 | Īstenošanas uzdevums | GitHub Issue #1 izveidots ar arhitektūras prasībām, drošības vārtiem un pieņemšanas testiem. | IN_PROGRESS | Izveidot kodu, testus, izvietot un pierādīt vienu pilnu ciklu. https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/issues/1 |
 
 **Svarīgs precizējums:** iepriekšējais apgalvojums, ka Cloudflare Workers AI obligāti rada maksas lietojumu, bija pārāk vispārīgs. Workers Free ietver 10 000 Neurons dienā. Bezmaksas kvota nav neierobežota un negarantē 24/7 pieejamību. Šis AI būtu atsevišķs Cloudflare modelis, nevis ChatGPT.
+
+
+## 12. Pārbaude un nodošana — 2026-12-28 (šīs sarunas turpinājums)
+
+- Īpašnieka precizējums: Gatisjonaks Studio satura bizness ir galvenā misija; ChatGPT sarunas turpināšanas mehānisms ir tikai instruments. Kanoniskajā `STUDIO_CONTINUATION.txt` misijas prioritāte ir izlabota.
+- No jauna pārbaudīti darbības noteikumi, pilnais biznesa stāvoklis, README, satura rinda, īpašnieka darbības, monetizācijas dokumenti un konfigurācija, četri ražošanas briefi, ZeroGPU kandidāta dokumentācija, pēdējais metrikas momentuzņēmums, GitHub commits un workflow pierādījumi.
+- Jaunākais pārbaudītais repo commits pirms šīs statusa izmaiņas: `47784d870cd21b741f559e6acc45f816ae345ba6`. Pēdējais pārbaudītais Studio Bot Tests run: [52344026552](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52344026552), rezultāts `success`.
+- Run 52344026552 artefakts [production-readiness-audit](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52344026552) tika lejupielādēts un pārbaudīts. Tajā: 4 satura rindas vienumi, 3 pilni briefi, 0 pārbaudītu mediju failu. `blocked_count=0` nozīmē, ka briefu struktūras pārbaude neatrada kļūdas; tas nenozīmē, ka video ir saražoti.
+- Video ģenerēšana šajā izpildē netika veikta. Wan 2.2 ZeroGPU API prasa īpašnieka HF_TOKEN, un drošs noslēpuma nodošanas mehānisms nav konfigurēts. Runway video ģenerēšana joprojām ir bloķēta ar konta piekļuves līmeni. Canva alternatīvais `h3max` dzinējs nav skaidri apstiprināts šajā sarunā saskaņā ar 13. noteikumu. Nav izveidots vai publicēts jauns video.
+- Pārbaudīts, ka “Studio Operator in This Chat” automatizācija ir aktīva, `existing_chat` režīmā, ar ikdienas elastīgu grafiku ap 19:00 Europe/Dublin. Tās izpildes vēsture šīs pārbaudes brīdī ir tukša; nākamais starts norādīts 2026-12-28 19:00 UTC. Tas nav nepārtraukts 24/7 process un nav pierādījums jau notikušai fona izpildei.
+- Šajā izpildē netika mainīti 13 moduļi, Cloudflare Worker, tā noslēpumi/saites, konti, publicēšanas statuss vai satura rinda.
+
+### Šīs pārbaudes statusa lēmums
+- Premium video ražošana: **BLOCKED** līdz reāli pieejamam €0 renderēšanas ceļam vai īpašnieka droši nodotam HF tokenam / skaidri apstiprinātam alternatīvam dzinējam.
+- Trīs nepublicētie video: joprojām nav reālu eksportētu mediju failu; saglabājas iepriekšējie IN_PROGRESS/BLOCKED stāvokļi.
+- Nākamā operatora darbība: pārbaudīt citu likumīgu €0 renderēšanas ceļu bez īpašnieka privātām piekļuves atslēgām. Ja tāda nav, sagatavot vienu precīzu īpašnieka darbību un turpināt citus neatkarīgus, drošus biznesa uzdevumus.
