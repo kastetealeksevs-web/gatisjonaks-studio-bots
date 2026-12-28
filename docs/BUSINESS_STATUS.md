@@ -164,3 +164,15 @@ Avoti: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions ; 
 - Nākamais tehniskais uzlabojums: nodrošināt, lai operāciju atskaite tiek ģenerēta no aktuālās satura rindas un tās artefakts ir pārbaudāms. Tas ir sekundāri pret reāla premium video ražošanas ceļa atbloķēšanu.
 
 Avoti: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52282213327 ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52316016627
+
+
+## 13. Oranžā kļūda un kļūdu paziņošanas protokols — 2026-12-28
+
+- Pārbaudīta lietotāja ChatGPT Library bilde **8180.webp** (Library faila ID `file_00000000b0bc91f4a420ea0b832bd035`, uzņemta/augšupielādēta 2026-12-28 12:08). Tajā redzams oranžs brīdinājums: **“Apturēta saziņa ar call_tool”** un **“Kļūda ziņojumu plūsmā”**.
+- Interpretācija: ChatGPT rīka izsaukuma vai ziņojumu straumes pārtraukums. Attēls neuzrāda konkrētu API/tool kļūdas kodu vai cēloni, tāpēc sakni nevar noteikt tikai no šī ekrānuzņēmuma. Tas nav pierādījums, ka Studio lietotne vai dati ir bojāti.
+- Atsevišķa, agrāk Telegram `/atskaite` komandā novērota kļūda ir `Resource not accessible by personal access token`. Tā ir GitHub PAT piekļuves/atļauju problēma un nav tas pats, kas oranžais ChatGPT ziņojumu plūsmas brīdinājums.
+- Autonomajam operatoram tagad jāreģistrē precīzs kļūdas teksts/kods, rīks un darbība, uzdevuma konteksts, UTC laiks, iespējamā daļējā izpilde un atkārtojuma rezultāts. Pirms atkārtot rakstīšanas/publicēšanas darbību, vispirms jāpārbauda, vai tā jau nav izdevusies, lai neradītu dublikātus.
+- Drošam lasīšanas izsaukumam atļauts viens diagnostisks atkārtojums. Ja kļūda atkārtojas vai bloķē darbu, operatoram nekavējoties jānosūta paziņojums vecākajai sarunai ar precīzu kļūdu, ietekmi, pārbaudēm, atkopšanas rezultātu un nepieciešamo īpašnieka darbību. Ja atkārtojums izdodas, reģistrēt RECOVERED un turpināt.
+- Nekad nepievienot paziņojumam tokenus, paroles vai citus noslēpumus. Nekad nesaukt vispārīgu ChatGPT plūsmas brīdinājumu par apstiprinātu Studio servisa avāriju.
+
+Pierādījums: Library screenshot `8180.webp`; iepriekšējās Telegram `/atskaite` kļūdas pieraksts projekta sarunu kontekstā.
