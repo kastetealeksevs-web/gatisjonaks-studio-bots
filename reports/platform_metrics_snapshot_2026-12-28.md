@@ -1,41 +1,42 @@
 # Platform metrics snapshot — 2026-12-28
 
-Source: connected Windsor.ai organic account connectors. Retrieved at 2026-12-28 12:15 UTC. This is an observed connector snapshot, not a platform eligibility decision.
-
-## TikTok — @gatisonaks
-
-- Followers: 0
-- Total likes: 2
-- Videos reported by account: 2
-- Profile views: 1
-- Account-level video views returned: 28
-- The two returned recent video rows each showed 0 video views, 1 like, and 0 comments; one row showed 1 share and the other 2 shares. The account-level 28 views and per-video zeroes do not reconcile, so do not treat them as a final audited view total.
-- The published “Eņģeļi bija aizņemti | 1. sērija” entry is present in the returned video list, but the connector's per-video view count is 0. Check TikTok Studio directly before using views in a media kit or monetisation application.
-
-## YouTube — Gatisjonak
-
-- Subscribers reported: 12
-- Videos reported: 13
-- Channel view_count field returned: 29
-- The connector returned 18 rows. Video-level lifetime view counts in the returned rows included older uploads, so they must not be added to derive current-period views.
-- Recent video rows include “Rise Above | Motivational Music Short | Gatisjonak Music” (published 2026-12-26) with 28 lifetime views, and “Ты моя ночь!” (published 2026-11-09) with 53 lifetime views.
-- Current subscriber count is far below the YouTube Partner Programme entry threshold. No monetisation eligibility is claimed.
+Source: connected Windsor.ai organic account connectors. Retrieved 2026-12-28 UTC. Reporting window: last 28 days, where supported. This is a connector snapshot, not an account-eligibility decision.
 
 ## Instagram — @gatisonaks
 
-- Account connection is present.
-- The connector returned the username, but follower, reach, views, profile-visit and media insight fields were null in this pull.
-- Instagram metrics and Gifts eligibility remain unverified. Do not invent or infer them from missing values.
+- Current profile followers: 237.
+- Views across returned daily insight rows: 501.
+- Reach across returned daily insight rows: 335 (daily reach is not a unique 28-day audience; do not describe it as unique people over the full period).
+- New followers across returned daily rows: 5.
+- Likes: 7; comments: 2; shares: 0 in returned daily insight rows.
+- Profile views were unavailable (null).
+- Account-level follower count is current, not historical. Reach is non-additive across days.
 
-## Actions
+## TikTok — connected account “Kārumniece💣”
 
-1. Open TikTok Studio and reconcile the account and per-video view counts; check the Monetization tab for Creator Rewards availability.
-2. Open YouTube Studio → Earn and verify the channel's eligibility dashboard.
-3. Reconnect or review Instagram professional-account permissions so follower and media insights become available; then check Professional Dashboard → Monetization.
-4. Import verified exports into the Studio analytics workflow before using metrics in sponsorship materials.
+- Current total followers returned: 40.
+- Account-level video views returned for the 28-day window: 28.
+- Daily likes, comments, shares and profile views returned as 0 in the available rows.
+- Connector identifies the account by display name “Kārumniece💣”, not the Studio channel label. Confirm this is the intended TikTok profile in TikTok Studio before using these figures in public materials or monetisation applications.
+- Total followers is non-additive; do not sum daily rows.
+
+## YouTube — connected channel “Gatisjonak”
+
+- Views in the last 28 days: 72.
+- Estimated watch time: 77 minutes.
+- Likes: 2; shares: 2.
+- Channel-wide subscribers gained: 0; lost: 0 during the returned period.
+- These are connector-reported analytics, not monetisation eligibility confirmation.
+
+## Actions requiring owner review
+
+1. Confirm that the connected TikTok account “Kārumniece💣” is the intended Studio TikTok profile: https://www.tiktok.com/tiktokstudio
+2. Check YouTube Studio → Earn for the channel's live eligibility: https://studio.youtube.com/channel/UC8OQhEjHrJKPIfW990o2o_A/monetization
+3. Review Instagram Professional Dashboard → Monetization and account status: https://www.instagram.com/
+4. Do not use any of these figures in sponsorship proposals until the platform-native dashboards agree.
 
 ## Guardrails
 
-- No follower, view, watch-time or earnings figures are fabricated.
+- Metrics above are returned by connected platform connectors for the stated window; missing fields are not treated as zero unless the connector explicitly returned zero.
 - No account IDs, login details, tokens or payout information are stored here.
 - This snapshot does not authorize paid advertising, financial actions or automatic publishing.
