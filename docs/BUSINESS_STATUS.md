@@ -240,3 +240,17 @@ Avoti: https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster ; htt
 - Neveikt atkārtotus anonīmus izsaukumus, nemēģināt apiet kvotu, nepirkt kredītus. Turpināt neatkarīgos Studio uzdevumus līdz brīdim, kad īpašnieka autentifikācija ir pieejama.
 
 Pierādījumi: https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster/agents.md ; https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/commit/12e2672c2f2e77b2cd79c26864ecba432f182a47
+
+
+## 20. Autonomā mākoņa aģenta izpēte — 2026-12-28
+
+| Komponents | Pārbaudītais stāvoklis | Statuss | Atlikušais darbs |
+|---|---|---|---|
+| Telegram Worker | `gatisjonaks-studio-telegram` saņem Telegram komandas un izsauc GitHub Actions. Avota kodā nav AI izsaukuma vai ChatGPT vadības. | IN_PROGRESS | Izveidot atsevišķu, pārbaudāmu AI orķestratoru. |
+| Cloudflare Cron | Cloudflare API atgrieza tukšu `schedules` sarakstu esošajam Worker. | BLOCKED | Pievienot un pārbaudīt reālu Cron triggeri. |
+| Workers AI binding | Esošā Worker izvietotajā konfigurācijā nav redzama AI binding. | NOT_STARTED | Pievienot binding un pārbaudīt inference. |
+| Workers AI bezmaksas kvota | Oficiālā dokumentācija norāda 10 000 Neurons dienā Workers Free plānā; pārsniegums Free plānā tiek apturēts, nevis automātiski apmaksāts. | VERIFIED_DONE | Pirms izvietošanas izvēlēties Free pieejamu modeli un noteikt stingru budžeta limitu. Avots: https://developers.cloudflare.com/workers-ai/platform/pricing/ |
+| ChatGPT tiešā vadība | Nav pierādīta atbalstīta bezmaksas API ķēde, ar kuru ārējs aģents varētu nepārtraukti komandēt šo ChatGPT sarunu un pārbaudīt tās atbildes. | BLOCKED | Nepiešķirt atsevišķam Cloudflare modelim ChatGPT vadības statusu. Pārbaudīt tikai oficiālus, pieejamus OpenAI interfeisus un to izmaksas. |
+| Īstenošanas uzdevums | GitHub Issue #1 izveidots ar arhitektūras prasībām, drošības vārtiem un pieņemšanas testiem. | IN_PROGRESS | Izveidot kodu, testus, izvietot un pierādīt vienu pilnu ciklu. https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/issues/1 |
+
+**Svarīgs precizējums:** iepriekšējais apgalvojums, ka Cloudflare Workers AI obligāti rada maksas lietojumu, bija pārāk vispārīgs. Workers Free ietver 10 000 Neurons dienā. Bezmaksas kvota nav neierobežota un negarantē 24/7 pieejamību. Šis AI būtu atsevišķs Cloudflare modelis, nevis ChatGPT.
