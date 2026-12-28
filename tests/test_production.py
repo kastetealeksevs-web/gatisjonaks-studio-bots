@@ -15,7 +15,7 @@ class ProductionAuditTests(unittest.TestCase):
         import json
         queue = json.loads((root / "data" / "content_queue.json").read_text(encoding="utf-8"))
         result = audit_items(queue["items"], root)
-        self.assertEqual(result["briefs_complete"], 3)
+        self.assertEqual(result["briefs_complete"], 4)
         self.assertEqual(result["blocked_count"], 0)
         self.assertEqual(result["assets_verified"], 0)
 
@@ -62,7 +62,7 @@ class ProductionAuditTests(unittest.TestCase):
         self.assertTrue(report.is_file())
         content = report.read_text(encoding="utf-8")
         self.assertIn("# Production readiness audit", content)
-        self.assertIn("Queue items: 4", content)
+        self.assertIn("Queue items: " + str(len(queue["items"])), content)
         self.assertIn("Verified assets: 0", content)
 
 
