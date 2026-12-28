@@ -47,11 +47,18 @@ LTX-2.5 has a newer Community License with royalty-free commercial production us
 
 Important license distinction: the older LTX-Video 0.9.x RAIL-M license is research-only. Do not use the older official LTX Video Fast Space for monetized Studio output unless a separate commercial permission is obtained. It is not the selected route.
 
-## Owner action eventually required
+## Live API access check — 2026-12-28
 
-1. Open the public Wan2.2 Space above while signed into Hugging Face.
-2. Run one short, non-confidential test from an original Studio still image.
-3. Download the MP4 and place it in the Studio media workspace.
-4. The Studio can then inspect codec, duration, resolution, aspect ratio and audio, and decide whether the quality is acceptable.
+The Space's published `agents.md` was fetched and inspected. It explicitly states that anonymous API calls fail with `You have exceeded your ZeroGPU runs limit`; requests require an `X-HF-Authorization: Bearer <HF_TOKEN>` header, and the token consumes the user's own quota. The app exposes a Gradio API, but the public API is not anonymously callable. Do not attempt to bypass this limit or use another person's token.
 
-No API token, paid credit, subscription or account secret is required in the repository. No generation has yet been performed, so no video asset is claimed as complete.
+- Agent instructions: https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster/agents.md
+- API info endpoint: https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space/gradio_api/info
+
+## Owner action required
+
+1. Open the public Wan2.2 Space while signed into the owner's Hugging Face account: https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster
+2. If using the UI, sign in and try a short non-confidential 2-second test from an original Studio still image. If the Space rejects the account/quota, stop; do not purchase credits.
+3. If the operator is to call the Gradio API, the owner must provide an authorized HF token through a secure secret/vault mechanism, never in chat or GitHub. The token must have only the minimum required access. No secure secret handoff is currently configured for this Studio workflow.
+4. Download the MP4 and place it in the Studio media workspace for codec, duration, resolution, aspect ratio, playback and visual QA.
+
+No API token, paid credit or subscription has been used. No generation has yet been performed, so no video asset is claimed as complete.
