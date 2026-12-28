@@ -1,1 +1,1 @@
-date,channel,source,income_eur,cost_eur,note
+date,channel,source,income_eur,cost_eur,note,gross_eur,platform_fee_eur,processor_fee_eur,payout_status,payout_method,payout_reference,evidence_ref
