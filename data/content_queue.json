@@ -8,11 +8,67 @@
       "language": "lv",
       "status": "published",
       "caption": "Rūdis, Buksis un Lucis. Trīs tēli, viens piedzīvojums un pamatīgs haoss.",
-      "hashtags": ["EņģeļiBijaAizņemti", "Animation", "Cartoon", "GatisjonaksFun"],
+      "hashtags": [
+        "EņģeļiBijaAizņemti",
+        "Animation",
+        "Cartoon",
+        "GatisjonaksFun"
+      ],
       "asset_path": "",
       "publish_approved": true,
-      "published_platforms": ["TikTok"],
+      "published_platforms": [
+        "TikTok"
+      ],
       "verification_note": "Publicēšanu TikTok apstiprinājis lietotājs 2026-12-27."
+    },
+    {
+      "id": "music-first-concept",
+      "channel": "Gatisjonak Music",
+      "series": "Original music shorts",
+      "title": "Nakts signāls | muzikāls teaser",
+      "language": "lv",
+      "status": "idea",
+      "caption": "Īss muzikāls stāsts ar spēcīgu pirmo sekundi. Koncepts jāpielāgo gatavam oriģinālam skaņdarbam.",
+      "hashtags": [
+        "GatisjonakMusic",
+        "OriginalMusic",
+        "NewMusic"
+      ],
+      "asset_path": "",
+      "publish_approved": false
+    },
+    {
+      "id": "kid-first-concept",
+      "channel": "Gatisjonaks Kid",
+      "series": "Mazie lielie jautājumi",
+      "title": "Kāpēc mēness seko mums?",
+      "language": "lv",
+      "status": "idea",
+      "caption": "Bērniem saprotams, vizuāli aizraujošs skaidrojums par perspektīvu un attālumu. Jāpārbauda scenārija vecumam atbilstošums.",
+      "hashtags": [
+        "GatisjonaksKid",
+        "KidsLearning",
+        "CuriousKids"
+      ],
+      "asset_path": "",
+      "publish_approved": false
+    },
+    {
+      "id": "mechanic-first-concept",
+      "channel": "Gatisjonaks Mechanic",
+      "series": "Mehānika 3D",
+      "title": "Turbo: kā gaiss nonāk motorā",
+      "language": "lv",
+      "status": "idea",
+      "caption": "Premium 3D vizualizācijas koncepts, kas soli pa solim parāda turbokompresora darbības principu. Tehniskie fakti jāpārbauda pirms ražošanas.",
+      "hashtags": [
+        "GatisjonaksMechanic",
+        "CarMechanic",
+        "Turbo",
+        "3DAnimation"
+      ],
+      "asset_path": "",
+      "publish_approved": false
     }
   ]
 }
