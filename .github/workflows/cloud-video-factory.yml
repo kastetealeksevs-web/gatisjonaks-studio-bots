@@ -1,0 +1,62 @@
+name: Cloud Video Factory
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Channel to render
+        required: true
+        type: choice
+        options:
+          - mechanic
+      render_frames:
+        description: Frames (24 fps)
+        required: false
+        default: "144"
+  schedule:
+    - cron: "15 7 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio-cloud-video-factory
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout Studio
+        uses: actions/checkout@v4
+      - name: Install free render tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+          blender --version
+          ffmpeg -version | head -n 1
+      - name: Render 3D vertical short
+        env:
+          OUTPUT_DIR: output
+          RENDER_FRAMES: \${{ github.event.inputs.render_frames || '144' }}
+        run: |
+          mkdir -p output
+          blender -b -t 2 --python production/render/turbo_air_power.py
+          test -s output/turbo-air-power.mp4
+          ffprobe -v error -show_entries format=duration,size -of json output/turbo-air-power.mp4 | tee output/qa-ffprobe.json
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path("output/turbo-air-power.mp4")
+          q=json.loads(pathlib.Path("output/qa-ffprobe.json").read_text())
+          assert p.stat().st_size > 50000, f"MP4 too small: {p.stat().st_size}"
+          assert float(q["format"]["duration"]) >= 5.5, q
+          print("PASS: MP4 exists, size",p.stat().st_size,"duration",q["format"]["duration"])
+          PY
+      - name: Upload finished video and QA
+        uses: actions/upload-artifact@v4
+        with:
+          name: gatisjonaks-mechanic-3d-short
+          path: output/
+          if-no-files-found: error
+          retention-days: 14
