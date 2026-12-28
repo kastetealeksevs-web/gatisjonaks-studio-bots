@@ -337,3 +337,6 @@ Svarīgi: Telegram bots + GitHub audita palaidējs + ikdienas ChatGPT automatiz�
 - … Pēc EGL labojuma palaists jauns renderis run 52367638500; pēdējā pārbaudē tas vēl bija `in_progress`, `Install free render tools` solī. Nav MP4/artefakta pierādījuma: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52367638500
 - ✓ Testu komplekts 13/13 ir sekmīgs run 52367331188 un atkārtotais CI pēc dokumentācijas izmaiņām run 52367595904. Jaunākā workflow izpilde pēc EGL commit vēl bija rindā/izpildē.
 - X Video nav pabeigts un nav publicējams. Ja EGL risinājums nepalīdz, nākamais drošais variants ir pārslēgt Blender renderi uz CPU-only Workbench/Cycles vai izmantot atsevišķu Blender 4.5 LTS runner pakotni; neieslēgt maksas GPU runner.
+
+
+19:22 UTC status correction: run 52367638500 has completed dependency installation and is now actively executing `Render 3D vertical short`. The job has not yet uploaded an artifact; MP4 remains unverified. https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52367638500
