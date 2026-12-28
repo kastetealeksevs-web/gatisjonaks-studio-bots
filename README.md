@@ -50,6 +50,7 @@ Run a weekly operations brief:
 
 ```bash
 python -m studio_bots.cli ops-report
+python -m studio_bots.cli production-audit
 ```
 
 The brief combines the four-channel queue with user-supplied trend observations, competitor observations and measurable growth experiments. It does not claim to scrape platforms or discover live trends automatically. Add dated, sourced observations to `data/market_signals.json`. The latest connected-account analytics snapshot is in `reports/platform_metrics_snapshot_2026-12-28.md`; connector values with missing or inconsistent fields are explicitly flagged, not treated as verified totals.
