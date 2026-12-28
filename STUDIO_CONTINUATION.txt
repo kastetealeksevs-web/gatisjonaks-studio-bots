@@ -150,3 +150,11 @@ NEXT ACTION
 2. Do not mark the prototype as finished content. It must become a complete 60–75s Mechanic explainer with verified technical facts, audio, captions and full QA.
 3. Continue to Fun/Kid after the renderer is stable. Keep Music Shorts blocked until the approved Rise Above master/teaser bytes are available.
 4. Prepare Ko-fi and platform monetization owner tasks only; do not activate accounts, payments or contracts.
+
+
+SESSION UPDATE — 2026-12-28 19:22 UTC — EGL FIX ATTEMPT
+- The first post-Blender-5-fixes render failed at headless graphics initialisation: `Couldn't open libEGL.so.1`, Blender process exit 134. Exact evidence is in run 52367481414.
+- Added free Mesa/EGL runtime packages (`libegl1`, `libgl1`, `libxkbcommon0`, `libxrender1`) and software/surfaceless rendering environment to the workflow. Commit: 190cef0d9ca2cf937e00043fb9d7c233208a9d4f.
+- New cloud render run 52367638500 was `in_progress` at last check, still in dependency installation; no MP4 artifact is yet verified. Link: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52367638500
+- Unit tests previously passed 13/13 in run 52367331188. A subsequent CI run 52367595904 also completed successfully after the status/handoff commits.
+- Do not mark the renderer complete until the actual MP4 is uploaded, inspected, and validated. If EGL fails again, switch to a different free CPU rendering path rather than retrying the same setup.
