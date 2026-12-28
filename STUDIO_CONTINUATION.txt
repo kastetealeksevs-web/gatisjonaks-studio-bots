@@ -122,3 +122,14 @@ NEXT ACTION
 2. Do not call the Telegram Worker, GitHub audit workflow, or daily automation a replacement for the requested per-session Controller.
 3. Re-test only if a supported same-conversation message-send and reply-read capability becomes available; then run a harmless round-trip before enabling repeated continuation.
 4. Resume the Studio business mission through the existing same-chat operator and safe cloud-side work; retain the €0 limit and all owner-only action boundaries.
+
+
+CONTROLLER UPDATE — 2026-12-28 19:00 UTC
+- Added an optional OpenAI Responses API provider to cloudflare/telegram-worker.js.
+- Model configured: gpt-6-luna. Endpoint: https://api.openai.com/v1/responses.
+- Existing Cloudflare AI provider remains the default. OpenAI calls are disabled unless OPENAI_API_ENABLED is exactly "true"; when enabled, OPENAI_API_KEY must exist as a Cloudflare Worker secret.
+- Existing daily AI-call cap remains 4. No API request has been sent and no API usage has been incurred by this code change.
+- GitHub commit: 414cb964f321c05789b8e1d80db86b180019b98d.
+- NOT YET COMPLETE: API key setup/secure transfer to the Cloudflare Worker, deployment, and live request test remain outstanding. OpenAI API usage is billed separately; do not enable it or incur charges without owner approval of the budget.
+- IMPORTANT LIMITATION: this creates a separate OpenAI API agent, not a way to inject messages into or read replies from the user's existing ChatGPT consumer conversation. The requested same-chat controller round trip remains unresolved.
+- Exact next action: add OPENAI_API_KEY as a Worker secret through the secure Cloudflare dashboard flow, obtain explicit approval for API spend, then enable OPENAI_API_ENABLED and deploy/test. After that, continue researching supported ways to bridge the same ChatGPT conversation without private APIs or session-cookie automation.
