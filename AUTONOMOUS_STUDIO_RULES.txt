@@ -83,3 +83,16 @@ At every new V / scheduled run, inspect current repository and project state fir
 - A legitimate credit route worth pursuing is Higgsfield Grants: selected creators may receive up to 200,000 generation credits. The official route requires a finished video of at least one minute published as a public Open Project; the team reviews projects weekly and selection is not guaranteed. A granted project must remain public for three months. This is not free production upfront: first make a genuinely strong eligible project using a lawful no-cost route, then submit it. Official details: https://higgsfield.ai/grants and https://higgsfield.ai/blog/higgsfield-community
 - The current ChatGPT automation plan rejected an hourly recurrence. Supported recurrence choices reported by the scheduler are once, daily, weekly, monthly and yearly. The Studio operator therefore remains on a daily schedule; do not retry hourly scheduling unless the plan capability changes. A daily scheduled agent is not continuous 24/7 execution.
 - Never simulate ad views, clicks or rewarded-video watching to obtain credits. Pursue official grants, promotional credits and creator programmes honestly; do not impersonate a human or fake eligibility.
+
+
+12. MANDATORY BUSINESS STATUS RE-READ — 2026-12-28
+The canonical full business status matrix is docs/BUSINESS_STATUS.md.
+EVERY time the owner sends V, every time this operator resumes, and at the start of EVERY scheduled/new-chat run:
+- Re-read this entire AUTONOMOUS_STUDIO_RULES.txt from first line to last line.
+- Re-read the entire docs/BUSINESS_STATUS.md from first line to last line.
+- Re-read README.md, data/content_queue.json, docs/OWNER_ACTIONS.md, docs/MONETISATION_NOW.md, docs/MONETISATION_READINESS_MATRIX.md, config/monetization.json, marketing/KOFI_PAGE_COPY.md, the latest reports/platform_metrics_snapshot_*.md, all four current production briefs, and the latest production/operations reports.
+- Inspect recent commits, workflow runs, artifacts and current task state. Verify every status that is claimed as complete.
+- Compare the current state against the full matrix. Update the matrix whenever a task changes state, including evidence URL, date, and exact remaining work.
+- Then continue from the highest-priority unfinished item. Do not only summarize the matrix; execute safe work.
+
+CONVERSATION CONTINUITY LIMIT: a new_chat scheduled run may not receive the full historical transcript of the previous chat. Never claim to have reread a transcript that is unavailable. The canonical BUSINESS_STATUS.md is the complete handoff ledger for prior decisions and project state; preserve every new owner decision there so future runs can recover it. If prior conversation context is available, review it too and reconcile it with the ledger. If there is a conflict, use the newest verifiable owner instruction and evidence.
