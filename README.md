@@ -77,3 +77,9 @@ Monetisation is an active workstream, not a future-only phase. The verified plat
 - `config/monetization.json`
 
 Do not mark a revenue route active until the platform/account is approved and a real earning event is recorded. Do not commit payout email addresses, credentials or account identifiers. PayPal is a preferred destination only where the platform officially supports it and the fee/payout rules make sense. Amazon.ie currently pays by bank transfer with a minimum threshold, not PayPal.
+
+
+## Pilnais biznesa stāvoklis un autonomā turpināšana
+
+- `docs/BUSINESS_STATUS.md` ir kanoniskā tabula par paveikto, procesā esošo, bloķēto un vēl nesākto visos četros kanālos, tehniskajā infrastruktūrā un monetizācijā.
+- `AUTONOMOUS_STUDIO_RULES.txt` nosaka, ka operators katrā V, atsākšanā un jaunā sarunā pilnībā pārlasa noteikumus un biznesa statusu, pārbauda pierādījumus un turpina no nākamā nepabeigtā uzdevuma.
