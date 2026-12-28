@@ -312,3 +312,20 @@ Svarīgi: Telegram bots + GitHub audita palaidējs + ikdienas ChatGPT automatiz�
 - Otrs `Autonomous Studio Operator` ir apturēts. Jaunu automatizāciju neveidot, kamēr esošo automatizāciju limits ir sasniegts.
 - Nav mainīts Worker kods, secrets, bindings, 13 moduļi, grafiki vai publicēšanas atļaujas. Nav izmantots maksas API un nav mēģināts apiet ChatGPT privātās API.
 - NĀKAMAIS SOLIS: izmantot tikai oficiāli atbalstītu ChatGPT/Computer Use integrāciju, ja tā kļūst pieejama ar iespēju nosūtīt ziņu šai pašai sarunai un nolasīt īsto atbildi; pirms jebkādas plašākas automatizācijas izpildīt nekaitīgu end-to-end round-trip. Līdz tam Controller paliek BLOCKED, nevis VERIFIED_DONE.
+
+
+## 15. Video Factory remediation — 2026-12-28 19:21 UTC
+
+- ✓ Pārbaudīts, ka GitHub Actions standarta runner publiskā repozitorijā ir bez maksas; standarta runneru lietošana publiskajos repo ir bezmaksas un neierobežota, bet artefaktu glabāšanai joprojām ir glabāšanas nosacījumi. Avots: https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+- ✓ Novērsta testu kļūda: tests izmantoja `json.loads`, bet `json` nebija importēts. Pēc labojuma Studio Bot Tests run 52367331188 ir `success` (13 testi, readiness audit veiksmīgs): https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52367331188
+- ✓ Rendera mēģinājumu žurnālos atrastas un labotas Blender 5 API nesaderības: `BLENDER_EEVEE_NEXT` aizstāts ar `BLENDER_EEVEE`; noņemta vecā `Action.fcurves` piekļuve (Blender 5 izmanto slotted actions); pirms FFmpeg iestatīšanas pievienots `image_settings.media_type='VIDEO'`. Oficiālā/izstrādātāja skaidrojuma avots par pēdējo izmaiņu: https://projects.blender.org/blender/blender/issues/152175
+- … Jaunais rendera mēģinājums run 52367481414 ir palaists pēc labojumiem; pārskata brīdī tas vēl bija `in_progress`, soļi: Ubuntu runner uzstādīja repo un vēl uzstādīja Blender/FFmpeg. MP4 un QA vēl nav pierādīti: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52367481414
+- X Iepriekšējie rendera mēģinājumi 52359090858, 52359326246, 52367324140 beidzās ar konkrētām Blender 5 API kļūdām; katra tika izlabota pēc žurnālu pārbaudes. Neviens no šiem neveiksmīgajiem mēģinājumiem neradīja artefaktu.
+- … Video Factory grafiks repo ir 08:15 UTC (08:15 Īrijā ziemas laikā), nevis iepriekšējā dokumentā norādītais 07:15 UTC. Tas ir viens dienas palaides mēģinājums, nevis 24/7 garantija.
+- X Gala kvalitāte nav pārbaudīta. Šis 6 sekunžu Mechanic klips ir tehnisks rendera prototips, nevis publicējams premium video; tam vēl vajag pilnu vizuālo/tehnisko pārbaudi, oriģinālu audio, pareizu garumu un pilnu 60–75 sekunžu sižetu.
+- X Music RISE ABOVE Shorts joprojām nav izveidoti, jo apstiprinātais oriģinālais audio master nav pieejams repozitorijā. Publicēšana netiek veikta.
+
+### Nākamā precīzā darbība
+1. Pārbaudīt run 52367481414 līdz gala stāvoklim; ja sekmīgs, lejupielādēt artefaktu un pārbaudīt MP4/frames/aspect/duration/audio ar ffprobe un reālu vizuālu apskati.
+2. Ja renderis atkal neizdodas, labot tikai konkrēto API kļūdu no žurnāla un palaist vēl vienu drošu testu.
+3. Ja prototips tiek eksportēts, paplašināt Mechanic scenāriju līdz pilnam 60–75 sekunžu skaidrojumam un izveidot Fun/Kid rendera variantus; Music turēt bloķētu līdz īstajam master.
