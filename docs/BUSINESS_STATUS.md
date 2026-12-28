@@ -229,3 +229,14 @@ Pierādījums: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/ac
 - Statuss: kandidāts dokumentāri pārbaudīts, bet reāla ģenerēšana, MP4 lejupielāde, vizuālā/skaņas QA vēl nav izpildīta. Nepieciešama viena owner darbība: atvērt Space, pieslēgties Hugging Face kontam un veikt īsu testu ar oriģinālu, ne-konfidenciālu Studio attēlu. Neprasīt tokenu čatā un neievietot to repozitorijā.
 
 Avoti: https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster ; https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster/blob/main/app.py ; https://huggingface.co/docs/hub/spaces-zerogpu ; https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers ; https://github.com/Wan-Video/Wan2.2 ; https://huggingface.co/Lightricks/LTX-2.5 ; https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x ; https://static.lightricks.com/legal/ltxv-09-railm-license.pdf
+
+
+## 19. Wan2.2 API autentifikācijas pārbaude — 2026-12-28 17:xx UTC
+
+- Pārbaudīta publiskā Space lapa un tās oficiālais `agents.md`. Space joprojām rāda `Running on Zero`, taču tās API instrukcijas skaidri nosaka, ka anonīmi izsaukumi neizdodas ar `You have exceeded your ZeroGPU runs limit` un katram pieprasījumam vajadzīgs Hugging Face `HF_TOKEN` galvenē `X-HF-Authorization`.
+- Tas koriģē iepriekšējo pieņēmumu, ka īsu testu varētu izpildīt anonīmi vai bez īpašnieka piekļuves. API ceļš ir tehniski dokumentēts, bet nav autentificēts un nav izpildīts. Nekāds MP4 nav ģenerēts.
+- Atjaunināts `docs/VIDEO_RENDERING_ZERO_GPU.md` ar autentifikācijas šķērsli un precīzu īpašnieka darbību. Tokens nav prasīts čatā un nav ievietots GitHub.
+- **Statuss:** Wan2.2 ir bezmaksas kandidāts, nevis pieejams automatizēts renderētājs. Nākamais īpašnieka solis: atvērt [Wan2.2 Space](https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster), būt pieslēgtam savam HF kontam un izmēģināt īsu 2 sekunžu testu. Ja vajadzīga API integrācija, drošā veidā jākonfigurē īpašnieka tokens kā secrets/vault, nevis jānosūta sarunā.
+- Neveikt atkārtotus anonīmus izsaukumus, nemēģināt apiet kvotu, nepirkt kredītus. Turpināt neatkarīgos Studio uzdevumus līdz brīdim, kad īpašnieka autentifikācija ir pieejama.
+
+Pierādījumi: https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster/agents.md ; https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/commit/12e2672c2f2e77b2cd79c26864ecba432f182a47
