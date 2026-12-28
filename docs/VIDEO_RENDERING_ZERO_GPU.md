@@ -1,0 +1,57 @@
+# €0 video rendering route: Hugging Face ZeroGPU + Wan 2.2
+
+Status: CANDIDATE VERIFIED BY DOCUMENTATION; production export not yet tested.
+
+## Recommended candidate
+
+- Public Space: https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster
+- Live status observed on 2026-12-28: Running on Zero.
+- Model: Wan-AI/Wan2.2-I2V-A14B-Diffusers.
+- Space implements image-to-video with Wan 2.2 14B, FP8 quantization, Lightning LoRA and AOTI compilation.
+- Input: one still image plus motion prompt.
+- Output: MP4 and seed.
+- UI source: https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster/blob/main/app.py
+- App uses a Gradio API endpoint wired to `generate_video`; it accepts an image, prompt, inference steps, negative prompt, duration, guidance scales and seed.
+
+## Cost and quota
+
+Hugging Face ZeroGPU documentation says existing ZeroGPU Spaces are free to use. Current documented daily quotas are 2 GPU minutes unauthenticated and 5 GPU minutes for a free account, with queue priority depending on remaining quota. This is a shared, rate-limited service, not a 24/7 worker or guaranteed production SLA. Quota resets 24 hours after first use.
+
+Documentation: https://huggingface.co/docs/hub/spaces-zerogpu
+
+## Commercial-use check
+
+Wan-AI's official Wan2.2 repository states the models are licensed under Apache 2.0 and says the authors claim no rights over generated content, subject to the license and legal-use restrictions. The specific Hugging Face model used by the Space is also marked Apache 2.0.
+
+- Official model card: https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers
+- Official Wan2.2 repository/license: https://github.com/Wan-Video/Wan2.2
+
+The public Space is operated by a third party. Model licensing does not by itself establish the Space operator's data retention/privacy practices, service availability, or ownership terms for the hosting service. Do not upload confidential/private material. Prefer original Studio-created still frames and prompts.
+
+## Production constraints
+
+- This is image-to-video, not text-to-video. A consistent, high-quality original first frame is required.
+- The current Space is configured for 16 fps and 8–80 frames (roughly 0.5–5 seconds), with dimensions bounded by 480–832 pixels. It is suitable for short animated shots, not a complete finished long-form video.
+- Its UI default is 6 inference steps; higher steps increase GPU runtime. Start with a short 2-second test and a low step count, then inspect output quality.
+- Build a complete video by combining multiple approved shots, original voice/music, captions and sound design in post-production. Do not stretch one short generated shot into a full episode.
+- Each exported file must pass the Studio media audit and human visual/audio QA before any publishing approval.
+- The free quota is not a guaranteed commercial service. If the Space is unavailable or the quota is exhausted, queue the task and continue with other production work. Do not switch to a paid service.
+
+## LTX-2.5 alternative: not yet selected
+
+LTX-2.5 has a newer Community License with royalty-free commercial production use for entities below USD 10 million annual revenue, subject to its use restrictions. However, the available public ZeroGPU LTX-2.5 demos inspected on 2026-12-28 require a Space owner HF_TOKEN with gated-model access. This makes them less immediately usable than the public Wan2.2 Space. The official LTX-2.5 model page requires a user to log in and accept its terms before model access.
+
+- Model and license: https://huggingface.co/Lightricks/LTX-2.5
+- License: https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x
+- Example demo requiring owner token: https://huggingface.co/spaces/munavirkk/ltx-2-5-video-studio
+
+Important license distinction: the older LTX-Video 0.9.x RAIL-M license is research-only. Do not use the older official LTX Video Fast Space for monetized Studio output unless a separate commercial permission is obtained. It is not the selected route.
+
+## Owner action eventually required
+
+1. Open the public Wan2.2 Space above while signed into Hugging Face.
+2. Run one short, non-confidential test from an original Studio still image.
+3. Download the MP4 and place it in the Studio media workspace.
+4. The Studio can then inspect codec, duration, resolution, aspect ratio and audio, and decide whether the quality is acceptable.
+
+No API token, paid credit, subscription or account secret is required in the repository. No generation has yet been performed, so no video asset is claimed as complete.
