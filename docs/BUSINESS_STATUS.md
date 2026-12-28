@@ -188,3 +188,14 @@ Pierādījums: Library screenshot `8180.webp`; iepriekšējās Telegram `/atskai
 - Prioritārais ražošanas šķērslis nav mainījies: nav apstiprināta bezmaksas premium video renderēšanas piegādātāja. Canva alternatīvā modeļa lietošana vēl prasa īpašnieka skaidru apstiprinājumu; nekādas maksas darbības nav veiktas.
 
 Avoti: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52341427993 ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52341419726 ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/artifacts
+
+
+## 15. Production audit CLI defekta novēršana — 2026-12-28 16:58 UTC
+
+- Pārbaudot run `52341733811` logus, atrasta konkrēta kļūda: workflow izsauca `python -m studio_bots.cli production-audit`, bet CLI komanda nebija piesaistīta `production_audit()` funkcijai. Process kļūdaini atgrieza 0, bet `reports/production_readiness.md` netika izveidots; GitHub logā bija brīdinājums `No files were found with the provided path`. Tāpēc iepriekšējie “success” statusi nepierādīja artefakta izveidi.
+- Novērsts: `src/studio_bots/cli.py` tagad dispatchē `production-audit` uz `studio_bots.production.production_audit()` (commit `a5f82875c7ebb4b249ed8affd842b4d5f6a943eb`).
+- Pievienots regresijas tests, kas izpilda īsto CLI komandu, pārbauda exit code un ziņojuma faila saturu (commit `65364682831897a10b5cedd097bafbef46187865`).
+- Verifikācija: GitHub Actions run `52342130493` un `52342153323` abi `completed/success`; pēdējā runā visi unit testi, komandas pārbaudes un production audit soļi sekmīgi. Run `52342153323` izveidoja artefaktu `production-readiness-audit` (ID `18069797316`, 743 bytes). Iepriekšējās veiksmīgās runas artefakts `18068688289` tika lejupielādēts un atvērts: ziņojums uzrādīja 4 rindas ierakstus, 3 pilnus ražošanas briefus, 0 verificētus video assetus un 0 strukturālus blockerus.
+- Secinājums: auditēšanas un artefakta ceļš tagad ir funkcionāls un pierādīts. Tas **nav** pierādījums, ka video ir saražoti. Music/Kid/Mechanic joprojām nav gala MP4; premium video ģenerēšanas/renderēšanas ceļš paliek galvenais ražošanas bloķētājs.
+
+Pierādījumi: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52342153323 ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52342130493 ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/src/studio_bots/cli.py ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/tests/test_production.py
