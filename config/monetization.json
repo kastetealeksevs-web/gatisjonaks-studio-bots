@@ -1,0 +1,24 @@
+{
+  "currency": "EUR",
+  "budget_eur": 0,
+  "monetisation_priority": "immediate",
+  "payout_preference": "PayPal where officially supported and fee-efficient",
+  "tracks": [
+    {"id":"platform_creator_programmes","status":"not_connected","channels":["Music","Fun","Kid","Mechanic"]},
+    {"id":"affiliate_programmes","status":"not_connected","channels":["Music","Fun","Kid","Mechanic"]},
+    {"id":"sponsorships","status":"not_connected","channels":["Music","Fun","Kid","Mechanic"]},
+    {"id":"original_music_licensing","status":"not_connected","channels":["Music"]},
+    {"id":"digital_products","status":"not_connected","channels":["Kid","Mechanic","Music"]}
+  ],
+  "payout_controls": {
+    "auto_transfer": false,
+    "require_official_platform_payout_support": true,
+    "require_fee_check": true,
+    "require_owner_approval_for_financial_changes": true,
+    "verify_receipt_before_marking_paid": true
+  },
+  "privacy": {
+    "paypal_email_in_repository": false,
+    "credentials_in_repository": false
+  }
+}
