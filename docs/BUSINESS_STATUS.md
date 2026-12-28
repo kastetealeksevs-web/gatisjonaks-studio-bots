@@ -176,3 +176,15 @@ Avoti: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/ru
 - Nekad nepievienot paziņojumam tokenus, paroles vai citus noslēpumus. Nekad nesaukt vispārīgu ChatGPT plūsmas brīdinājumu par apstiprinātu Studio servisa avāriju.
 
 Pierādījums: Library screenshot `8180.webp`; iepriekšējās Telegram `/atskaite` kļūdas pieraksts projekta sarunu kontekstā.
+
+
+## 14. Tūlītējās palaišanas pārbaude — 2026-12-28 16:55 UTC
+
+- Īpašnieks pieprasīja operatora tūlītēju palaišanu. Automatizācijas rīks atgrieza `success: true` un `Ready to run in this conversation`; uzdevums tika nodots inline izpildei šajā sarunā. Tas nav fona procesa vai nepārtrauktas 4h darbības apliecinājums.
+- Pilnībā nolasīti autonomās darbības noteikumi un biznesa statusa dokuments, kā arī README, satura rinda, īpašnieka darbības, monetizācijas dokumenti/konfigurācija, Ko-fi teksts, četri ražošanas briefi un 2026-12-28 platformu metrikas ziņojums.
+- Satura rindas aktuālais stāvoklis: 1 Fun ieraksts publicēts; Music, Kid un Mechanic katram ir pa vienam `script_ready` ierakstam bez gala asset faila. Tātad 3 gala video vēl nav izveidoti.
+- Jaunākie GitHub Actions testi: `52341427993` un `52341419726`, abi `completed/success`. Saite: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52341427993
+- Jaunākie GitHub artefakti: pieejami `weekly-operations-brief` un `studio-daily-audit`; production readiness artefakts joprojām nav redzams. Nedēļas atskaite ir no agrākas satura rindas versijas un nav uzskatāma par aktuālu četru kanālu pārskatu.
+- Prioritārais ražošanas šķērslis nav mainījies: nav apstiprināta bezmaksas premium video renderēšanas piegādātāja. Canva alternatīvā modeļa lietošana vēl prasa īpašnieka skaidru apstiprinājumu; nekādas maksas darbības nav veiktas.
+
+Avoti: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52341427993 ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52341419726 ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/artifacts
