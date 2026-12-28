@@ -283,3 +283,19 @@ Pierādījumi: https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-fast
 | Īpašnieka ierīce | Īpašnieks strādā tikai no telefona. | VERIFIED_DONE | Visi turpmākie īpašnieka soļi jāpielāgo Android/mobilajai videi; nepieprasīt datoru. |
 
 Svarīgi: Telegram bots + GitHub audita palaidējs + ikdienas ChatGPT automatizācija nav tas pats, kas ārējs bots, kurš sūta V šai sarunai un saņem tās atbildes. Šāds round-trip nav uzstādīts vai pārbaudīts. Netika mainīti Worker kodi, noslēpumi, bindings, 13 moduļi vai publicēšanas iestatījumi. Netika aktivizēti maksas pakalpojumi.
+
+
+## 14. Cloud Video Factory — 2026-12-28 18:34 UTC
+
+- Izveidots production/render/turbo_air_power.py: Blender EEVEE Next 3D ainas ģenerators vertikālam turbokompresora skaidrojošam video (720×1280, 24 fps, 6 sekundes), ar animētu turbīnas lāpstiņu, metāla materiāliem, gaismām un titriem.
+- Izveidots .github/workflows/cloud-video-factory.yml: GitHub-hosted Ubuntu runner uzstāda Blender + FFmpeg, renderē MP4, pārbauda faila esamību/izmēru/ilgumu ar ffprobe un saglabā video + QA kā artefaktu 14 dienas.
+- Grafiks: katru dienu 07:15 UTC (08:15 Īrijā ziemas laikā). Palaide notiek mākonī, telefonam nav jābūt ieslēgtam. GitHub Actions kvotas un pieejamība ierobežo izpildi; tas nav garantēts 24/7.
+- Pirmais automātiskais rendera izpildes mēģinājums ir palaists ar push notikumu: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52359090858. Pārskata brīdī tas bija in_progress; gala MP4 vēl nav pārbaudīts.
+- Jaunais Shorts brief production/music/rise-above-daily-shorts.md papildināts ar obligātajām storyboard, visual direction, caption un publication gate sadaļām. Esošā CI kļūda bija tieši šī briefa nepilnīgā struktūra; labojums ir commit 23dc1b1f342ab3eda59d2dd2c29b72fba681380a, un jauns tests ir rindā: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52359157714.
+- Video fabrika pašlaik ražo tikai Mechanic pirmo 3D prototipu. Tā vēl nav pilna četru kanālu ražošanas/publicēšanas sistēma. Netiek publicēts automātiski un netiek izmantoti maksas API vai kontu noslēpumi.
+- Mūzikas Shorts joprojām bloķē reālā apstiprinātā audio master faila nepieejamība repozitorijā; nav atļauts aizvietot to ar izdomātu dziesmu vai publicēt bez tiesību/īpašnieka vārtiem.
+
+### Nākamā precīzā darbība
+1. Pārbaudīt run 52359090858 līdz gala stāvoklim; ja renderis neizdodas, labot konkrēto kļūdu un palaist no jauna tikai pēc daļējo blakus efektu pārbaudes.
+2. Pārbaudīt run 52359157714, pārliecināties, ka 13 testi iziet.
+3. Pēc MP4 artefakta saņemšanas pārbaudīt reālu video un kadrus, tad paplašināt to pašu mākonī palaisto renderēšanas karkasu uz Fun un Kid. Mūzikas Shorts pieslēgt tikai īstajam audio master.
