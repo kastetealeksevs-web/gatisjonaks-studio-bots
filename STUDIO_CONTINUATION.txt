@@ -3,9 +3,10 @@ Updated: 2026-12-28 17:45 UTC
 Owner budget: EUR 0
 
 PRIMARY MISSION
-Build the user's requested unattended continuation mechanism: while the user is away, an external controller should continue the already-authorized work in the SAME ChatGPT conversation by sending the user's continuation signal "V", receive ChatGPT's actual reply, and keep the work moving without requiring the user to supervise each turn. The controller must preserve the mission and progress across turns using this file.
+Build Gatisjonaks Studio into a real, sustainable content business across Gatisjonak Music, Gatisjonaks Fun, Gatisjonaks Kid and Gatisjonaks Mechanic. Produce premium modern 3D/immersive content, establish lawful publishing pipelines, grow audiences and activate legitimate €0 monetisation routes. The ChatGPT continuation controller is only an instrument supporting this business mission; it is not the business's primary goal.
 
 NON-NEGOTIABLE USER INTENT
+- The Studio business is the primary mission. The ChatGPT continuation mechanism is an instrument, not a separate project and not the business goal.
 - The bot is the user's stand-in operator while the user is absent. It is not merely an auditor and must not be reframed as a separate business AI.
 - The intended loop is: controller sends "V" into this ChatGPT conversation -> ChatGPT continues the current authorized Studio task -> controller receives the actual reply -> controller sends the next "V" while useful work remains.
 - No repeated owner approvals for routine, reversible, in-scope work.
@@ -56,3 +57,18 @@ NEXT ACTION
 
 TRUTH RULE
 A plan, deployed unrelated AI agent, GitHub workflow dispatch, or generated TXT is not proof that the requested ChatGPT-control loop works. Mark each item complete only after an end-to-end test of the actual behavior.
+
+
+SESSION UPDATE — 2026-12-28 (current-chat continuation)
+- User clarified that the ChatGPT continuation mechanism is only an instrument; the Studio content business remains the primary mission. This corrects the former PRIMARY MISSION wording above.
+- Re-read the canonical operating rules, full business status, README, content queue, owner actions, monetisation documents/configuration, four production briefs, current rendering candidate documentation, latest metrics snapshot, and current GitHub workflow evidence.
+- Verified current repo head commit: 47784d870cd21b741f559e6acc45f816ae345ba6 (adds this handoff). The preceding latest workflow evidence inspected is Studio Bot Tests run 52344026552, conclusion success, with artifact production-readiness-audit (artifact 18069528174, expires 2027-01-04).
+- Inspected the actual artifact ZIP. It reports 4 queue items, 3 complete briefs, 0 verified media assets. The audit's blocked_count=0 means no brief-structure issues; it does NOT mean production is complete.
+- Current production blockers remain: Wan 2.2 ZeroGPU public Space requires an owner HF_TOKEN for API access; no secure secret handoff exists. Runway video generation remains entitlement-blocked. Canva's alternate h3max engine has not been explicitly accepted by the owner under operating rule 13. No video has been generated or published in this run.
+- Same-chat Studio Operator automation is confirmed active, daily around 19:00 Europe/Dublin, thread_mode=existing_chat; its run history is empty and next run is 2026-12-28 19:00 UTC. This is a scheduled daily continuation, not a continuous worker and not evidence that a background run has already executed.
+- No changes were made to the 13 bot modules, Cloudflare Worker, secrets, bindings, connected accounts, content queue, or publishing state in this session.
+
+NEXT ACTION
+1. Continue searching for a genuinely usable €0 video-generation/rendering route that requires no private owner credential or unapproved alternate engine.
+2. If no such route is available, prepare the smallest owner-only step (HF account login/token through a secure supported secret handoff, or explicit approval for a specified alternative engine) and keep video production BLOCKED; do not call a script, still, or test artifact a finished video.
+3. Continue other independent, safe business tasks without touching account identity, legal, tax, payment, contract, or public publishing actions.
