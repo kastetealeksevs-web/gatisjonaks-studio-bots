@@ -11,9 +11,21 @@ This is an execution specification, not a claim that monetisation is already act
 - Route eligible platform payouts to the owner's approved PayPal account where the platform supports PayPal and the account passes its checks. The account address supplied by the owner is held in private configuration only and must never be committed here.
 - Minimise payout fees and platform-held balances subject to platform minimums, payout schedules, tax rules and account eligibility. Do not send uneconomic one-cent transfers or create artificial transactions.
 
+## Fastest direct-support route: Ko-fi → owner's PayPal
+
+Ko-fi is the first direct-support route to set up because it sends each supporter payment directly to the connected PayPal or Stripe account, without a Ko-fi-held balance or minimum payout. On Ko-fi Free mode, one-time tips carry 0% Ko-fi service fee; PayPal/Stripe processing fees still apply. Keep EUR as the page currency to avoid unnecessary currency conversion. Set a sensible suggested support amount (for example €3 or €5), not €0.01, because fixed payment-processing fees make tiny payments uneconomic. The owner must create the page and connect PayPal. Do not mark this route live until the page is public and a real test payment is reconciled.
+
+Prepared page copy: `marketing/KOFI_PAGE_COPY.md`.
+
+Official references:
+- https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee
+- https://help.ko-fi.com/hc/en-us/articles/115003980093-How-do-I-get-paid
+- https://help.ko-fi.com/hc/en-us/articles/29745501815709-Beginner-FAQs
+
 ## Revenue tracks to activate in parallel
 
-1. **Platform creator monetisation** — check eligibility, country availability, age/account requirements, minimum audience/watch thresholds, payout methods and tax onboarding for each connected account. Apply as soon as eligible.
+1. **Direct support (Ko-fi → PayPal)** — create the page, use EUR, choose Ko-fi Free/0% one-time tip fee mode, connect PayPal, test and reconcile.
+2. **Platform creator monetisation** — check eligibility, country availability, age/account requirements, minimum audience/watch thresholds, payout methods and tax onboarding for each connected account. Apply as soon as eligible.
 2. **Affiliate revenue** — identify relevant, reputable affiliate programmes for each channel (music tools, creator gear, family-safe educational products, automotive tools/parts). Apply only where the programme permits the channel's content and audience. Disclose affiliate relationships clearly.
 3. **Direct commercial offers** — prepare a media kit and simple rate card for sponsorships, product demonstrations and licensed original music. Do not claim audience figures that have not been verified.
 4. **Owned digital products/licensing** — prepare original music licensing and useful digital assets only where rights are clear. Kid content must not use manipulative purchase prompts or collect children's personal data.
@@ -43,7 +55,8 @@ This is an execution specification, not a claim that monetisation is already act
 
 ## Execution order (start now)
 
-1. Build a platform-by-platform eligibility and payout matrix for every connected channel/account.
+1. Owner creates the Ko-fi page and connects PayPal using the prepared copy; verify a test receipt and fees.
+2. Build a platform-by-platform eligibility and payout matrix for every connected channel/account.
 2. Prepare monetisation application checklists and direct links; mark only verified eligibility.
 3. Create affiliate shortlist and application-ready channel descriptions/disclosures.
 4. Prepare a truthful one-page media kit using verified analytics only.
