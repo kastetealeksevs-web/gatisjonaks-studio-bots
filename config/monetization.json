@@ -4,11 +4,67 @@
   "monetisation_priority": "immediate",
   "payout_preference": "PayPal where officially supported and fee-efficient",
   "tracks": [
-    {"id":"platform_creator_programmes","status":"not_connected","channels":["Music","Fun","Kid","Mechanic"]},
-    {"id":"affiliate_programmes","status":"not_connected","channels":["Music","Fun","Kid","Mechanic"]},
-    {"id":"sponsorships","status":"not_connected","channels":["Music","Fun","Kid","Mechanic"]},
-    {"id":"original_music_licensing","status":"not_connected","channels":["Music"]},
-    {"id":"digital_products","status":"not_connected","channels":["Kid","Mechanic","Music"]}
+    {
+      "id": "direct_support_kofi",
+      "status": "setup_required",
+      "channels": [
+        "Music",
+        "Fun",
+        "Kid",
+        "Mechanic"
+      ],
+      "payment_destination": "owner_linked_paypal",
+      "platform_fee_mode": "0_percent_one_time_tips_free_mode",
+      "payout_model": "instant_direct_to_connected_payment_account",
+      "minimum_platform_payout_balance": 0,
+      "notes": "PayPal/Stripe processor fees still apply; page creation and PayPal connection require owner account action."
+    },
+    {
+      "id": "platform_creator_programmes",
+      "status": "not_connected",
+      "channels": [
+        "Music",
+        "Fun",
+        "Kid",
+        "Mechanic"
+      ]
+    },
+    {
+      "id": "affiliate_programmes",
+      "status": "not_connected",
+      "channels": [
+        "Music",
+        "Fun",
+        "Kid",
+        "Mechanic"
+      ]
+    },
+    {
+      "id": "sponsorships",
+      "status": "not_connected",
+      "channels": [
+        "Music",
+        "Fun",
+        "Kid",
+        "Mechanic"
+      ]
+    },
+    {
+      "id": "original_music_licensing",
+      "status": "not_connected",
+      "channels": [
+        "Music"
+      ]
+    },
+    {
+      "id": "digital_products",
+      "status": "not_connected",
+      "channels": [
+        "Kid",
+        "Mechanic",
+        "Music"
+      ]
+    }
   ],
   "payout_controls": {
     "auto_transfer": false,
