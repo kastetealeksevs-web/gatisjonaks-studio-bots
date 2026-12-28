@@ -153,3 +153,14 @@ Avoti: https://www.imastudio.com/ai-video-generator ; https://imastudio.com/term
 - **Nākamais prioritārais solis:** pēc īpašnieka atbildes par Canva alternatīvo modeli pārbaudīt, vai pieejams €0 ģenerēšanas ceļš; ja nav, neiet uz maksas plānu un pāriet uz nākamo likumīgo bezmaksas atvērtā koda/renderēšanas ceļu.
 
 Avoti: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BUSINESS_STATUS.md
+
+
+## 12. Operāciju atskaites artefakta pārbaude — 2026-12-28 16:54 UTC
+
+- Lejupielādēts un izlasīts GitHub Actions artefakts `weekly-operations-brief` no run `52282213327` (artefakta ID `18043118807`). Atskaites ģenerēšanas laiks: 2026-12-28 11:08 UTC.
+- Atskaitē redzams tikai 1 rindā esošs Fun saturs un 0 ierakstu Music/Kid/Mechanic kanāliem. Pašreizējais `data/content_queue.json` satur 4 ierakstus (1 publicēts Fun, 1 Music, 1 Kid, 1 Mechanic). Tātad artefakts ir novecojis un nav izmantojams kā pašreizējais kanālu skaita avots.
+- Atskaites saturs apstiprina, ka auto-publicēšana ir OFF un ka tendences/konkurentu novērojumi nav pievienoti. Tā nav pierādījums par jaunām publicētām epizodēm vai ieņēmumiem.
+- Jaunākajā production audit run `52316016627` visas darbības bija sekmīgas, ieskaitot “Check production readiness gates” un “Save production readiness report”, bet GitHub artefaktu saraksts ir tukšs. Ziņojuma fails nav pieejams kā lejupielādējams artefakts.
+- Nākamais tehniskais uzlabojums: nodrošināt, lai operāciju atskaite tiek ģenerēta no aktuālās satura rindas un tās artefakts ir pārbaudāms. Tas ir sekundāri pret reāla premium video ražošanas ceļa atbloķēšanu.
+
+Avoti: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52282213327 ; https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52316016627
