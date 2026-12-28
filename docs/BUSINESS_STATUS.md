@@ -299,3 +299,16 @@ Svarīgi: Telegram bots + GitHub audita palaidējs + ikdienas ChatGPT automatiz�
 1. Pārbaudīt run 52359090858 līdz gala stāvoklim; ja renderis neizdodas, labot konkrēto kļūdu un palaist no jauna tikai pēc daļējo blakus efektu pārbaudes.
 2. Pārbaudīt run 52359157714, pārliecināties, ka 13 testi iziet.
 3. Pēc MP4 artefakta saņemšanas pārbaudīt reālu video un kadrus, tad paplašināt to pašu mākonī palaisto renderēšanas karkasu uz Fun un Kid. Mūzikas Shorts pieslēgt tikai īstajam audio master.
+
+
+## 10. ChatGPT Controller divvirzienu savienojums — 2026-12-28 18:55 UTC
+- Vēlamā arhitektūra: Controller → šī pati ChatGPT saruna → Controller → šī pati ChatGPT saruna; lietotājs tikai pārbauda progresu aptuveni reizi dienā.
+- STATUS: BLOCKED. End-to-end savienojums nav uzbūvēts un nav veikts veiksmīgs V/atbildes round-trip.
+- Pārbaudīts Cloudflare Worker `cloudflare/telegram-worker.js`: tas lasa GitHub stāvokli, var palaist tikai esošo `continue.yml` auditu/testus un sūtīt Telegram paziņojumus. Tas neievada ziņas ChatGPT sarunā un nesaņem tās atbildes.
+- Pārbaudīts `.github/workflows/continue.yml`: tas izpilda tikai Python auditu un unittest; tas nav ChatGPT darba turpinātājs.
+- Pārbaudīts pieejamais Browser savienotājs: pieejamas tikai atvērto cilņu saraksta un satura nolasīšanas darbības; ziņas ievadīšanas/sūtīšanas darbība šai ChatGPT sarunai nav pieejama.
+- Pārbaudītā Automations funkcija `notify_parent` var nodot paziņojumu automatizācijas vecākajam pavedienam, bet tā nav pierādījums ārēja Controller iespējai nolasīt ChatGPT atbildi un automātiski atkārtot ciklu pēc katras darba sesijas.
+- Esošais `Studio Operator in This Chat` (ID `6b32a332d02081918fffc5e6a918709f`) ir ieslēgts ar ikdienas elastīgu grafiku Europe/Dublin, nākamais izpildes logs 2026-12-28 ap 19:00 UTC. Pārbaudes brīdī izpildes vēsture bija tukša. Tas nav nepārtraukts Controller un nav pierādījums, ka darbs jau izpildīts.
+- Otrs `Autonomous Studio Operator` ir apturēts. Jaunu automatizāciju neveidot, kamēr esošo automatizāciju limits ir sasniegts.
+- Nav mainīts Worker kods, secrets, bindings, 13 moduļi, grafiki vai publicēšanas atļaujas. Nav izmantots maksas API un nav mēģināts apiet ChatGPT privātās API.
+- NĀKAMAIS SOLIS: izmantot tikai oficiāli atbalstītu ChatGPT/Computer Use integrāciju, ja tā kļūst pieejama ar iespēju nosūtīt ziņu šai pašai sarunai un nolasīt īsto atbildi; pirms jebkādas plašākas automatizācijas izpildīt nekaitīgu end-to-end round-trip. Līdz tam Controller paliek BLOCKED, nevis VERIFIED_DONE.
