@@ -106,6 +106,7 @@ for ob in [o for o in s.objects if "blade" in o.name.lower()]:
 for ob in [o for o in s.objects if "flow" in o.name.lower()]:
  ob.keyframe_insert(data_path="scale",frame=1);ob.scale*=1.22;ob.keyframe_insert(data_path="scale",frame=72);ob.scale/=1.22;ob.keyframe_insert(data_path="scale",frame=144)
 s.render.filepath=str(OUT/"turbo-air-power.mp4")
+s.render.image_settings.media_type="VIDEO"
 s.render.image_settings.file_format="FFMPEG";s.render.ffmpeg.format="MPEG4";s.render.ffmpeg.codec="H264";s.render.ffmpeg.constant_rate_factor="MEDIUM";s.render.ffmpeg.audio_codec="AAC"
 s.render.image_settings.color_mode="RGB"
 bpy.ops.render.render(animation=True)
