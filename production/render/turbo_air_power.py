@@ -102,9 +102,6 @@ for ob in [o for o in s.objects if "blade" in o.name.lower()]:
  ob.keyframe_insert(data_path="rotation_euler",frame=1)
  ob.rotation_euler[1]+=math.tau*2
  ob.keyframe_insert(data_path="rotation_euler",frame=144)
- if ob.animation_data:
-  for fc in ob.animation_data.action.fcurves:
-   for kp in fc.keyframe_points:kp.interpolation="LINEAR"
 # animate flow pulses
 for ob in [o for o in s.objects if "flow" in o.name.lower()]:
  ob.keyframe_insert(data_path="scale",frame=1);ob.scale*=1.22;ob.keyframe_insert(data_path="scale",frame=72);ob.scale/=1.22;ob.keyframe_insert(data_path="scale",frame=144)
