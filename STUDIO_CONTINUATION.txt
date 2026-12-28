@@ -1,0 +1,58 @@
+GATISJONAKS STUDIO - CONTINUATION HANDOFF
+Updated: 2026-12-28 17:45 UTC
+Owner budget: EUR 0
+
+PRIMARY MISSION
+Build the user's requested unattended continuation mechanism: while the user is away, an external controller should continue the already-authorized work in the SAME ChatGPT conversation by sending the user's continuation signal "V", receive ChatGPT's actual reply, and keep the work moving without requiring the user to supervise each turn. The controller must preserve the mission and progress across turns using this file.
+
+NON-NEGOTIABLE USER INTENT
+- The bot is the user's stand-in operator while the user is absent. It is not merely an auditor and must not be reframed as a separate business AI.
+- The intended loop is: controller sends "V" into this ChatGPT conversation -> ChatGPT continues the current authorized Studio task -> controller receives the actual reply -> controller sends the next "V" while useful work remains.
+- No repeated owner approvals for routine, reversible, in-scope work.
+- Stop only for genuine owner-only actions: identity, account authorization, legal/tax decisions, payments, contracts, publishing/account actions requiring explicit consent, or a blocker that cannot be safely resolved.
+- ChatGPT should create/update this TXT handoff after each work session. Preserve the original mission, completed verified work, current blocker, and exact next action.
+- Do not claim the controller works until it has actually sent a message to this same ChatGPT conversation and received its reply.
+
+CURRENT TECHNICAL REALITY
+- Existing Cloudflare Telegram Worker: gatisjonaks-studio-telegram.
+- Existing Worker has Cloudflare AI agent command /agent, scheduled handler every 6 hours, KV state and bounded AI calls. It currently evaluates project state and can dispatch only the existing GitHub continue.yml audit/tests workflow.
+- That Cloudflare agent DOES NOT control this ChatGPT conversation and does not receive ChatGPT replies. It is not the requested solution.
+- Current available Browser connector tools can read browser tabs only; no available action has been verified that can type/send messages into this ChatGPT conversation or read the resulting reply.
+- A supported direct API to inject messages into an existing ChatGPT consumer conversation has not been established. Do not invent an endpoint or automate private/internal ChatGPT APIs.
+- A separate OpenAI API agent would be a different model/session and incurs separate API billing; it is not equivalent to controlling this ChatGPT conversation. Do not create API keys, incur costs, or change billing without owner authorization.
+- Continue investigating supported, user-authorized Computer Use / browser-control mechanisms or supported ChatGPT automation capabilities. If none can send and read messages in this exact conversation, report the precise platform limitation; do not pretend completion.
+
+PROTECT THE EXISTING BUSINESS
+- Do NOT delete, replace, rename, reset, or broadly refactor any of the 13 Studio bot modules.
+- The 13-module registry currently reports Telegram Control working and 12 modules partial: Studio Manager, Views, Growth, Trend, Competitor, Content, Video, Voice, Publishing, Analytics, Monetization, Quality.
+- Existing Cloudflare Worker and its bindings/secrets must be preserved. Never expose or rotate secrets without a concrete reason and owner approval.
+- Existing repo: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots
+- Current Cloudflare Worker source is tracked at cloudflare/telegram-worker.js.
+- Existing GitHub Actions workflow .github/workflows/continue.yml only runs Python project audit and unit tests. It does NOT continue ChatGPT work or produce business content.
+- Budget remains EUR 0. Do not activate paid services.
+
+BUSINESS CONTEXT TO PRESERVE
+- Four channels: Gatisjonak Music, Gatisjonaks Fun, Gatisjonaks Kid, Gatisjonaks Mechanic.
+- Premium modern 3D/immersive video and audio quality; quality over frequency.
+- User wants cloud automation, not phone-dependent execution.
+- One Fun episode “Eņģeļi bija aizņemti | 1. sērija” was confirmed published on TikTok 2026-12-27.
+- Other production briefs exist, but do not claim finished videos or revenue without actual evidence.
+- Canonical business status: docs/BUSINESS_STATUS.md.
+- Autonomous rules: AUTONOMOUS_STUDIO_RULES.txt.
+
+VERIFIED IN THIS SESSION
+- Read current repository files: cloudflare/telegram-worker.js, .github/workflows/continue.yml, docs/BUSINESS_STATUS.md, README.md.
+- Confirmed the Worker /agent logic is a bounded status evaluator and audit dispatcher, not a ChatGPT conversation controller.
+- Confirmed continue.yml runs only audit and tests.
+- Confirmed the 13-module registry and business status in docs/BUSINESS_STATUS.md.
+- No modifications were made to the 13 bots or Cloudflare Worker during this session.
+
+NEXT ACTION
+1. Search the currently available supported ChatGPT/Browser/Computer Use/Automation tools for an authorized way to send text into the user's existing ChatGPT conversation and retrieve the assistant reply.
+2. If available, implement the smallest isolated controller integration without altering the 13 bot modules or existing Worker secrets/bindings.
+3. Test a harmless round trip in the exact existing ChatGPT conversation: controller sends "V", captures the actual assistant reply, then stops safely.
+4. Only after that succeeds, implement bounded continuation with persistent mission state and per-turn TXT updates.
+5. If no supported path exists, do not hack private APIs or misrepresent the Cloudflare /agent. State the hard blocker and identify the one owner action or supported product capability needed.
+
+TRUTH RULE
+A plan, deployed unrelated AI agent, GitHub workflow dispatch, or generated TXT is not proof that the requested ChatGPT-control loop works. Mark each item complete only after an end-to-end test of the actual behavior.
