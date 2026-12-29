@@ -37,9 +37,9 @@ class AnalyticsBotTests(unittest.TestCase):
     def test_reads_csv_and_rejects_missing_columns(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "analytics.csv"
-            path.write_text("date,channel,video_title,views,likes,comments,shares\\n2026-12-28,Music,A,5,1,0,0\\n", encoding="utf-8")
+            path.write_text("date,channel,video_title,views,likes,comments,shares\n2026-12-28,Music,A,5,1,0,0\n", encoding="utf-8")
             self.assertEqual(read_csv(path)["totals"]["views"], 5)
-            path.write_text("date,views\\n2026-12-28,5\\n", encoding="utf-8")
+            path.write_text("date,views\n2026-12-28,5\n", encoding="utf-8")
             with self.assertRaises(ValueError):
                 read_csv(path)
 
