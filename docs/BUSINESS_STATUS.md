@@ -654,3 +654,10 @@ https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BU
 - Adjusted Blender EEVEE temporal render samples from 24 to 16 in commit `9bc4e5b6ddd7dd623367c3aa59c11e84eed48e47` to retain the 720×1280/192-frame output while reducing the daily CPU render time and protecting the 45-minute job timeout.
 - New Cloud Video Factory run 52600355549 is `pending`; its test run 52600355502 is `in_progress`. The prior render run 52598322653 still reports `in_progress` and has no artifact yet. Do not mark the new captioned render complete. The run is not confirmed cancelled; do not assume the pending run has started.
 - Tests for the four-teaser queue and business updates passed in runs 52600121570 and 52600114741.
+
+
+## 19. 2026-12-29 19:53 UTC — render retry state reconciled
+
+- The earlier 24-sample render run 52598322653 is now confirmed `cancelled` after the 16-sample runtime-tuning commit. No artifact was produced from that run.
+- The 16-sample follow-up run 52600355549 is now `in_progress`; at the latest check it was installing the free render/voice tools, with the Blender render step still pending. Test run 52600355502 passed.
+- The 16-sample change preserves 192 frames, 720×1280 output and the same 3D scene, while reducing the render sample count to protect the free runner's timeout. Await the actual artifact before declaring the captioned Mechanic render complete.
