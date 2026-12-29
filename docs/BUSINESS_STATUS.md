@@ -647,3 +647,10 @@ https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BU
 - All are `READY_FOR_QA`, unpublished, with `publish_approved=false`. Visual/human playback review remains pending; technical decode alone is not final approval.
 - Fresh Drive search found no separate audio MIME master file. Do not upload the full song before 2027-01-02 18:00 Ireland time. No public publishing or account permission changes were made.
 - The current corrected Mechanic render run 52598322653 remained `in_progress` at this update. Do not claim a new artifact until it finishes and its MP4s are inspected.
+
+
+## 18. 2026-12-29 19:52 UTC — cloud render runtime tuning
+
+- Adjusted Blender EEVEE temporal render samples from 24 to 16 in commit `9bc4e5b6ddd7dd623367c3aa59c11e84eed48e47` to retain the 720×1280/192-frame output while reducing the daily CPU render time and protecting the 45-minute job timeout.
+- New Cloud Video Factory run 52600355549 is `pending`; its test run 52600355502 is `in_progress`. The prior render run 52598322653 still reports `in_progress` and has no artifact yet. Do not mark the new captioned render complete. The run is not confirmed cancelled; do not assume the pending run has started.
+- Tests for the four-teaser queue and business updates passed in runs 52600121570 and 52600114741.
