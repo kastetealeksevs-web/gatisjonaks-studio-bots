@@ -151,13 +151,32 @@ export async function handleCommand(text, env) {
   if (command === "/dziesma") {
     const raw = text.trim().slice(command.length).trim();
     const parts = raw.split("|").map(x => x.trim());
-    const title = parts[0] || "";
+    const title = (parts[0] || "").slice(0, 120);
     const hook = parts.slice(1).join(" | ").slice(0, 300);
     if (!title) return "Lieto šādi:\n/dziesma Dziesmas nosaukums | spēcīgākā dziesmas rinda";
-    await github(env, `/repos/${OWNER}/${REPO}/actions/workflows/music-campaign.yml/dispatches`, "POST", {
-      ref: "main", inputs: { song_title: title.slice(0, 120), hook_line: hook }
-    });
-    return `Pieņemts! 🎵 Sagatavoju kampaņas komplektu dziesmai: ${title.slice(0, 120)}. Rezultāts būs output/music_campaign.md. Tas nav video.`;
+    const campaign = {
+      song_title: title,
+      hook_line: hook,
+      channel: "Gatisjonak Music",
+      video_structure: [
+        "0-3s: use the supplied hook line as the opening visual/audio hook.",
+        "3-10s: establish one clear visual story using the supplied song excerpt.",
+        "10-20s: build momentum with a change in shot, movement or rhythm.",
+        "20-35s: deliver the strongest visual moment on the musical peak.",
+        "35-45s: resolve into a clean loop back to the opening."
+      ],
+      captions: {
+        lv: `Jaunā dziesma: ${title}. Klausies un atbalsti oriģinālmūziku.`,
+        ru: `Новая песня: ${title}. Слушайте и поддерживайте оригинальную музыку.`,
+        en: `New song: ${title}. Listen and support original music.`
+      },
+      status: "draft",
+      publication_action: "not_performed",
+      created_at: new Date().toISOString()
+    };
+    const key = `music-campaign:${Date.now()}`;
+    await env.STUDIO_STATE.put(key, JSON.stringify(campaign), { expirationTtl: 2592000 });
+    return `Kampaņas melnraksts sagatavots un saglabāts 30 dienas. 🎵\nDziesma: ${title}\nĀķis: ${hook || "nav norādīts"}\n\n${campaign.video_structure.join("\n")}\n\nLV: ${campaign.captions.lv}\nRU: ${campaign.captions.ru}\nEN: ${campaign.captions.en}\n\nNekas nav publicēts; GitHub workflow palaišana nav vajadzīga.`;
   }
   if (["/turpinat", "/turpināt"].includes(command)) {
     return `GitHub workflow automātiska palaišana vēl ir bloķēta: GITHUB_TOKEN vajag Actions: write. Palaid auditu manuāli: https://github.com/${OWNER}/${REPO}/actions/workflows/continue.yml`;
