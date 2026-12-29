@@ -43,3 +43,11 @@
 - Drive verification: file exists in the same Music folder, MIME type video/mp4, size 5,140,152 bytes, modified 2026-12-29 19:43 UTC. The first draft and source remain unchanged.
 - Technical QA: 15.00 seconds, H.264 720×1280 at 30 fps, AAC stereo 48 kHz, full FFmpeg decode exit code 0, mean audio -22.1 dB, peak -6.8 dB, no decode errors or clipping detected.
 - State: READY_FOR_QA, unpublished. Full visual/human playback review remains pending. Both pre-release drafts remain subject to owner approval before publication.
+
+
+## Localized RISE ABOVE teaser drafts — EN and RU — 2026-12-29
+
+- English: [RISE_ABOVE_Prelaunch_Teaser_EN_v1_DRAFT_DO_NOT_PUBLISH.mp4](https://drive.google.com/file/d/1muuRyapto4qWjnksiV3oyV1Bhir5HrQ6/view), 3,945,092 bytes, verified in the existing Music folder.
+- Russian: [RISE_ABOVE_Prelaunch_Teaser_RU_v1_DRAFT_DO_NOT_PUBLISH.mp4](https://drive.google.com/file/d/1Hu1SBLio09wZiipJRz3491lyiRuHBmad/view), 3,948,796 bytes, verified in the existing Music folder.
+- Both use the genuine 15-second source cut and original audio, with localized release CTA: January 2, 2027 at 18:00 Ireland time / 2 January 2027 at 18:00 Ireland time. Both are 720×1280, 30 fps, H.264, AAC stereo 48 kHz, exactly 15.00 seconds; full FFmpeg decode exit code 0; mean audio -22.9 dB, peak -6.2 dB; no decode errors or clipping detected.
+- State: READY_FOR_QA, unpublished. Full visual/human playback review remains pending. No new song or replacement audio was created.
