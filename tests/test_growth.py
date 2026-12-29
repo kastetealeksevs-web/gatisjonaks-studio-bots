@@ -1,4 +1,5 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -22,14 +23,29 @@ class GrowthBotTests(unittest.TestCase):
         self.assertEqual(result["needs_baseline"], 3)
         self.assertIn("hypothesis", music["decision_rule"])
 
-    def test_rejects_invalid_baseline(self):
-        result = plan_experiments([{
-            "channel": "Gatisjonaks Fun",
-            "video_count": "0",
-            "avg_views": "-5",
-            "avg_view_percentage": "140",
-        }])
-        self.assertEqual(result["plans"][1]["status"], "invalid_baseline")
+    def test_rejects_invalid_and_non_finite_baselines(self):
+        for value in ("-5", "NaN", "Infinity"):
+            with self.subTest(value=value):
+                result = plan_experiments([{
+                    "channel": "Gatisjonaks Fun",
+                    "video_count": "3",
+                    "avg_views": value,
+                    "avg_view_percentage": "42",
+                }])
+                self.assertEqual(result["plans"][1]["status"], "invalid_baseline")
+
+    def test_rejects_duplicate_channel_baselines(self):
+        row = {"channel": "Gatisjonak Music", "video_count": "3", "avg_views": "120", "avg_view_percentage": "42"}
+        result = plan_experiments([row, row])
+        self.assertEqual(result["plans"][0]["status"], "invalid_baseline")
+        self.assertIn("duplicate", result["plans"][0]["reason"])
+
+    def test_returns_all_four_channel_slots_without_inventing_metrics(self):
+        result = plan_experiments([])
+        self.assertEqual(result["experiment_count"], 4)
+        self.assertEqual(result["ready_for_review"], 0)
+        self.assertEqual(result["needs_baseline"], 4)
+        self.assertEqual(result["invalid_baseline"], 0)
 
 
 if __name__ == "__main__":
