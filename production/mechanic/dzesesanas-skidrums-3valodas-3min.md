@@ -116,3 +116,21 @@
 - [ ] Export and inspect all three complete MP4s.
 - [ ] Mechanic/competent reviewer approves technical accuracy before publication.
 - [ ] Keep unpublished until account and publication approval are confirmed.
+
+
+## Scene plan
+Use the six timed scenes above as the storyboard: warning/hook, cooling-system purpose, cold-engine inspection, correct coolant choice, warning signs and recap. Do not add a vehicle-specific repair step unless the exact model/year manual has been checked.
+
+## Visual direction
+Vertical 9:16 practical rural-garage presentation. Use calm, legible close-ups, accurate generic cooling-system animation, a cold parked vehicle and clear MIN/MAX markings. Never depict a hot cap being opened, hands near moving belts/fans, unsafe lifting or a vehicle-specific component without model verification.
+
+## Caption draft
+Dzesēšanas šķidruma līmeni pārbaudi tikai pilnībā aukstai sistēmai. Izmanto ražotāja noteikto specifikāciju un neatstāj atkārtotu līmeņa kritumu bez diagnostikas.
+
+## Publication gate
+- Confirm exact vehicle model/year for any identifiable vehicle and check its owner's manual.
+- Verify coolant specification, reservoir location and level-check procedure for that vehicle.
+- Competent mechanic reviews technical statements and visuals.
+- LV, RU and EN voice tracks are proof-listened by fluent speakers.
+- Each final 9:16 export runs at least 3:00 and passes complete playback/audio QA.
+- Keep unpublished until the correct Mechanic channel and owner approval are confirmed.
