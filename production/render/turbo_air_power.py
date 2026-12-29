@@ -5,7 +5,7 @@ from pathlib import Path
 OUT=Path(os.environ.get("OUTPUT_DIR","output")); OUT.mkdir(parents=True,exist_ok=True)
 bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
 s=bpy.context.scene
-s.render.engine="BLENDER_EEVEE"; s.eevee.taa_render_samples=24
+s.render.engine="BLENDER_EEVEE"; s.eevee.taa_render_samples=16  # quality/performance balance for daily free-tier cloud renders
 s.render.resolution_x=720; s.render.resolution_y=1280; s.render.resolution_percentage=100
 s.render.fps=24; s.frame_start=1; s.frame_end=max(48,min(240,int(os.environ.get("RENDER_FRAMES","192"))))
 s.render.image_settings.file_format="PNG"; s.render.image_settings.color_mode="RGBA"
