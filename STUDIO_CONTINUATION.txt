@@ -232,3 +232,18 @@ MONETIZATION RECONCILIATION
 - The one-time support page remains a separate setup_required track. Do not conflate its status with the reported €25 Commission offer.
 - Owner/Astro reports PayPal connected, but the payout path has not been independently tested. Do not make a real test purchase or transfer without explicit owner approval.
 - Revenue ledger remains empty until a cleared payment is evidenced.
+
+
+SESSION UPDATE — 2026-12-29 (long-form content and first bot module)
+- Added three-language 3+ minute Kid episode scripts: Latvian, Russian and English, titled “Mazais mākonis, kas pazaudēja lietu”. File: production/kid/mazais-makonis-3valodas-3min.md. It is a script, not a rendered video.
+- Added three-language 3+ minute Mechanic coolant-safety episode scripts: Latvian, Russian and English. File: production/mechanic/dzesesanas-skidrums-3valodas-3min.md. It remains general guidance; exact Opel model/year, coolant spec and competent mechanic review are required before publication.
+- Added production/music/13-song-inventory.md. It has 13 catalogue slots. Only RISE ABOVE is currently evidenced in the Studio campaign context; the other 12 exact titles and original masters remain unverified. Do not invent titles or confuse this channel with similarly named external artists. Preserve pre-2020 videos.
+- Added two long-form script items to data/content_queue.json; queue count is now 11.
+- Implemented src/studio_bots/studio_manager.py: queue snapshot, per-channel counts, duplicate-ID and unknown-channel checks, and safe reporting of auto_publish state. Added tests/test_studio_manager.py and registered Studio Manager as working in src/studio_bots/team.py. This status remains provisional until CI passes.
+- No video generation, public publishing, account changes, payments or paid services were performed.
+
+NEXT ACTION
+1. Check the GitHub Actions run triggered by the latest push. If Studio Manager tests pass, keep it as working; if not, fix and rerun once.
+2. Continue source recovery for the 12 missing song titles and masters from the correct Music channel or owner archive. Do not guess.
+3. Produce the two long-form video versions with free generation/rendering tools; first complete narration and audio, then animation and QA.
+4. Next bot module after Manager verification: Views. Implement deterministic CSV analytics import and validation, with tests. Do not claim live platform ingestion until an authorized connector is verified.
