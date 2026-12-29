@@ -366,3 +366,12 @@ LIVE BUSINESS CHECK — 2026-12-29 06:15 UTC
 - CI evidence: Studio Bot Tests #253 passed 79 tests; Telegram Worker Tests #6 passed.
 - Bot registry: 11 working within tested scope, 2 partial. Competitor needs free SCRIPTHAUL_API_KEY; Telegram /turpinat needs GITHUB_TOKEN Actions:write.
 - Do not claim viral reach, revenue, finished premium videos or 24/7 publishing. The business goal remains IN_PROGRESS.
+
+FINAL HANDOFF UPDATE — 2026-12-29 06:20 UTC
+- Business status and progress ledger now include verified 29 Dec TikTok/Instagram metrics, all four YouTube channel identities, the Music Drive search, and the current €0 revenue result.
+- Public Ko-fi €25 Commission offer and Music link hub were fetched and confirmed reachable. Offer title: “Cinematic AI animated video ad for your business”; displayed progress 0% of €25 goal. No checkout/payment/payout tested.
+- Latest stable CI: Studio Bot Tests #253 passed 79 tests; Telegram Worker Tests #6 passed.
+- Status correction CI #257 (run 52463300096) passed after updating the top-level module table to 11 working / 2 partial.
+- Monetisation config now says public_page_verified_checkout_unverified, not owner_reported_live_unverified.
+- Music catalogue: RISE ABOVE and MOTIVATION named; 11 exact song titles unknown, original masters not found in Drive.
+- Next: free ScriptHaul key + GitHub secret; Cloudflare GITHUB_TOKEN Actions:write; produce actual premium media for all four channels; verify revenue conversion; build and measure continuous operation. €0 budget.
