@@ -291,3 +291,13 @@ SESSION ADDENDUM — Music recovery, Content and Video
 - Video bot implemented in `src/studio_bots/video.py`; ffprobe checks vertical 9:16, minimum resolution, 24–60 fps, duration and audio stream. Full CI passed: 52456897248. It remains partial because rendering is not implemented.
 - Current verified working modules: Telegram Control, Studio Manager, Views. Growth/Trend/Competitor/Content/Video are partial with tested functions and explicit integration gaps.
 NEXT: Continue to Voice module, then Publishing. Recover the remaining 11 Music titles and masters from the public channel or owner's phone/archive. Do not spend money.
+
+
+SESSION ADDENDUM — Voice, Publishing, Analytics, Monetization and Quality
+- Voice: empty narration guard and mocked WAV output tests added; CI passed 52456995664. Real Piper model/runtime and LV/RU/EN pronunciation remain unverified.
+- Publishing: explicit gate checks asset, QA evidence, verified destination account and owner approval; never publishes automatically. CI passed 52457009246.
+- Analytics: cross-channel CSV, daily views and top-video aggregation added; CI passed 52457065918. Live platform ingestion remains unconnected.
+- Monetization: only cleared payment rows with evidence_ref count as verified revenue; pending/unverified payments excluded. CI passed 52457123292.
+- Quality: technical video checks plus channel-specific Music rights, Kid safety and Mechanic technical-review evidence gate added; CI passed 52457134745.
+- Current team remains 3 verified working modules (Telegram Control, Studio Manager, Views) and 10 partial modules. Each partial module has a bounded tested function, but platform integrations, real source feeds, rendering, TTS runtime or human QA remain as documented.
+NEXT: Continue to next safe production action: recover remaining 11 Music titles and original masters; then create actual LV/RU/EN voice tracks and video renders with free tools. Do not mark any script as a finished video.
