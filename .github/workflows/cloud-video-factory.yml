@@ -17,7 +17,7 @@ on:
       render_frames:
         description: Frames (24 fps)
         required: false
-        default: "144"
+        default: "192"
   schedule:
     - cron: "15 8 * * *"
 
@@ -35,34 +35,57 @@ jobs:
     steps:
       - name: Checkout Studio
         uses: actions/checkout@v4
-      - name: Install free render tools
+      - name: Install free render and voice tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxkbcommon0 libxrender1
+          sudo apt-get install -y blender ffmpeg espeak-ng libegl1 libgl1 libxkbcommon0 libxrender1
           blender --version
-          ldconfig -p | grep -E 'libEGL.so.1|libGL.so.1'
+          espeak-ng --version
           ffmpeg -version | head -n 1
       - name: Render 3D vertical short
         env:
           OUTPUT_DIR: output
-          RENDER_FRAMES: \${{ github.event.inputs.render_frames || '144' }}
+          RENDER_FRAMES: ${{ github.event.inputs.render_frames || '192' }}
         run: |
           mkdir -p output
           LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless blender -b -t 2 --python production/render/turbo_air_power.py
           test -s output/turbo-air-power.mp4
-          ffprobe -v error -show_entries format=duration,size -of json output/turbo-air-power.mp4 | tee output/qa-ffprobe.json
+          ffprobe -v error -show_entries format=duration,size -of json output/turbo-air-power.mp4 | tee output/qa-visual-only.json
           python - <<'PY'
           import json, pathlib
           p=pathlib.Path("output/turbo-air-power.mp4")
-          q=json.loads(pathlib.Path("output/qa-ffprobe.json").read_text())
+          q=json.loads(pathlib.Path("output/qa-visual-only.json").read_text())
           assert p.stat().st_size > 50000, f"MP4 too small: {p.stat().st_size}"
-          assert float(q["format"]["duration"]) >= 5.5, q
-          print("PASS: MP4 exists, size",p.stat().st_size,"duration",q["format"]["duration"])
+          assert float(q["format"]["duration"]) >= 7.5, q
+          print("PASS: 3D visual render",p.stat().st_size,"bytes; duration",q["format"]["duration"])
           PY
-      - name: Upload finished video and QA
+      - name: Generate free LV RU EN voice tracks and mux
+        run: |
+          espeak-ng -v lv -s 145 -w output/voice-lv.wav "Turbokompresors palīdz motoram. Gaiss ieplūst, tiek saspiests un palīdz radīt jaudu. Gatisjonaks Mechanic."
+          espeak-ng -v ru -s 145 -w output/voice-ru.wav "Турбокомпрессор помогает двигателю. Воздух поступает внутрь, сжимается и помогает увеличить мощность. Gatisjonaks Mechanic."
+          espeak-ng -v en-us -s 145 -w output/voice-en.wav "A turbocharger helps the engine. Air flows in, gets compressed, and helps create power. Gatisjonaks Mechanic."
+          for lang in lv ru en; do
+            ffmpeg -hide_banner -loglevel error -y -i output/turbo-air-power.mp4 -i "output/voice-${lang}.wav" \
+              -map 0:v:0 -map 1:a:0 -c:v copy -af "apad=pad_dur=8" -t 8 -c:a aac -b:a 192k \
+              -movflags +faststart "output/turbo-air-power-${lang}.mp4"
+            ffprobe -v error -show_entries stream=codec_type,width,height,avg_frame_rate -show_entries format=duration,size -of json "output/turbo-air-power-${lang}.mp4" > "output/qa-${lang}.json"
+          done
+          python - <<'PY'
+          import json, pathlib
+          for lang in ("lv","ru","en"):
+              p=pathlib.Path("output/turbo-air-power-" + lang + ".mp4")
+              q=json.loads(pathlib.Path("output/qa-" + lang + ".json").read_text())
+              streams=q["streams"]
+              assert p.exists() and p.stat().st_size > 50000, lang
+              assert any(x.get("codec_type")=="video" and x.get("width")==720 and x.get("height")==1280 for x in streams), (lang,streams)
+              assert any(x.get("codec_type")=="audio" for x in streams), (lang,streams)
+              assert float(q["format"]["duration"]) >= 7.5, (lang,q)
+              print("PASS",lang,p.stat().st_size,"bytes",q["format"]["duration"],"seconds")
+          PY
+      - name: Upload 3D video and voice artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: gatisjonaks-mechanic-3d-short
+          name: gatisjonaks-mechanic-3d-trilingual-short
           path: output/
           if-no-files-found: error
           retention-days: 14
