@@ -5,27 +5,31 @@
       "name": "TheFatRat",
       "handle": "@TheFatRat",
       "studio_channel": "Gatisjonak Music",
-      "role": "reference_channel"
+      "role": "reference_channel",
+      "channel_id": "UCa_UMppcMsHIzb5LDx1u9zQ"
     },
     {
       "name": "FailArmy",
       "handle": "@FailArmy",
       "studio_channel": "Gatisjonaks Fun",
-      "role": "reference_channel"
+      "role": "reference_channel",
+      "channel_id": "UCPDis9pjXuqyI7RYLJ-TTSA"
     },
     {
       "name": "Cocomelon",
       "handle": "@Cocomelon",
       "studio_channel": "Gatisjonaks Kid",
-      "role": "reference_channel"
+      "role": "reference_channel",
+      "channel_id": "UCbCmjCuTUZos6Inko4u57UQ"
     },
     {
       "name": "ChrisFix",
       "handle": "@ChrisFix",
       "studio_channel": "Gatisjonaks Mechanic",
-      "role": "reference_channel"
+      "role": "reference_channel",
+      "channel_id": "UCes1EvRjcKU4sY_UEavndBw"
     }
   ],
   "experiments": [],
-  "competitor_note": "Starter public reference channels for benchmarking, not owner-confirmed direct competitors. Replace or expand after owner review."
+  "competitor_note": "Starter public reference channels for benchmarking, not owner-confirmed direct competitors. Channel IDs verified from public channel records. Direct YouTube RSS currently returns HTTP 503 from the hosted runner; source errors are recorded and the module remains partial until a reachable feed source is available."
 }
