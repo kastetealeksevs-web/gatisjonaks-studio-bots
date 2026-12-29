@@ -1,0 +1,107 @@
+import test, { afterEach } from "node:test";
+import assert from "node:assert/strict";
+import worker, { handleCommand } from "../cloudflare/telegram-worker.mjs";
+
+const originalFetch = globalThis.fetch;
+afterEach(() => { globalThis.fetch = originalFetch; });
+
+function mockGitHub(statusText = "BUSINESS_STATUS_MARKER") {
+  const calls = [];
+  globalThis.fetch = async (input, init = {}) => {
+    const url = String(input);
+    const method = init.method || "GET";
+    calls.push({ url, method, body: init.body });
+    if (url.includes("/contents/docs/BUSINESS_STATUS.md")) {
+      return new Response(JSON.stringify({
+        content: Buffer.from(statusText, "utf8").toString("base64"),
+      }), { status: 200, headers: { "content-type": "application/json" } });
+    }
+    if (url.includes("/actions/workflows/weekly-operations.yml/runs")) {
+      return new Response(JSON.stringify({
+        workflow_runs: [{
+          run_number: 205, status: "completed", conclusion: "success",
+          updated_at: "2026-12-29T04:00:00Z",
+          html_url: "https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/205",
+        }],
+      }), { status: 200, headers: { "content-type": "application/json" } });
+    }
+    if (url.includes("api.telegram.org")) {
+      return new Response(JSON.stringify({ ok: true, result: { message_id: 1 } }), {
+        status: 200, headers: { "content-type": "application/json" },
+      });
+    }
+    throw new Error("Unexpected network request: " + url);
+  };
+  return calls;
+}
+
+test("/atskaite reads business status and latest weekly run without GitHub write access", async () => {
+  const calls = mockGitHub("BUSINESS_STATUS_MARKER");
+  const reply = await handleCommand("/atskaite", { GITHUB_TOKEN: "read-only-token" });
+  assert.match(reply, /BUSINESS_STATUS_MARKER/);
+  assert.match(reply, /#205/);
+  assert.match(reply, /success/);
+  assert.ok(calls.every(call => call.method === "GET"));
+  assert.equal(calls.some(call => call.url.includes("dispatches")), false);
+});
+
+test("/turpinat reports the missing Actions permission and provides the exact workflow link", async () => {
+  const calls = [];
+  globalThis.fetch = async (...args) => { calls.push(args); throw new Error("Unexpected network request"); };
+  const reply = await handleCommand("/turpinat", {});
+  assert.match(reply, /Actions: write/);
+  assert.match(reply, /actions\/workflows\/continue\.yml/);
+  assert.equal(calls.length, 0);
+});
+
+test("/boti reports the current 11 working and 2 partial modules", async () => {
+  const reply = await handleCommand("/boti", {});
+  assert.match(reply, /Working \(11\)/);
+  assert.match(reply, /Partial \(2\)/);
+  assert.match(reply, /Voice/);
+  assert.match(reply, /Telegram Control/);
+});
+
+test("Worker rejects requests without the Telegram webhook secret", async () => {
+  const response = await worker.fetch(new Request("https://worker.test", { method: "POST", body: "{}" }), {
+    TELEGRAM_WEBHOOK_SECRET: "expected",
+  });
+  assert.equal(response.status, 403);
+});
+
+test("Worker ignores messages from a chat outside the allowlist", async () => {
+  const calls = [];
+  globalThis.fetch = async (...args) => { calls.push(args); throw new Error("Should not call external API"); };
+  const request = new Request("https://worker.test", {
+    method: "POST",
+    headers: { "X-Telegram-Bot-Api-Secret-Token": "secret", "content-type": "application/json" },
+    body: JSON.stringify({ message: { chat: { id: 999 }, text: "/atskaite" } }),
+  });
+  const response = await worker.fetch(request, {
+    TELEGRAM_WEBHOOK_SECRET: "secret", ALLOWED_CHAT_ID: "123",
+  });
+  assert.equal(response.status, 200);
+  assert.equal(calls.length, 0);
+});
+
+test("Authorized Telegram /atskaite sends a read-only report", async () => {
+  const calls = mockGitHub("BUSINESS_STATUS_MARKER");
+  const request = new Request("https://worker.test", {
+    method: "POST",
+    headers: { "X-Telegram-Bot-Api-Secret-Token": "secret", "content-type": "application/json" },
+    body: JSON.stringify({ message: { chat: { id: 123 }, text: "/atskaite" } }),
+  });
+  const response = await worker.fetch(request, {
+    TELEGRAM_WEBHOOK_SECRET: "secret", ALLOWED_CHAT_ID: "123",
+    TELEGRAM_BOT_TOKEN: "telegram-token", GITHUB_TOKEN: "read-only-token",
+  });
+  assert.equal(response.status, 200);
+  const githubCalls = calls.filter(call => call.url.includes("api.github.com"));
+  assert.ok(githubCalls.length >= 2);
+  assert.ok(githubCalls.every(call => call.method === "GET"));
+  const telegramCall = calls.find(call => call.url.includes("api.telegram.org"));
+  assert.ok(telegramCall);
+  const sent = JSON.parse(telegramCall.body);
+  assert.match(sent.text, /BUSINESS_STATUS_MARKER/);
+  assert.match(sent.text, /#205/);
+});
