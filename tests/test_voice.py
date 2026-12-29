@@ -1,3 +1,4 @@
+import shutil
 import sys
 import tempfile
 import unittest
@@ -8,7 +9,7 @@ from unittest.mock import patch, Mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from studio_bots.voice import synthesize, validate_wav
+from studio_bots.voice import synthesize, synthesize_espeak, synthesize_multilingual, validate_wav
 
 
 def write_wav(path: Path):
@@ -39,7 +40,7 @@ class VoiceBotTests(unittest.TestCase):
             with patch("studio_bots.voice.shutil.which", return_value="/usr/bin/python3"):
                 self.assertEqual(synthesize("Hello", str(model), str(Path(folder) / "out.wav")), 2)
 
-    def test_accepts_successful_synthesis_and_verifies_real_wav(self):
+    def test_accepts_successful_piper_synthesis_and_verifies_real_wav(self):
         with tempfile.TemporaryDirectory() as folder:
             model = self.make_model(folder)
             output = Path(folder) / "voice.wav"
@@ -66,6 +67,23 @@ class VoiceBotTests(unittest.TestCase):
     def test_rejects_missing_python_runtime(self):
         with patch("studio_bots.voice.shutil.which", return_value=None):
             self.assertEqual(synthesize("Hello", "/no/model.onnx", "/tmp/out.wav"), 2)
+
+    def test_espeak_fallback_rejects_empty_text_and_unknown_language(self):
+        self.assertEqual(synthesize_espeak("", "lv", "/tmp/lv.wav"), 2)
+        self.assertEqual(synthesize_espeak("Sveiki", "de", "/tmp/de.wav"), 2)
+
+    @unittest.skipUnless(shutil.which("espeak-ng"), "eSpeak NG unavailable")
+    def test_real_espeak_generates_lv_ru_en_wav_files(self):
+        with tempfile.TemporaryDirectory() as folder:
+            result = synthesize_multilingual({
+                "lv": "Sveiki! Šis ir latviešu valodas balss tests.",
+                "ru": "Здравствуйте! Это тест русского голоса.",
+                "en": "Hello! This is an English voice test.",
+            }, folder)
+            self.assertTrue(result["passed"], result["languages"])
+            for language in ("lv", "ru", "en"):
+                path = Path(result["languages"][language]["output"])
+                self.assertTrue(validate_wav(path)["passed"])
 
 
 if __name__ == "__main__":
