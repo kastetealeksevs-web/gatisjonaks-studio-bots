@@ -3,7 +3,7 @@ from __future__ import annotations
 BOTS = [
     ("Studio Manager", "Coordinates the work queue and checks", "working", "Queue snapshot, per-channel counts, duplicate-ID and unknown-channel checks implemented in studio_manager.py with unit tests."),
     ("Views", "Reads real platform performance and retention", "working", "Strict CSV ingestion, non-negative metric validation, rejected-row reporting and engagement aggregation implemented in views.py with unit tests; live platform APIs remain unconnected."),
-    ("Growth", "Plans measurable organic growth experiments", "partial", "Weekly experiment briefs are generated; automatic optimization and execution are not connected."),
+    ("Growth", "Plans measurable organic growth experiments", "partial", "Zero-cost 7-day experiment planner implemented in growth.py; awaiting verified per-channel baseline CSV and experiment outcome tracking."),
     ("Trend", "Reviews dated trend observations", "partial", "Structured trend intake and weekly reporting exist; no live trend feed is connected."),
     ("Competitor", "Reviews public competitor observations", "partial", "Structured competitor intake and weekly reporting exist; no automatic scraping is connected."),
     ("Content", "Creates briefs, captions and publishing metadata", "partial", "Music campaign pack and metadata package exist; full AI content pipeline is not connected."),
