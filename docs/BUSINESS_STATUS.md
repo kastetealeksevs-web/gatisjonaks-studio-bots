@@ -413,3 +413,8 @@ Pierādījumi:
 ## 19. Drive asset inventory
 
 A structured inventory of the found Fun, Kid, Mechanic and Music assets is now saved at [data/drive_asset_inventory.json](../data/drive_asset_inventory.json). It includes direct Drive links, file IDs, modified dates, sizes and QA status. Kid and Mechanic drafts exist in Drive, but their public channels still have no published videos according to the owner. None of these files is marked QA-passed or ready-to-publish.
+
+
+## 20. Ko-fi Commission unbundled from one-time support — 2026-12-29
+
+The €25 Commission offer at https://ko-fi.com/c/eaac879ca9 is reported live by the owner/Astro, but its public checkout and payout have not been independently verified. This is a separate track from the optional one-time support page, which remains setup_required in the configuration. The owner/Astro also reports PayPal connected; that connection has not been independently tested. No revenue is recorded until a real cleared payment is evidenced.

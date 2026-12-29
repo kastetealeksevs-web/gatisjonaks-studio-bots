@@ -30,7 +30,7 @@
 | 29.12 | Sample Kid/Mechanic MP4 technical inspection | ✓ | Kid sample: 16 s, 720×1280, 30 fps, H.264 + AAC stereo. Mechanic sample: 9 s, 720×1280, 18 fps, H.264 + AAC stereo. Technical metadata only; visual/factual QA remains. |
 | 29.12 | YouTube upload inventory and statistics | BLOCKED | Connected YouTube listing calls returned 403 access errors; statistics calls returned quotaExceeded. Use public/manual channel review when API quota resets; do not infer empty channels from the API error. |
 | 29.12 | Music audio masters inventory in Drive | … | Drive search found no files with audio MIME types. Music folder contains RISE ABOVE Reel v1, Still Standing ZIP (short MP4 + thumbnail) and launch document. Owner reports 13 songs on the channel; titles/masters still need inventory from the channel or owner archive. |
-| 29.12 | Ko-fi €25 Commission offer | … | Owner/Astro reports it is live: https://ko-fi.com/c/eaac879ca9. Repo configuration still says setup_required; public page could not be independently opened here. Verify account and purchase flow. |
+| 29.12 | Ko-fi €25 Commission offer | … | Owner/Astro reports it is live: https://ko-fi.com/c/eaac879ca9. This is separate from the one-time support page, which remains setup_required in config. Checkout and payout not independently verified; no cleared payment evidenced. |
 | 29.12 | First cleared customer payment | X | data/revenue.csv has no income rows. No real payment evidence yet. |
 
 ## 2. Whole-business workstream status

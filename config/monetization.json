@@ -20,6 +20,13 @@
       "notes": "PayPal/Stripe processor fees still apply; page creation and PayPal connection require owner account action."
     },
     {
+      "id": "commission_offer_25",
+      "status": "owner_reported_live_unverified",
+      "price_eur": 25,
+      "offer_url": "https://ko-fi.com/c/eaac879ca9",
+      "notes": "Owner/Astro reports the Commission offer is published. This is separate from the direct one-time support page. Public offer, checkout and payout path are not independently verified. Do not record revenue until a real cleared payment is evidenced."
+    },
+    {
       "id": "platform_creator_programmes",
       "status": "not_connected",
       "channels": [

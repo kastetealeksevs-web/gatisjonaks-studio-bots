@@ -225,3 +225,10 @@ ASSET INVENTORY
 - Structured Drive inventory is saved at data/drive_asset_inventory.json. Use it as the source for exact asset names, file IDs, direct links, timestamps, sizes and next QA steps.
 - Kid/Mechanic files are stored drafts; owner reports no public videos on those channels. Fun EP01 stored 2-minute file is not assumed to be the same as the owner-reported published 3:20 YouTube version. Music masters for the 13 tracks are still missing from the Drive inventory.
 - Do not mark any asset QA-passed or ready-to-publish until visual, audio, factual and rights checks are complete.
+
+
+MONETIZATION RECONCILIATION
+- Added a separate commission_offer_25 track to config/monetization.json with status owner_reported_live_unverified and the owner-provided URL. It is not marked paid or verified.
+- The one-time support page remains a separate setup_required track. Do not conflate its status with the reported €25 Commission offer.
+- Owner/Astro reports PayPal connected, but the payout path has not been independently tested. Do not make a real test purchase or transfer without explicit owner approval.
+- Revenue ledger remains empty until a cleared payment is evidenced.

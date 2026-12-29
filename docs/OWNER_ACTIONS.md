@@ -37,3 +37,13 @@ Only these actions require the owner's login, identity or account-level approval
 ## Safety
 
 Do not send passwords, one-time codes, payment details or API tokens in chat or commit them to GitHub. No paid ads, financial transfers, contracts, account-region changes or public monetisation claims are made by this checklist.
+
+
+## 6. Verify the reported €25 Commission offer
+
+- Owner/Astro reports the Commission offer is live: https://ko-fi.com/c/eaac879ca9.
+- Open the exact offer and confirm the visible price, deliverable, terms and availability.
+- Verify that the intended PayPal account is connected and that the checkout/payout route is available.
+- Do not make a real test purchase or transfer without the owner's explicit approval.
+- Do not record revenue until an actual cleared payment and receipt are available.
+- Keep this Commission offer separate from the optional one-time support page in marketing/KOFI_PAGE_COPY.md.
