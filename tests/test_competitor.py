@@ -148,5 +148,36 @@ class CompetitorBotTests(unittest.TestCase):
         self.assertIn("observed_at must be YYYY-MM-DD", result["rejected"][1]["reasons"])
 
 
+    def test_keeps_latest_upload_when_yt_dlp_hides_publish_date(self):
+        channel_id = "UC" + "e" * 22
+        completed = __import__("subprocess").CompletedProcess(
+            args=["python", "-m", "yt_dlp"], returncode=0,
+            stdout=json.dumps({"entries": [{"id": "video987", "title": "Date hidden"}]}),
+            stderr="",
+        )
+        with patch("studio_bots.competitor.subprocess.run", return_value=completed):
+            rows, errors = fetch_ytdlp_uploads(
+                [{"name": "Example", "channel_id": channel_id}],
+                today=date(2026, 12, 29),
+            )
+        self.assertEqual(errors, [])
+        self.assertEqual(rows[0]["date_basis"], "observed")
+        self.assertEqual(rows[0]["observed_at"], "2026-12-29")
+        audited = audit_competitor_observations(rows, today=date(2026, 12, 29))
+        self.assertEqual(audited["observations"][0]["freshness"], "unknown_upload_age")
+        self.assertIsNone(audited["observations"][0]["age_days"])
+
+    def test_reports_empty_ytdlp_playlist_as_source_error(self):
+        channel_id = "UC" + "f" * 22
+        completed = __import__("subprocess").CompletedProcess(
+            args=["python", "-m", "yt_dlp"], returncode=0,
+            stdout=json.dumps({"entries": []}), stderr="",
+        )
+        with patch("studio_bots.competitor.subprocess.run", return_value=completed):
+            rows, errors = fetch_ytdlp_uploads([{"name": "Empty", "channel_id": channel_id}])
+        self.assertEqual(rows, [])
+        self.assertIn("no public upload entries", errors[0]["reason"])
+
+
 if __name__ == "__main__":
     unittest.main()
