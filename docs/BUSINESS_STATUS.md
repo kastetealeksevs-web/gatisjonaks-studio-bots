@@ -1,5 +1,6 @@
 # Gatisjonaks Studio — pilnais biznesa stāvoklis
-Pēdējais pārskats: 2026-12-28
+Pēdējais pārskats: 2026-12-29 06:40 UTC
+Pilnais 26.–29.12.2026 pārskats: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BUSINESS_REVIEW_2026-12-26_TO_29.md
 Budžets: €0
 Avoti: projekta sarunu konteksts līdz 2026-12-28, GitHub repozitorijs, satura rinda, ražošanas briefi, monetizācijas dokumenti, savienoto kontu analītikas momentuzņēmums un pārbaudītie GitHub Actions rezultāti.
 
@@ -43,7 +44,7 @@ Svarīgi: dokumenta esamība, plāns vai sekmīgs tests pats par sevi nenozīmē
 |---|---|---|---|
 | GitHub projekts | Publisks repozitorijs https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots | VERIFIED_DONE | Turpināt izmantot kā koda un progresa avotu. |
 | Python rīku komplekts | Audit, team, package, media, analytics, ops-report, revenue un production-audit komandas dokumentētas. | IN_PROGRESS | Pārbaudīt katru komandu un tās reālo lietojumu; neuzskatīt reģistru par pilnu autonomiju. |
-| 13 moduļu reģistrs | 11 working to dokumentētajā un testētajā tvērumā; Competitor un Telegram Control partial. | IN_PROGRESS | Competitor gaida bezmaksas ScriptHaul API atslēgu un dzīvu ingestēšanas testu; Telegram Control gaida GitHub Actions:write, lai /turpinat var palaist workflow. 11 working nenozīmē 11 pilnīgi autonomus aģentus. Pierādījumi: Studio CI #253 un Telegram CI #6. |
+| 13 moduļu reģistrs | 13/13 working dokumentētajā un testētajā tvērumā. Latest CI 52465851224: 95 testi passed; Competitor live check 52465257372: 20 novērojumi no 4 avotiem, 0 source errors. | VERIFIED_DONE (moduļu tvērums) | Moduļi nav pilnīgi autonomi aģenti. Telegram /turpinat dispatch joprojām gaida GITHUB_TOKEN Actions:write; video ražošana, cilvēka QA un publicēšanas apstiprinājumi paliek atsevišķi vārti. |
 | Telegram Worker | Deployed Worker ar /status, /boti, /dziesma, /kanali, /atskaite; cron ik pēc 6h; AI+KV bindings. | IN_PROGRESS | /turpinat workflow dispatch joprojām bloķēts bez Actions:write. Cron šobrīd tikai auditē un ziņo, nevis patstāvīgi ražo/publicē saturu. Pārbaudīt visas komandas un recovery loop. |
 | GitHub Actions | Nedēļas operāciju atskaite palaista; artefakta nosaukums weekly-operations-brief; iepriekšējais veiksmīgais run ID 52282213327. | VERIFIED_DONE | Pārbaudīt katru jauno artefaktu pirms apgalvot, ka tas pieejams. |
 | Production audit | production.py, tests/test_production.py un CLI production-audit ieviesti. CI run 52315896581 izgāja 12 testus; run 52316016627 veiksmīgi izpildīja workflow soļus. | VERIFIED_DONE | Artefakta pieejamība pēc pēdējā run vēl nebija neatkarīgi apstiprināta; neapgalvot, ka tas lejupielādējams, kamēr pārbaudīts. |
@@ -577,3 +578,31 @@ Evidence:
 - First render run 52463629536 failed before rendering because the old workflow passed a literal backslash before the frame count (\144). This was diagnosed and corrected in the workflow.
 - Corrected 3-language render is running as [Cloud Video Factory run 52463676916](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52463676916). Until that run succeeds and the artifact is checked, do not claim the videos exist or are QA-passed.
 - This is an 8-second prototype teaser, not a finished 3+ minute premium Mechanic episode.
+
+
+## 20. Pilnais biznesa pārskats un pašreizējais statuss — 2026-12-29 06:40 UTC
+
+Pilnais pārskats par kontiem, YouTube/Instagram/TikTok, saturu, naudu, botu moduļiem, sistēmu un auditoriju atrodas šeit:
+https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BUSINESS_REVIEW_2026-12-26_TO_29.md
+
+### Jaunākie verificētie fakti
+- Instagram @gatisonaks: 237 followers, 18 media items; 26.–29.12 konta atskaite: 492 views, 15 interactions.
+- TikTok @gatisonaks: 41 followers, 4 public videos; četru video snapshot: 573 views, 4 likes, 3 shares.
+- TikTok savienotā profila display name ir “Kārumniece💣”; īpašniekam jāapstiprina konta identitāte.
+- YouTube kanālu identitātes ir dokumentētas četriem kanāliem; pašreizējā API pieprasījuma kvota izsmelta, tāpēc pārējo trīs kanālu aktuālā statistika nav verificēta.
+- Ieņēmumu CSV ir tikai galvenes rinda. Verificēti ieņēmumi: €0.
+- 13/13 moduļi working to dokumentētajā tvērumā; Studio CI #52465851224 izpildīja 95 testus, visi passed.
+- Competitor live feed #52465257372 atgrieza 20 pieņemtus novērojumus no 4 avotiem un 0 source errors.
+- Telegram Worker versija 18 izvietota 29.12 06:40:07 UTC; deployment 81bb5202-4795-47d4-ae46-d32a8c4ee5d7; 100% traffic. AI, KV un visas četras secret bindings saglabātas.
+- Telegram workflow dispatch joprojām gaida GitHub token Actions:write. 13 working moduļi nav pilnīga autonomija vai 24/7 darbība.
+- Kid un Mechanic LV/RU/EN 3+ min scenāriji ir sagatavoti, bet gala video un cilvēka QA nav pabeigti.
+- Cloud Video Factory run 52463676916 joprojām ir in_progress instalēšanas solī; gala artefakts nav verificēts.
+- RISE ABOVE pilnā relīze plānota 02.01.2027 plkst. 18:00 pēc Īrijas laika. 13 dziesmu katalogā 2 nosaukumi ir zināmi, 11 vēl nav atgūti.
+- Ko-fi Commission publiskā lapa: https://ko-fi.com/c/eaac879ca9. Checkout/payout nav pārbaudīts; nav ieņēmumu.
+
+### Nākamā prioritāte
+1. Pabeigt reālos Kid un Mechanic LV/RU/EN video un pilnu vizuālo/audio/faktu QA.
+2. Atgūt atlikušos 11 Music nosaukumus un master failus.
+3. Īpašniekam apstiprināt TikTok profila identitāti un YouTube Brand Account piesaisti.
+4. Īpašniekam droši piešķirt GITHUB_TOKEN Actions:write; tad pārbaudīt Telegram dispatch/recovery.
+5. Pabeigt Ko-fi atbalsta checkout un saņemt pirmo īstu maksājumu, pirms reģistrēt ieņēmumus.
