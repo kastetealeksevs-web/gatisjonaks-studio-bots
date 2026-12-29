@@ -162,3 +162,10 @@ Structured inventory: data/drive_asset_inventory.json. It records file IDs, dire
 - Added `tests/test_competitor.py`.
 - Competitor remains partial until a legitimate source-ingestion process is connected. No competitor scraping or performance claims are made.
 - Trend tests passed in run [52456696650](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52456696650). Full CI for the latest Competitor change is pending.
+
+
+### Additional execution — Music recovery and Content/Video bots
+- Recovered **MOTIVATION** as the second named song from earlier Studio conversation context. The 13-song register now has two named slots: RISE ABOVE and MOTIVATION; 11 exact titles and original masters remain unknown. The earlier owner context also points to an original MOTIVATION audio fragment in the phone's Music folder, but that file has not been supplied or processed.
+- Content bot: `src/studio_bots/content.py` prepares validated queue metadata, normalizes hashtags and refuses a published state without platform evidence. Tests and full CI passed in [run 52456826438](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52456826438). Status remains partial because AI caption generation and platform adaptation are not connected.
+- Video bot: `src/studio_bots/video.py` uses ffprobe to validate vertical 9:16, minimum resolution, 24–60 fps, duration and audio presence. Tests and full CI passed in [run 52456897248](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52456897248). Status remains partial because rendering/generation is not implemented.
+- Current bot count: 3 working (Telegram Control, Studio Manager, Views); 10 partial. Growth, Trend, Competitor, Content and Video now have tested, bounded sub-functions; remaining integration gaps are explicitly recorded.
