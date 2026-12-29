@@ -61,6 +61,11 @@ async function verifyLatest(env, runs) {
   return `Pārbaudes rezultāts verificēts: GitHub darba cikls #${latest.run_number} ${result}.\n${latest.html_url}`;
 }
 async function runAgent(env, scheduled = false) {
+  if (!env.GITHUB_TOKEN) throw new Error("GITHUB_TOKEN secret is required for read-only GitHub status access.");
+  if (!env.STUDIO_STATE || typeof env.STUDIO_STATE.get !== "function" || typeof env.STUDIO_STATE.put !== "function") {
+    throw new Error("STUDIO_STATE KV binding is required for the daily AI safety budget.");
+  }
+  if (!env.AI || typeof env.AI.run !== "function") throw new Error("Workers AI binding is required for /agent.");
   const runsData = await github(env, `/repos/${OWNER}/${REPO}/actions/runs?per_page=12`);
   const runs = runsData.workflow_runs || [];
   const verified = await verifyLatest(env, runs);
