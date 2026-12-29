@@ -276,3 +276,10 @@ SESSION ADDENDUM — Trend bot started
 - Added `tests/test_trend.py`. Trend remains partial until a legitimate source-ingestion process is connected; no live trend scrape is claimed.
 - Growth tests and full CI passed in run 52456638221. Growth remains partial until actual channel baselines and experiment outcomes exist.
 NEXT: Verify the newest CI run after Trend changes. Continue to Competitor only after Trend tests pass.
+
+
+SESSION ADDENDUM — Competitor bot started
+- Implemented `src/studio_bots/competitor.py`: validates public HTTPS sources, required observation fields, ISO dates, future-date rejection and 30-day freshness.
+- Added `tests/test_competitor.py`. Competitor remains partial; automated collection is not connected.
+- Trend tests passed in run 52456696650. Latest Competitor CI is pending.
+NEXT: Verify the latest CI run. Then continue to Content module, preserving all existing bot modules and the €0 budget.
