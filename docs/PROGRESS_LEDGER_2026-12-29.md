@@ -111,3 +111,20 @@ Structured inventory: data/drive_asset_inventory.json. It records file IDs, dire
 ## 7. Drive asset inventory
 
 Structured inventory: data/drive_asset_inventory.json. It records file IDs, direct links, timestamps, sizes, limited technical metadata and next QA steps. Drive storage is not treated as publication or QA approval.
+
+
+## 3. Work session update — 29 December 2026 (trilingual scripts, song register, first bot)
+
+| Work item | Status | Evidence / qualification |
+|---|:---:|---|
+| Kid long-form episode, 3 languages | … | Added 3+ minute Latvian, Russian and English scripts for “Mazais mākonis, kas pazaudēja lietu”; production brief: [open file](../production/kid/mazais-makonis-3valodas-3min.md). Still needs fluent-speaker review, voice tracks, animation, QA and export. |
+| Mechanic long-form episode, 3 languages | … | Added 3+ minute Latvian, Russian and English safe coolant-check scripts; [open file](../production/mechanic/dzesesanas-skidrums-3valodas-3min.md). Vehicle-specific manual/specification and mechanic review still required before filming/publication. |
+| 13-song catalogue register | … | Added 13-slot inventory. Only RISE ABOVE is evidenced in current campaign context; 12 exact titles and original masters remain unverified. [Open inventory](../production/music/13-song-inventory.md). |
+| Studio Manager bot module | … | Implemented queue snapshot, channel counts, duplicate-ID and unknown-channel checks in `src/studio_bots/studio_manager.py`; unit tests added. Registered as working in team registry, pending CI result. |
+| Content queue | ✓ | Added the two new trilingual long-form scripts as script_ready items; queue now has 11 items. No media assets or publication approvals were fabricated. |
+
+### Next execution order
+1. Confirm Studio Manager CI passes; only then retain its working status.
+2. Recover exact remaining 12 song titles from the correct Music channel/owner archive; locate original masters and rights metadata.
+3. Produce Kid voice/animation versions and Mechanic voice/animation versions with free tools; keep all exports unpublished pending QA.
+4. Implement the next bot module only after Studio Manager passes. Next module: Views, with deterministic CSV import/aggregation tests before any platform API connection.
