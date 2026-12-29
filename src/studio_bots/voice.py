@@ -7,6 +7,9 @@ from pathlib import Path
 
 def synthesize(text: str, model: str, output: str) -> int:
     """Create a WAV using an already-downloaded Piper voice model."""
+    if not text.strip():
+        print("Voice text must not be empty")
+        return 2
     if not shutil.which("python3"):
         print("python3 not found")
         return 2
