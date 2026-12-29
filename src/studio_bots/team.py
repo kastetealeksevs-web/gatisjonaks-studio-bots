@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 BOTS = [
-    ("Telegram Control", "Receives commands and returns Studio status reports", "partial", "Cloudflare Worker deployed; /status, /boti and read-only /atskaite work. GitHub workflow dispatch is blocked until GITHUB_TOKEN has repository Actions: write permission."),
+    ("Telegram Control", "Receives commands, runs bounded AI status analysis and returns Studio reports", "working", "Cloudflare Worker command paths /status, /boti, /atskaite, /agent and /dziesma are covered by Node integration tests; webhook secret and chat allowlist are enforced. Workflow dispatch remains deliberately manual because the deployed GitHub token lacks Actions: write."),
     ("Studio Manager", "Coordinates the work queue and checks channel readiness", "working", "Validates queue schema, required fields, duplicate IDs, unknown channels and auto-publish guard; saves JSON reports."),
     ("Views", "Aggregates exported platform performance metrics", "working", "Strict CSV ingestion, non-negative integer metrics, invalid-row reporting and engagement aggregation; live platform APIs are intentionally not claimed."),
     ("Growth", "Plans measurable organic growth experiments", "working", "Validates finite channel baselines and creates bounded 7-day organic experiments; actual channel baselines and measured outcomes remain owner data inputs."),
