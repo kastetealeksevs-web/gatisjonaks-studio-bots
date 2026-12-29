@@ -24,6 +24,8 @@ jobs:
       - name: Collect configured public benchmark feed status; record external source errors
         env:
           PYTHONPATH: src
+        env:
+          SCRIPTHAUL_API_KEY: ${{ secrets.SCRIPTHAUL_API_KEY }}
         run: python -m studio_bots.competitor --live --allow-source-errors --output reports/competitor-live.json
       - name: Upload public feed report
         uses: actions/upload-artifact@v4
