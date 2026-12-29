@@ -1,24 +1,25 @@
 from __future__ import annotations
 
 BOTS = [
-    ("Studio Manager", "Coordinates the work queue and checks", "working", "Queue snapshot, per-channel counts, duplicate-ID and unknown-channel checks implemented in studio_manager.py with unit tests."),
-    ("Views", "Reads real platform performance and retention", "working", "Strict CSV ingestion, non-negative metric validation, rejected-row reporting and engagement aggregation implemented in views.py with unit tests; live platform APIs remain unconnected."),
-    ("Growth", "Plans measurable organic growth experiments", "partial", "Zero-cost 7-day experiment planner implemented in growth.py; awaiting verified per-channel baseline CSV and experiment outcome tracking."),
-    ("Trend", "Reviews dated trend observations", "partial", "HTTPS source/date/freshness validator implemented in trend.py; live trend collection is not connected."),
-    ("Competitor", "Reviews public competitor observations", "partial", "HTTPS source/date/freshness validator implemented in competitor.py; no automated competitor feed or scraping is connected."),
-    ("Content", "Creates briefs, captions and publishing metadata", "partial", "Validated queue-to-metadata package implemented in content.py with no-publish guard; AI caption generation and platform-specific adaptation remain."),
-    ("Video", "Builds and validates video assets", "partial", "ffprobe-based vertical 9:16 resolution, frame-rate, duration and audio-stream QA implemented in video.py; video rendering is not implemented."),
-    ("Voice", "Generates narration from a local Piper model", "partial", "Piper wrapper now rejects empty text and verifies non-empty WAV output; tests cover success/failure paths, but real model/runtime and multilingual pronunciation remain unverified."),
-    ("Publishing", "Checks publication readiness and approval gates", "partial", "Explicit approval, QA evidence, asset and destination-account gate implemented in publishing.py; platform upload/API integration remains disabled."),
-    ("Analytics", "Aggregates and reports performance data", "partial", "Cross-channel CSV summaries, daily views and top-video ranking implemented in analytics.py; live platform ingestion and dashboards remain."),
-    ("Monetization", "Tracks revenue and costs", "partial", "Evidence-gated EUR reconciliation in monetization.py counts only cleared payments with evidence_ref; payment-platform feeds remain unconnected."),
-    ("Quality", "Checks assets and workflow rules", "partial", "Technical media evidence and channel-specific visual/audio/rights/safety sign-off gate implemented in quality.py; human reviews still required."),
-    ("Telegram Control", "Accepts commands and reports workflow status", "working", "Telegram webhook and command menu respond; commands dispatch limited GitHub workflows.")
+    ("Telegram Control", "Receives commands and returns Studio status reports", "partial", "Cloudflare Worker deployed; /status, /boti and read-only /atskaite work. GitHub workflow dispatch is blocked until GITHUB_TOKEN has repository Actions: write permission."),
+    ("Studio Manager", "Coordinates the work queue and checks channel readiness", "working", "Validates queue schema, required fields, duplicate IDs, unknown channels and auto-publish guard; saves JSON reports."),
+    ("Views", "Aggregates exported platform performance metrics", "working", "Strict CSV ingestion, non-negative integer metrics, invalid-row reporting and engagement aggregation; live platform APIs are intentionally not claimed."),
+    ("Growth", "Plans measurable organic growth experiments", "working", "Validates finite channel baselines and creates bounded 7-day organic experiments; actual channel baselines and measured outcomes remain owner data inputs."),
+    ("Trend", "Collects and validates public trend signals", "working", "Fetches free Google Trends RSS by country, parses dated entries and checks source/freshness; live IE RSS endpoint was reachable."),
+    ("Competitor", "Monitors public competitor YouTube uploads", "partial", "Public YouTube RSS parser and tests are implemented; no competitor channel IDs have been approved/configured yet."),
+    ("Content", "Generates channel-safe multilingual captions and metadata", "working", "Deterministic LV/RU/EN caption templates for all four channels, normalized hashtags and no-publish guard; no paid AI API required."),
+    ("Video", "Renders and validates vertical video assets", "working", "FFmpeg 1080x1920 H.264/AAC 30fps renderer and ffprobe validation; real render round-trip passed in CI."),
+    ("Voice", "Generates Latvian, Russian and English narration", "working", "Free eSpeak NG fallback generated and validated real LV/RU/EN WAV files in CI; Piper remains an optional higher-quality engine when licensed models are supplied."),
+    ("Publishing", "Checks asset, QA, account and owner approval gates", "working", "Requires real asset path, visual/audio QA evidence, destination-account reference and explicit owner approval; never uploads automatically."),
+    ("Analytics", "Aggregates channel analytics and reports top videos", "working", "Validates exported CSV rows, rejects duplicates and malformed metrics, calculates channel/day totals and writes JSON reports."),
+    ("Monetization", "Reconciles income, fees and costs", "working", "CSV ledger checks dates, EUR amounts and duplicate transactions; only cleared payments with evidence_ref count as verified revenue."),
+    ("Quality", "Runs technical media and channel-specific QA gates", "working", "Uses ffprobe on actual assets and requires visual/audio evidence plus Music rights, Kid safety or Mechanic technical sign-off as applicable.")
 ]
+
 
 def print_team_status() -> int:
     print("GATISJONAKS STUDIO BOT TEAM")
-    print("Status: working = verified; partial = some functions exist; planned = not built")
+    print("Status: working = tested within documented scope; partial = blocked by missing external input or permission")
     for name, purpose, status, detail in BOTS:
         print(f"[{status.upper():7}] {name}: {purpose}")
         print(f"          {detail}")
