@@ -31,7 +31,7 @@ def audit_trend_observations(rows: list[dict], today: date | None = None) -> dic
         observed_at = str(row.get("observed_at", "")).strip()
         reason = []
         try:
-            if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", observed_at):
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", observed_at):
                 raise ValueError
             observed_date = date.fromisoformat(observed_at)
         except ValueError:
