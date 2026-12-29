@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 from datetime import date, datetime
 from pathlib import Path
@@ -88,7 +89,59 @@ def audit_competitor_observations(rows: list[dict], today: date | None = None) -
     }
 
 
-def fetch_youtube_uploads(sources: list[dict], timeout: int = 20) -> tuple[list[dict], list[dict]]:
+def fetch_scripthaul_uploads(
+    sources: list[dict],
+    api_key: str,
+    timeout: int = 20,
+) -> tuple[list[dict], list[dict]]:
+    rows, errors = [], []
+    for source in sources:
+        name = str(source.get("name", "")).strip()
+        channel_id = str(source.get("channel_id", "")).strip()
+        studio_channel = str(source.get("studio_channel", "")).strip()
+        if not name or not CHANNEL_ID.fullmatch(channel_id):
+            errors.append({"name": name or "unnamed", "reason": "a display name and valid channel ID are required"})
+            continue
+        url = "https://api.scripthaul.com/v1/channels/latest?" + urlencode({"channel": channel_id})
+        request = Request(url, headers={
+            "Authorization": "Bearer " + api_key,
+            "User-Agent": "GatisjonaksStudioBot/1.0",
+        })
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+        except (OSError, URLError, TimeoutError, json.JSONDecodeError) as exc:
+            errors.append({"name": name, "reason": "ScriptHaul source error: " + str(exc)[:220]})
+            continue
+        for video in payload.get("videos", []):
+            title = str(video.get("title", "")).strip()
+            video_id = str(video.get("video_id", "")).strip()
+            published = str(video.get("published_at", "")).strip()
+            source_url = str(video.get("url") or "").strip()
+            if not source_url and video_id:
+                source_url = "https://www.youtube.com/watch?" + urlencode({"v": video_id})
+            try:
+                observed = date.fromisoformat(published[:10]).isoformat()
+            except ValueError:
+                continue
+            if not title or not source_url.startswith("https://"):
+                continue
+            row = {
+                "name": name,
+                "platform": "YouTube",
+                "observation": "New public video: " + title,
+                "source_url": source_url,
+                "observed_at": observed,
+            }
+            if studio_channel:
+                row["studio_channel"] = studio_channel
+            rows.append(row)
+    return rows, errors
+
+
+def fetch_youtube_uploads(sources: list[dict], timeout: int = 20, api_key: str | None = None) -> tuple[list[dict], list[dict]]:
+    if api_key:
+        return fetch_scripthaul_uploads(sources, api_key, timeout)
     rows, errors = [], []
     for source in sources:
         name = str(source.get("name", "")).strip()
@@ -152,12 +205,14 @@ def main() -> int:
         if not isinstance(sources, list):
             raise ValueError("JSON input must contain a competitors array")
         if args.live:
-            rows, source_errors = fetch_youtube_uploads(sources)
+            api_key = os.environ.get("SCRIPTHAUL_API_KEY", "").strip()
+            rows, source_errors = fetch_youtube_uploads(sources, api_key=api_key)
         else:
             rows, source_errors = sources, []
         report = audit_competitor_observations(rows)
         report["configured_sources"] = len(sources)
         report["source_errors"] = source_errors
+        report["source_provider"] = "ScriptHaul free API" if args.live and api_key else ("YouTube public RSS" if args.live else "supplied observations")
     except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
         parser.error(f"Competitor monitoring failed: {exc}")
     rendered = json.dumps(report, ensure_ascii=False, indent=2)
