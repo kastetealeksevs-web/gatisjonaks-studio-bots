@@ -301,3 +301,26 @@ SESSION ADDENDUM — Voice, Publishing, Analytics, Monetization and Quality
 - Quality: technical video checks plus channel-specific Music rights, Kid safety and Mechanic technical-review evidence gate added; CI passed 52457134745.
 - Current team remains 3 verified working modules (Telegram Control, Studio Manager, Views) and 10 partial modules. Each partial module has a bounded tested function, but platform integrations, real source feeds, rendering, TTS runtime or human QA remain as documented.
 NEXT: Continue to next safe production action: recover remaining 11 Music titles and original masters; then create actual LV/RU/EN voice tracks and video renders with free tools. Do not mark any script as a finished video.
+
+
+CONTINUATION — 2026-12-29 06:03 UTC — BOT REPAIR HANDOFF
+
+Current repo: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots
+
+Bot status after one-by-one repair and CI:
+- 11 working within documented scope: Studio Manager, Views, Growth, Trend, Content, Video, Voice, Publishing, Analytics, Monetization, Quality.
+- 2 partial: Competitor (needs owner-approved YouTube channel IDs); Telegram Control (read-only reporting works, GitHub workflow dispatch needs Actions: write).
+- Latest verified media tests: FFmpeg real render #216; eSpeak real LV/RU/EN WAV #221; FFprobe real asset QA #218.
+- Cloudflare Worker deployed: gatisjonaks-studio-telegram, deployment b88002f63a694235834878a0278beeb6. Health endpoint: https://gatisjonaks-studio-telegram.cgug-casino.workers.dev/
+- Telegram /atskaite is now read-only and no longer attempts a GitHub workflow dispatch. /turpinat returns a direct workflow link and explains the missing permission. Do not claim automatic dispatch works.
+- Existing Worker secret and binding configuration was preserved and checked after deployment.
+- No public content published, no money received or recorded, no paid services used.
+
+Next exact actions:
+1. Resolve GITHUB_TOKEN permission securely in Cloudflare secret controls: repo-scoped Actions read/write, Contents read, Issues read. Never ask owner to paste the token into chat.
+2. Get owner-approved competitor channel IDs and configure data/market_signals.json.
+3. Produce actual Kid and Mechanic voice/video assets using the now-tested free eSpeak/FFmpeg pipeline. Scripts are not videos.
+4. Review the actual audio/video files for pronunciation, pacing, visuals, rights, child safety and Mechanic technical correctness.
+5. Inventory the remaining Music titles and original masters; do not invent track names.
+6. Verify real monetization checkout/payout and record income only after a cleared payment evidence.
+7. Keep €0 budget. After each task, check the business status ledger and choose the next concrete incomplete item.
