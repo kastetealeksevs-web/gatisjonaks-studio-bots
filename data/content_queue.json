@@ -127,9 +127,47 @@
           "visual_review": "PENDING",
           "unpublished": true,
           "publish_approved": false
+        },
+        {
+          "filename": "RISE_ABOVE_Prelaunch_Teaser_EN_v1_DRAFT_DO_NOT_PUBLISH.mp4",
+          "drive_url": "https://drive.google.com/file/d/1muuRyapto4qWjnksiV3oyV1Bhir5HrQ6/view",
+          "drive_file_id": "1muuRyapto4qWjnksiV3oyV1Bhir5HrQ6",
+          "size_bytes": 3945092,
+          "mean_audio_db": -22.9,
+          "peak_audio_db": -6.2,
+          "state": "READY_FOR_QA",
+          "duration_seconds": 15,
+          "resolution": "720x1280",
+          "fps": 30,
+          "video_codec": "H.264",
+          "audio_codec": "AAC stereo 48 kHz",
+          "source_drive_file_id": "1blwb3qwwa9_bAfCk2-oWThVSe1B9idkk",
+          "technical_qa": "Full FFmpeg decode passed; no errors; audio mean -22.9 dB, peak -6.2 dB.",
+          "visual_review": "PENDING",
+          "unpublished": true,
+          "publish_approved": false
+        },
+        {
+          "filename": "RISE_ABOVE_Prelaunch_Teaser_RU_v1_DRAFT_DO_NOT_PUBLISH.mp4",
+          "drive_url": "https://drive.google.com/file/d/1Hu1SBLio09wZiipJRz3491lyiRuHBmad/view",
+          "drive_file_id": "1Hu1SBLio09wZiipJRz3491lyiRuHBmad",
+          "size_bytes": 3948796,
+          "mean_audio_db": -22.9,
+          "peak_audio_db": -6.2,
+          "state": "READY_FOR_QA",
+          "duration_seconds": 15,
+          "resolution": "720x1280",
+          "fps": 30,
+          "video_codec": "H.264",
+          "audio_codec": "AAC stereo 48 kHz",
+          "source_drive_file_id": "1blwb3qwwa9_bAfCk2-oWThVSe1B9idkk",
+          "technical_qa": "Full FFmpeg decode passed; no errors; audio mean -22.9 dB, peak -6.2 dB.",
+          "visual_review": "PENDING",
+          "unpublished": true,
+          "publish_approved": false
         }
       ],
-      "production_note": "Two separate 15-second Latvian pre-release teaser drafts exist in the Music Drive folder. Both use the genuine approved source MP4 and original audio; technical QA passed. Full visual/human playback review remains pending. Do not publish before owner approval or publish the full song before 2027-01-02 18:00 Ireland time."
+      "production_note": "Four distinct unpublished 15-second teaser drafts now exist: two Latvian hooks plus EN and RU localized versions, all from the genuine approved source MP4 with original audio. Technical QA passed on all; full visual/human playback review remains pending. Do not publish before owner approval or publish the full song before 2027-01-02 18:00 Ireland time."
     },
     {
       "id": "kid-bunny-counts-stars",
