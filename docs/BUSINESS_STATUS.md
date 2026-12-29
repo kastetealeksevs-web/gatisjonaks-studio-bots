@@ -437,3 +437,50 @@ The €25 Commission offer at https://ko-fi.com/c/eaac879ca9 is reported live by
 - These are bounded functions, not fully autonomous agents. Live platform feeds, automated rendering, real multilingual TTS, human QA and platform publishing remain separate gates.
 - Music catalogue: two titles recovered from Studio context (RISE ABOVE and MOTIVATION); 11 titles and original masters remain to be identified. An original MOTIVATION audio fragment was previously reported in the phone Music folder but is not yet available in the project workspace.
 - Latest module CI checks passed through run 52457134745. The ledger and handoff contain detailed run links and scope limits.
+
+
+## 12. Pēdējā pārbaudītā botu remonta kārta — 2026-12-29 06:03 UTC
+
+Šī sadaļa aizstāj iepriekšējās vecākās 13 moduļu statusa rindas, kurās lielākā daļa moduļu vēl bija atzīmēti kā partial.
+
+| Modulis | Statuss | Pārbaudāmais pierādījums / robeža |
+|---|---|---|
+| Studio Manager | VERIFIED_DONE | CI #209: shēma, dublikāti, trūkstošie lauki, auto-publish aizsardzība un JSON atskaite. |
+| Views | VERIFIED_DONE | CI #211: CSV metrikas validācija, tukši nosaukumi un iesaistes aprēķins. |
+| Growth | VERIFIED_DONE | CI #180: bāzes datu validācija, NaN/Infinity un dublikātu pārbaude. Faktiskie kanālu baseline dati vēl jāievada. |
+| Trend | VERIFIED_DONE | CI #185: RSS parsera testi; Google Trends IE RSS plūsmas sasniedzamība pārbaudīta 2026-12-29. |
+| Competitor | BLOCKED | YouTube publisko RSS parseris un testi ir gatavi (CI #187), bet nav īpašnieka apstiprinātu konkurentu kanālu ID. |
+| Content | VERIFIED_DONE | CI #190: LV/RU/EN apraksti visiem četriem kanāliem, tēmturi, valodu un publicēšanas vārtu pārbaudes. |
+| Video | VERIFIED_DONE | CI #216: reāls FFmpeg renderēšanas tests izveidoja 1080x1920 MP4 un FFprobe pārbaudīja gala failu. |
+| Voice | VERIFIED_DONE | CI #221: eSpeak NG izveidoja un pārbaudīja reālus LV/RU/EN WAV failus; Piper paliek izvēles engine. |
+| Publishing | VERIFIED_DONE | CI #198: asset path, vizuālā/audio QA pierādījumi, konta verifikācijas atsauce un īpašnieka apstiprinājums. Modulis ir manuālas publicēšanas vārti, nevis uploader. |
+| Analytics | VERIFIED_DONE | CI #202: CSV, dublikāti, nepareizi dati, kopsummas un JSON atskaite. |
+| Monetization | VERIFIED_DONE | CI #205: EUR ledger, datumi, dublikāti; tikai cleared maksājumi ar evidence_ref skaitās verificēti ieņēmumi. |
+| Quality | VERIFIED_DONE | CI #218: reāls FFprobe tests ar vertikālu testa video un kanālam specifiskām cilvēka pārbaudes prasībām. |
+| Telegram Control | BLOCKED | Cloudflare Worker atjaunināts; read-only /atskaite un /status, /boti strādā. GitHub Actions dispatch vēl bloķēts, jo GITHUB_TOKEN trūkst Actions: write. |
+
+**Kopskaits: 11 working pēc definētā moduļa tvēruma, 2 partial/blocker.** Competitor gaida apstiprinātus kanālu ID. Telegram Control gaida GitHub tokena Actions: write atļauju. Nevienā gadījumā nav izdomāts, ka ārējais savienojums jau ir pabeigts.
+
+Cloudflare Worker gatisjonaks-studio-telegram atjaunināts 2026-12-29 05:58 UTC, deployment b88002f63a694235834878a0278beeb6. Esošie AI, KV un četri secret bindings pēc deploy pārbaudīti un saglabāti. Health endpoint atgrieza “Gatisjonaks Studio AI Agent is online.” GitHub Node testu workflow #1 izpildījās success: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52460473509
+
+Telegram /atskaite tagad ir read-only atskaite, kas nolasa docs/BUSINESS_STATUS.md un pēdējo weekly-operations.yml izpildi. Tā vairs nemēģina veikt workflow dispatch ar tokenu, kuram nav rakstīšanas atļaujas. /turpinat atgriež precīzu GitHub Actions saiti un paskaidro trūkstošo permission, nevis apgalvo, ka audits palaists.
+
+CI pierādījumi:
+- Growth #180: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52458945429
+- Trend #185: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52459071760
+- Competitor #187: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52459156622
+- Content #190: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52459250659
+- Video real FFmpeg #216: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52460668200
+- Voice LV/RU/EN real eSpeak #221: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52460990137
+- Publishing #198: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52459634869
+- Analytics #202: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52459776881
+- Monetization #205: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52459846213
+- Quality real FFprobe #218: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52460833714
+- Studio Manager #209: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52460053816
+- Views #211: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52460155480
+
+Nākamie divi ārējie atbloķēšanas uzdevumi:
+1. Īpašnieks droši atjauno Cloudflare GITHUB_TOKEN ar repo Actions: read/write, Contents: read, Issues: read, neievietojot tokenu čatā.
+2. Īpašnieks apstiprina konkurentu YouTube kanālu ID sarakstu katram attiecīgajam kanālam.
+
+Pēc tam jāpabeidz reālo satura failu ražošana, vizuālā QA un publicēšana ar īpašnieka apstiprinājumu. Botu CI panākumi nav pierādījums, ka video ir publicēti vai ieņēmumi saņemti.
