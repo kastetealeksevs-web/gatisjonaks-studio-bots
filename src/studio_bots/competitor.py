@@ -143,6 +143,7 @@ def main() -> int:
     parser.add_argument("--live", action="store_true", help="Fetch uploads for configured public YouTube handles or channel IDs")
     parser.add_argument("--input", help="Optional JSON file containing a competitors array")
     parser.add_argument("--output", help="Optional JSON report path")
+    parser.add_argument("--allow-source-errors", action="store_true", help="Return success when external feeds are unavailable, while recording each source error")
     args = parser.parse_args()
     try:
         source = Path(args.input).expanduser() if args.input else SIGNALS
@@ -165,7 +166,7 @@ def main() -> int:
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(rendered + "\n", encoding="utf-8")
     print(rendered)
-    return 1 if report["rejected"] or report["source_errors"] else 0
+    return 1 if report["rejected"] or (report["source_errors"] and not args.allow_source_errors) else 0
 
 
 if __name__ == "__main__":
