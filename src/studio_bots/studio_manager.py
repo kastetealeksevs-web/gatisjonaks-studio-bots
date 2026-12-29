@@ -10,6 +10,7 @@ QUEUE = ROOT / "data" / "content_queue.json"
 CHANNELS = ROOT / "config" / "channels.json"
 ACTIONABLE = {"idea", "script_ready", "asset_ready", "qa_passed", "ready_to_publish"}
 ASSET_STATUSES = {"asset_ready", "qa_passed", "ready_to_publish"}
+VALID_STATUSES = ACTIONABLE | {"published"}
 
 
 def build_manager_snapshot(queue_data: dict, channels_data: dict) -> dict:
@@ -50,7 +51,7 @@ def build_manager_snapshot(queue_data: dict, channels_data: dict) -> dict:
         for item in items if item.get("status") in ACTIONABLE
     ][:8]
     auto_publish = channels_data.get("auto_publish") is True
-    health = "blocked" if duplicate_ids or unknown_channels or missing_required or auto_publish else "ok"
+    health = "blocked" if duplicate_ids or unknown_channels or missing_required or invalid_statuses or duplicate_channels or not channels or auto_publish else "ok"
     return {
         "health": health,
         "queue_total": len(items),
