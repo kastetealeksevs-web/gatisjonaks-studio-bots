@@ -10,9 +10,13 @@ from pathlib import Path
 
 
 def validate_probe(probe: dict) -> dict:
-    streams = probe.get("streams", [])
-    video = next((s for s in streams if s.get("codec_type") == "video"), None)
-    audio = next((s for s in streams if s.get("codec_type") == "audio"), None)
+    if not isinstance(probe, dict):
+        return {"passed": False, "errors": ["ffprobe output must be a JSON object."]}
+    streams = probe.get("streams")
+    if not isinstance(streams, list):
+        return {"passed": False, "errors": ["ffprobe output is missing a streams list."]}
+    video = next((s for s in streams if isinstance(s, dict) and s.get("codec_type") == "video"), None)
+    audio = next((s for s in streams if isinstance(s, dict) and s.get("codec_type") == "audio"), None)
     errors = []
     if not video:
         return {"passed": False, "errors": ["No video stream found."]}
@@ -25,28 +29,43 @@ def validate_probe(probe: dict) -> dict:
         errors.append("Resolution must be at least 540x960.")
     if not height or abs((width / height) - (9 / 16)) > 0.02:
         errors.append("Video aspect ratio must be vertical 9:16.")
-    try:
-        fps = float(Fraction(str(video.get("avg_frame_rate", "0/1"))))
-    except (ValueError, ZeroDivisionError, TypeError):
-        fps = 0.0
+    fps = 0.0
+    for rate_field in ("avg_frame_rate", "r_frame_rate"):
+        try:
+            candidate = float(Fraction(str(video.get(rate_field, "0/1"))))
+        except (ValueError, ZeroDivisionError, TypeError):
+            candidate = 0.0
+        if math.isfinite(candidate) and candidate > 0:
+            fps = candidate
+            break
     if not math.isfinite(fps) or not 24 <= fps <= 60:
         errors.append("Frame rate must be between 24 and 60 fps.")
+    format_data = probe.get("format")
+    if not isinstance(format_data, dict):
+        format_data = {}
+        errors.append("ffprobe output is missing format metadata.")
     try:
-        duration = float(probe.get("format", {}).get("duration", 0))
+        duration = float(format_data.get("duration", 0))
     except (TypeError, ValueError):
         duration = 0.0
     if not math.isfinite(duration) or duration <= 0:
         errors.append("Video duration must be finite and greater than zero.")
+    video_codec = str(video.get("codec_name") or "").lower()
+    audio_codec = str(audio.get("codec_name") or "").lower() if audio else None
+    if video_codec != "h264":
+        errors.append("Video codec must be H.264.")
     if not audio:
         errors.append("Audio stream is missing.")
+    elif audio_codec != "aac":
+        errors.append("Audio codec must be AAC.")
     return {
         "passed": not errors,
         "width": width,
         "height": height,
         "fps": round(fps, 3) if math.isfinite(fps) else 0,
         "duration_seconds": round(duration, 3) if math.isfinite(duration) else 0,
-        "video_codec": video.get("codec_name"),
-        "audio_codec": audio.get("codec_name") if audio else None,
+        "video_codec": video_codec or None,
+        "audio_codec": audio_codec,
         "errors": errors,
     }
 
