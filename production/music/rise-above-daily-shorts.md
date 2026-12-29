@@ -78,3 +78,5 @@ One distinct vertical Short per day. Keep the song recognisable, but change the 
 - Draft saved separately in Drive: [RISE_ABOVE_Prelaunch_Teaser_LV_v1_DRAFT_DO_NOT_PUBLISH.mp4](https://drive.google.com/file/d/1x4ZawXCcPWek7xx557Bt-ZqL8Z8iTq25/view). The original source was not overwritten.
 - Technical QA passed: H.264, 720×1280, 30 fps, AAC stereo, 15.00 seconds, full FFmpeg decode with no errors, mean audio -22.9 dB, peak -6.2 dB.
 - State: READY_FOR_QA. Visual/human playback review remains pending. Do not publish this draft until QA and the required owner publishing approval are complete. Full song remains embargoed until 2027-01-02 18:00 Ireland time.
+
+- Second distinct Latvian teaser draft also prepared from the genuine source, using the later half and the hook “Ne katra uzvara sākas ar aplausiem.” Drive draft: https://drive.google.com/file/d/1jdZZOIoYC1q_1tvp7c0kYa6ogFjHezwV/view. Technical QA: 15.00 seconds, H.264 720×1280 at 30 fps, AAC stereo 48 kHz, full FFmpeg decode passed, mean audio -22.1 dB, peak -6.8 dB. State READY_FOR_QA, unpublished; visual/human playback review remains pending.
