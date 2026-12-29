@@ -628,3 +628,12 @@ https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BU
 2. Complete visual/human playback review of the RISE ABOVE Drive draft; do not publish without QA and the required owner approval.
 3. After the Mechanic render passes, use the same cloud pipeline for the highest-priority Fun EP02 proof and Kid V2 proof, using only approved audio/voices and the existing briefs.
 4. Keep all four channels unpublished until each asset passes full QA and required permissions are verified.
+
+
+## 16. 2026-12-29 19:45 UTC — second RISE ABOVE teaser and Drive source inventory
+
+- Created and saved a second distinct 15-second Latvian RISE ABOVE teaser from the later half of the same approved source. Hook: “Ne katra uzvara sākas ar aplausiem.” Original audio retained; exact release CTA remains 2 January 2027 at 18:00 Ireland time.
+- Draft 2: https://drive.google.com/file/d/1jdZZOIoYC1q_1tvp7c0kYa6ogFjHezwV/view. Verified in the existing Music folder, MP4, 5,140,152 bytes. Technical QA: 15.00 seconds, H.264 720×1280 30 fps, AAC stereo 48 kHz, full decode exit 0, mean -22.1 dB, peak -6.8 dB. State READY_FOR_QA, unpublished.
+- Both Music drafts are recorded in the canonical queue with `publish_approved=false`; evidence in reports/content_production_evidence_2026-12-29.md. Visual/human playback review remains pending.
+- Drive search found no audio MIME files and no separate RISE ABOVE full master. It found no exact Kid V2 or Fun EP02 export by name. Existing Kid folder has two older Missing Blue MP4s; Fun folder has EP01, a short draft, Garage Meeting Enhanced and Rajona Protocol EP04. Do not assume these older files are approved replacements for the current Kid/Fun briefs.
+- No public post, full-song upload, payment, account change or permission change was made.
