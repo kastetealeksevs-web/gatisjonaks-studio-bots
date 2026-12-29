@@ -43,8 +43,8 @@ Svarīgi: dokumenta esamība, plāns vai sekmīgs tests pats par sevi nenozīmē
 |---|---|---|---|
 | GitHub projekts | Publisks repozitorijs https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots | VERIFIED_DONE | Turpināt izmantot kā koda un progresa avotu. |
 | Python rīku komplekts | Audit, team, package, media, analytics, ops-report, revenue un production-audit komandas dokumentētas. | IN_PROGRESS | Pārbaudīt katru komandu un tās reālo lietojumu; neuzskatīt reģistru par pilnu autonomiju. |
-| 13 moduļu reģistrs | Telegram Control, Studio Manager un Views ir working pēc CI; Growth, Trend, Competitor, Content, Video, Voice, Publishing, Analytics, Monetization un Quality ir partial. | IN_PROGRESS | Growth gaida īstus kanālu baseline datus; Trend/Competitor gaida avotu ingestēšanu; pārējie moduļi jāpabeidz pa vienam ar testiem un reālām integrācijām. |
-| Telegram Worker | Cloudflare Worker “gatisjonaks-studio-telegram”; komandas /status, /boti, /dziesma, /kanali, /turpinat, /palidziba, /atskaite. | IN_PROGRESS | End-to-end pārbaudīt visas komandas un kļūdu paziņojumus. |
+| 13 moduļu reģistrs | 11 working to dokumentētajā un testētajā tvērumā; Competitor un Telegram Control partial. | IN_PROGRESS | Competitor gaida bezmaksas ScriptHaul API atslēgu un dzīvu ingestēšanas testu; Telegram Control gaida GitHub Actions:write, lai /turpinat var palaist workflow. 11 working nenozīmē 11 pilnīgi autonomus aģentus. Pierādījumi: Studio CI #253 un Telegram CI #6. |
+| Telegram Worker | Deployed Worker ar /status, /boti, /dziesma, /kanali, /atskaite; cron ik pēc 6h; AI+KV bindings. | IN_PROGRESS | /turpinat workflow dispatch joprojām bloķēts bez Actions:write. Cron šobrīd tikai auditē un ziņo, nevis patstāvīgi ražo/publicē saturu. Pārbaudīt visas komandas un recovery loop. |
 | GitHub Actions | Nedēļas operāciju atskaite palaista; artefakta nosaukums weekly-operations-brief; iepriekšējais veiksmīgais run ID 52282213327. | VERIFIED_DONE | Pārbaudīt katru jauno artefaktu pirms apgalvot, ka tas pieejams. |
 | Production audit | production.py, tests/test_production.py un CLI production-audit ieviesti. CI run 52315896581 izgāja 12 testus; run 52316016627 veiksmīgi izpildīja workflow soļus. | VERIFIED_DONE | Artefakta pieejamība pēc pēdējā run vēl nebija neatkarīgi apstiprināta; neapgalvot, ka tas lejupielādējams, kamēr pārbaudīts. |
 | Ražošanas failu validācija | Pārbauda brief failu, 9:16, video aktīva faila esamību, QA pierādījumus un publicēšanas apstiprinājumu. | VERIFIED_DONE | Tas ir validācijas rīks, nevis video renderētājs. |
@@ -544,3 +544,14 @@ The latest read-only connected-account check supersedes older platform snapshots
 Latest code evidence: [Studio Bot Tests #253](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462604057) passed **79 tests**, including real FFmpeg render and real eSpeak LV/RU/EN WAV checks, team command, production readiness and artifact upload. [Telegram Worker Tests #6](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462597760) passed. Current registry: **11 working within their documented/tested scope, 2 partial** (Telegram Control and Competitor). This is not 13 fully autonomous end-to-end bots.
 
 The business goal is NOT YET ACHIEVED: there is no verified revenue, no demonstrated viral reach, no completed continuous publishing loop, and no finished premium videos for every channel. Do not mark the goal complete based on CI success or account connections.
+
+## 17. Statusa tabulas korekcija — 2026-12-29 06:18 UTC
+
+Šī korekcija aizstāj novecojušo 3 working / 10 partial statusu augšējā tabulā. Pašreizējais reģistrs: 11 working noteiktajā tvērumā, 2 partial (Competitor, Telegram Control). Tas ir koda/testu stāvoklis, nevis pilna autonomija.
+
+Aktuālie pierādījumi:
+- [Studio Bot Tests #253: 79 tests passed](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462604057)
+- [Telegram Worker Tests #6 passed](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462597760)
+- [Live platform snapshot 29.12.2026](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/reports/platform_metrics_snapshot_2026-12-29.md)
+
+Biznesa gala mērķis joprojām IN_PROGRESS: verified income €0; viral reach not demonstrated; premium publishable video pipeline not complete; 24/7 publishing/recovery loop not verified.
