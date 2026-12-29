@@ -178,3 +178,22 @@ Structured inventory: data/drive_asset_inventory.json. It records file IDs, dire
 - Monetization: added evidence-gated EUR reconciliation. Only cleared payments with an evidence reference count as verified revenue. CI passed in [run 52457123292](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52457123292).
 - Quality: added technical and channel-specific QA evidence checks for video, audio, Music rights, Kid safety and Mechanic technical review. CI passed in [run 52457134745](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52457134745).
 - All ten partial modules now have at least one bounded implementation/tested function or an existing partial implementation; none is being misrepresented as fully autonomous or fully integrated.
+
+
+## 2026-12-29 06:03 UTC — 13 BOTU REMONTS
+
+- Studio Manager: shēma, ID, dublikāti, kanāli, auto-publish guard un JSON reports. CI #209 success.
+- Views: stingra CSV metrikas validācija un engagement. CI #211 success.
+- Growth: finite baseline validation, duplicate channel detection, JSON report. CI #180 success.
+- Trend: Google Trends RSS collector, date/source/freshness checks. CI #185 success; IE RSS feed reachable.
+- Competitor: YouTube channel RSS parser, public upload metadata. CI #187 success; actual competitor channel IDs not configured.
+- Content: deterministic multilingual caption templates and channel-specific tags. CI #190 success.
+- Video: FFmpeg vertical renderer plus ffprobe; real render round-trip. CI #216 success.
+- Voice: eSpeak NG fallback generated real Latvian, Russian and English WAVs; Piper optional. CI #221 success.
+- Publishing: strict asset, QA, account and approval references. CI #198 success.
+- Analytics: CSV validation, duplicates, channel/day aggregation, JSON output. CI #202 success.
+- Monetization: cleared payment + evidence_ref only; ledger and JSON report. CI #205 success.
+- Quality: real ffprobe asset QA plus human evidence gates. CI #218 success.
+- Telegram Control: Worker deployed with read-only /atskaite; /status and /boti available. GitHub Actions dispatch still requires token Actions:write. Node CI #1 success; deployed health endpoint returned online.
+
+Verified module registry: 11 working, 2 partial/blockers (Competitor source IDs; Telegram token permission). Do not claim all 13 fully integrated until these two external inputs are resolved.
