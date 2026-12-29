@@ -54,3 +54,11 @@ Detailed evidence: `reports/platform_metrics_snapshot_2026-12-28.md`.
 - [ ] Record all actual follower/view/watch-hour counts with date and evidence.
 - [ ] Never claim monetisation is active until approval and an earning event are visible.
 - [ ] Never store login credentials, payout details or personal account identifiers in this repository.
+
+
+## 2026-12-29 public offer verification
+The reported €25 Ko-fi Commission page is now publicly reachable. It resolves to the Gatisjonaks Studio creator page and displays the offer **“Cinematic AI animated video ad for your business”**, with a €25 goal and 0% progress at capture. This confirms the public offer page exists, not that a buyer has paid or that checkout/payout has been tested. [Open the public commission offer](https://ko-fi.com/c/eaac879ca9).
+
+The Music link hub is also publicly reachable and displays Gatisjonak Music, MOTIVATION, YouTube, Instagram and TikTok links: https://gatisjonak-music-links-kastetealeksevs-1990.vercel.app
+
+No payment was made, no checkout was submitted, and no financial account was changed. Verified revenue remains €0.
