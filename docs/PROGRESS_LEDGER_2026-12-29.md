@@ -249,3 +249,17 @@ The business goal is not complete. Public posts exist on TikTok and Instagram, b
 
 ### Mechanic 3D render pipeline — 2026-12-29 06:22 UTC
 Extended the existing Blender workflow to create a vertical 8-second 3D Mechanic short and separate eSpeak NG LV/RU/EN narrated MP4s, with ffprobe QA. Code/test CI #? [run 52463676864](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52463676864) passed. First render attempt #? [run 52463629536](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52463629536) failed because the old workflow passed literal \144 as frame count; fixed workflow now runs in [run 52463676916](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52463676916). Do not mark the media done until artifact and playback are checked. Prototype only, not a finished premium episode.
+
+
+## 2026-12-29 06:40 UTC — pilnā biznesa pārbaude un Telegram Worker sinhronizācija
+
+- Izveidots pilns 26.–29.12 biznesa pārskats: [BUSINESS_REVIEW_2026-12-26_TO_29.md](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BUSINESS_REVIEW_2026-12-26_TO_29.md).
+- Instagram connector live: @gatisonaks, 237 followers, 18 media items; 26.–29.12 konta līmenī 492 views, 15 interactions.
+- TikTok connector live: username @gatisonaks, display name “Kārumniece💣”, 41 followers, 4 public videos; četras video rindas kopā 573 views, 4 likes, 3 shares. Display-name identitāte jāapstiprina īpašniekam.
+- YouTube kanālu identitātes ir dokumentētas četriem kanāliem; 29.12 YouTube API quotaExceeded. Kid statistika pēdējā veiksmīgajā pieprasījumā: 0 subscribers, 1 public video, 0 views. Pārējo trīs aktuālā statistika nav verificēta.
+- Revenue ledger joprojām satur tikai galvenes rindu; verified income €0. Ko-fi Commission publiskā lapa redzama, bet checkout/payout nav pārbaudīts.
+- Bot team registry: 13/13 working within documented scope. Studio Bot Tests run 52465851224 passed 95 tests. Competitor live feed run 52465257372 accepted 20 observations from 4 sources, source_errors 0.
+- Telegram Worker source synchronized from repository and deployed to Cloudflare at 06:40:07 UTC. Version UUID 81bb5202-4795-47d4-ae46-d32a8c4ee5d7; deployment UUID 7ffdc5f8-201e-4f16-b3a6-dfda245be111; 100% traffic. AI, KV and all four secret bindings were verified preserved.
+- Telegram /turpinat workflow dispatch still requires GitHub token Actions:write. Do not claim automatic dispatch.
+- Cloud Video Factory run 52463676916 remained in_progress at tool-install step; no output artifact verified. Kid/Mechanic scripts are not finished videos.
+- No publishing, payment, paid service or paid API was performed during this review.
