@@ -1,5 +1,31 @@
 {
   "trends": [],
-  "competitors": [],
-  "experiments": []
+  "competitors": [
+    {
+      "name": "TheFatRat",
+      "handle": "@TheFatRat",
+      "studio_channel": "Gatisjonak Music",
+      "role": "reference_channel"
+    },
+    {
+      "name": "FailArmy",
+      "handle": "@FailArmy",
+      "studio_channel": "Gatisjonaks Fun",
+      "role": "reference_channel"
+    },
+    {
+      "name": "Cocomelon",
+      "handle": "@Cocomelon",
+      "studio_channel": "Gatisjonaks Kid",
+      "role": "reference_channel"
+    },
+    {
+      "name": "ChrisFix",
+      "handle": "@ChrisFix",
+      "studio_channel": "Gatisjonaks Mechanic",
+      "role": "reference_channel"
+    }
+  ],
+  "experiments": [],
+  "competitor_note": "Starter public reference channels for benchmarking, not owner-confirmed direct competitors. Replace or expand after owner review."
 }
