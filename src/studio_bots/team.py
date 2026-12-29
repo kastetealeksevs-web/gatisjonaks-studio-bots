@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 BOTS = [
-    ("Studio Manager", "Coordinates the work queue and checks", "partial", "Daily audit and controlled continuation workflows exist; no autonomous decision engine."),
+    ("Studio Manager", "Coordinates the work queue and checks", "working", "Queue snapshot, per-channel counts, duplicate-ID and unknown-channel checks implemented in studio_manager.py with unit tests."),
     ("Views", "Reads real platform performance and retention", "partial", "CSV totals and engagement rate work; live platform APIs and retention are not connected."),
     ("Growth", "Plans measurable organic growth experiments", "partial", "Weekly experiment briefs are generated; automatic optimization and execution are not connected."),
     ("Trend", "Reviews dated trend observations", "partial", "Structured trend intake and weekly reporting exist; no live trend feed is connected."),
