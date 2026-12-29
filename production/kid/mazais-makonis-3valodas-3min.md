@@ -8,6 +8,9 @@
 ## Visual continuity
 Main characters: Poga, a small cream-coloured rabbit with a teal scarf; Mākonītis, a round pale-blue cloud with kind eyes. Same designs, meadow, burrow and warm pastel palette in all language versions. Slow camera moves, readable expressions, gentle sound effects. Music is instrumental and quiet under speech.
 
+## Scene plan
+The five timed story scenes below form the storyboard for all three language versions.
+
 ## Timing map
 1. 0:00–0:25: Poga notices a sad little cloud.
 2. 0:25–1:05: The cloud explains it has forgotten how to make gentle rain.
