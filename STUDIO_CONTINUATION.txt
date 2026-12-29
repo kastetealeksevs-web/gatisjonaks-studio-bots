@@ -200,3 +200,22 @@ NEXT ACTION
 5. Verify the reported Ko-fi offer/PayPal path and begin legitimate targeted client outreach. Record income only after a real payment is evidenced.
 6. Continue the 12 partial modules one by one with end-to-end tests.
 7. After every task, re-check the business ledger, remaining incomplete items and exact next action.
+
+
+SESSION UPDATE — 2026-12-29 04:12 UTC — CI AND OPERATIONS REPORT VERIFIED
+- First test run after adding the new production briefs failed for two precise reasons: the Fun Music integration brief lacked 9:16, and the test incorrectly expected published queue items to have production briefs.
+- Fixed both in commit 2c50a4b99c98377ccd5d56e4ea55954dd0e19724. The test now reflects the intended gate: published items require publication evidence; non-published items require a valid brief.
+- Studio Bot Tests run 52446643746 completed SUCCESS. All steps passed, including unit tests, bot team command, production readiness gate and artifact upload. Artifact production-readiness-audit ID 18113996598.
+- Controlled Studio Continuation run 52446672694 completed SUCCESS; project audit and tests passed.
+- Telegram /atskaite remains blocked by the Cloudflare Worker GitHub token permissions. To avoid waiting, the existing Weekly Studio Operations Brief workflow was dispatched directly through the connected GitHub account. Run 52446700748 operations-brief job SUCCESS; artifact weekly-operations-brief ID 18113616518.
+- The weekly report shows 9 queued items: Music 3, Fun 2, Kid 2, Mechanic 2; zero QA/publish-stage items; no verified trend or competitor observations; auto-publishing OFF. It does not claim that any new media was published.
+- Direct GitHub dispatch is a temporary free workaround; it does not repair Telegram /atskaite. Owner/Astro must update the Cloudflare Worker GITHUB_TOKEN with repo-scoped Actions read/write, Contents read and Issues read, then test Telegram command separately.
+
+NEXT ACTION
+1. Astro performs visual/content QA on the existing Kid and Mechanic Drive MP4s and selects one suitable candidate per channel.
+2. Generate Kid three-language LV/RU/EN audio versions of Zaķis skaita zvaigznes without subtitles; produce final MP4s.
+3. Produce the first Opel rural-style Mechanic lifehack; verify the exact model and coolant specification before publishing.
+4. Rebuild RISE ABOVE teaser with the actual master audio; inventory the other 12 Music tracks.
+5. Owner/Astro securely updates Cloudflare GITHUB_TOKEN and verifies Telegram /atskaite.
+6. Verify Ko-fi/PayPal purchase path and start targeted outreach; no income is recorded until a real payment is evidenced.
+7. Keep testing the 12 partial modules one by one.

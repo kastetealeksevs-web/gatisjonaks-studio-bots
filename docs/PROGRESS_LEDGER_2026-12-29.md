@@ -87,3 +87,17 @@
 - The latest Controlled Studio Continuation run 52413142220 completed successfully, but it ran only the Python project audit and unit tests and produced no workflow artifact. It is not proof of new content or a completed controller.
 - YouTube API quota/access failures do not prove that a channel has no uploads.
 - A Drive MP4 is a stored asset, not a published video.
+
+
+## 6. 29.12.2026 — additional verified execution
+
+| Work | Status | Evidence |
+|---|:---:|---|
+| First CI after the nine-file documentation/brief commit | X | [Run 52446544534](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52446544534) failed for two identified reasons: Fun guide lacked 9:16; test incorrectly counted published items as requiring a production brief. |
+| Fix for the CI failure | ✓ | [Commit 2c50a4b](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/commit/2c50a4b99c98377ccd5d56e4ea55954dd0e19724) corrected the brief and the test expectation. |
+| Studio Bot Tests after fix | ✓ | [Run 52446643746](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52446643746): all steps passed, including unit tests, bot team, production readiness and artifact upload. |
+| Controlled Studio Continuation audit | ✓ | [Run 52446672694](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52446672694): project audit and tests passed. |
+| Weekly Operations Brief generated without Telegram /atskaite | ✓ | [Run 52446700748](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52446700748), artifact weekly-operations-brief ID 18113616518. This is a free temporary workaround, not a repair of the Telegram token. |
+| Latest queue status | ✓ | Weekly report: Music 3, Fun 2, Kid 2, Mechanic 2; 9 total; zero items at QA/publish stage. No trend or competitor observations; auto-publishing OFF. |
+
+The initial failed CI run is retained as history; the later successful run is the current state.

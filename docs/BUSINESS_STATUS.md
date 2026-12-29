@@ -391,3 +391,20 @@ Pilnā dienu tabula un pierādījumi: [PROGRESS_LEDGER_2026-12-29.md](PROGRESS_L
 7. Pēc katra uzdevuma atjaunina biznesa ledger un nosauc nākamo konkrēto soli.
 
 Budžets €0. Ja rīkam ir limits vai maksas prasība, nekavējoties pārslēgties uz bezmaksas alternatīvu vai pašu kodu. Bizness neapstājas.
+
+
+## 18. CI labojums un biznesa operāciju atskaite — 2026-12-29 04:12 UTC
+
+- Pirmais CI pēc 9 failu biznesa atjauninājuma (run 52446544534) izgāzās: Fun Music integrācijas briefam trūka obligātā 9:16 formāta, un tests kļūdaini gaidīja ražošanas briefu jau publicētam vienumam.
+- Izlabots commit 2c50a4b99c98377ccd5d56e4ea55954dd0e19724: pievienots 9:16 formāts Fun briefam un tests tagad pareizi pārbauda, ka publicētam vienumam vajag publikācijas pierādījumu, nevis jaunu ražošanas briefu.
+- Pēc labojuma Studio Bot Tests run 52446643746 ir SUCCESS. Visi soļi sekmīgi: unit tests, bot team, production readiness un artefakta augšupielāde. Artefakts: production-readiness-audit, ID 18113996598.
+- Controlled Studio Continuation run 52446672694 ir SUCCESS; project audit un tests izpildījās sekmīgi.
+- Telegram /atskaite joprojām nav salabota, jo Worker GITHUB_TOKEN tiesības vēl nav atjauninātas. Lai bizness negaidītu, Weekly Studio Operations Brief workflow palaists tieši ar autorizēto GitHub savienojumu. Run 52446700748: operations-brief job SUCCESS; artefakts weekly-operations-brief, ID 18113616518.
+- Jaunākā operāciju atskaite: Music 3 rindas, Fun 2, Kid 2, Mechanic 2; kopā 9 satura uzdevumi. QA/publish stadijā 0. Tendences un konkurentu novērojumi nav pievienoti. Auto-publicēšana OFF. Tas ir godīgs ražošanas stāvoklis, nevis publicēšanas apliecinājums.
+- Tiešā GitHub palaišana ir pagaidu bezmaksas apkārtceļš; tā neizlabo Telegram /atskaite komandu. Nākamais tehniskais solis joprojām ir droši atjaunināt Cloudflare Worker GITHUB_TOKEN ar Actions read/write, Contents read un Issues read.
+
+Pierādījumi:
+- Testi: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52446643746
+- Kontrolētais audits: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52446672694
+- Operāciju atskaite: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52446700748
+- Labojuma commit: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/commit/2c50a4b99c98377ccd5d56e4ea55954dd0e19724
