@@ -495,3 +495,19 @@ Four provisional reference channel IDs are now configured in data/market_signals
 - Mechanic benchmark: ChrisFix
 
 These are provisional public reference channels, not owner-confirmed direct competitors. The live feed health workflow #4 successfully ran and produced a report, but it found zero accepted uploads and four external HTTP 503 errors from YouTube RSS. The code and channel mapping are tested; the actual data source is unavailable from the hosted runner. Competitor remains PARTIAL until a reachable public feed/proxy is selected. Workflow report: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52461953670
+
+
+## 14. Telegram Worker deployment correction — 2026-12-29 06:10 UTC
+
+Latest Cloudflare Worker deployment: 9e303c6368404051a657e720cbb0c9fc (source in cloudflare/telegram-worker.mjs). Health endpoint returned “Gatisjonaks Studio AI Agent is online.” Existing AI, KV and all four secret bindings remain present after deployment.
+
+Telegram commands now working without GitHub Actions write permission:
+- /status — read recent workflow runs.
+- /atskaite — read business status and latest weekly workflow run; read-only.
+- /boti — current module status, 11 working / 2 partial.
+- /dziesma — creates an LV/RU/EN campaign draft, stores it in STUDIO_STATE KV for 30 days, and does not publish or dispatch a workflow.
+- /turpinat — still cannot dispatch the GitHub workflow; it returns the exact Actions URL and the missing Actions: write permission.
+
+Telegram Worker Node test workflow #5 passed: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462032061
+
+Competitor remains partial: four provisional reference IDs are configured, but live YouTube RSS returned HTTP 503 for all four sources. Diagnostic health workflow #4 succeeded while recording these external errors: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52461953670
