@@ -8,31 +8,39 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from studio_bots.competitor import audit_competitor_observations, fetch_youtube_uploads
+from studio_bots.competitor import (
+    audit_competitor_observations,
+    fetch_youtube_uploads,
+    resolve_youtube_channel_id,
+)
 
 
 class CompetitorBotTests(unittest.TestCase):
     def test_accepts_public_dated_observation(self):
         result = audit_competitor_observations([{
-            "name": "Example Studio",
-            "platform": "YouTube",
+            "name": "Example Studio", "platform": "YouTube",
             "observation": "Public channel posted a new series trailer.",
-            "source_url": "https://example.com/channel",
-            "observed_at": "2026-12-10",
+            "source_url": "https://example.com/channel", "observed_at": "2026-12-10",
+            "studio_channel": "Gatisjonaks Fun",
         }], today=date(2026, 12, 29))
         self.assertEqual(result["accepted_count"], 1)
         self.assertEqual(result["observations"][0]["freshness"], "recent")
+        self.assertEqual(result["observations"][0]["studio_channel"], "Gatisjonaks Fun")
 
     def test_rejects_unsourced_observation(self):
         result = audit_competitor_observations([{
-            "name": "Example Studio",
-            "platform": "TikTok",
-            "observation": "Unverified follower claim",
-            "source_url": "",
+            "name": "Example Studio", "platform": "TikTok",
+            "observation": "Unverified follower claim", "source_url": "",
             "observed_at": "2026-12-29",
         }], today=date(2026, 12, 29))
         self.assertEqual(result["accepted_count"], 0)
         self.assertIn("source_url must be a public HTTPS URL", result["rejected"][0]["reasons"])
+
+    def test_resolves_youtube_handle_to_canonical_channel_id(self):
+        channel_id = "UC" + "a" * 22
+        page = f'<html><meta itemprop="channelId" content="{channel_id}"></html>'.encode()
+        with patch("studio_bots.competitor.urlopen", return_value=BytesIO(page)):
+            self.assertEqual(resolve_youtube_channel_id("@ExampleChannel"), channel_id)
 
     def test_fetches_public_youtube_uploads_from_atom_feed(self):
         channel_id = "UC" + "a" * 22
@@ -49,9 +57,25 @@ class CompetitorBotTests(unittest.TestCase):
         self.assertEqual(rows[0]["source_url"], "https://www.youtube.com/watch?v=video123")
         self.assertIn(channel_id, mocked.call_args.args[0].full_url)
 
-    def test_rejects_invalid_channel_id_without_network_request(self):
+    def test_resolves_handle_then_fetches_feed_and_preserves_channel_mapping(self):
+        channel_id = "UC" + "b" * 22
+        page = f'<html><meta itemprop="channelId" content="{channel_id}"></html>'.encode()
+        feed = (
+            '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">'
+            '<entry><title>Garage tip</title><yt:videoId>garage123</yt:videoId>'
+            '<published>2026-12-29T04:00:00+00:00</published></entry></feed>'
+        ).encode()
+        with patch("studio_bots.competitor.urlopen", side_effect=[BytesIO(page), BytesIO(feed)]):
+            rows, errors = fetch_youtube_uploads([{
+                "name": "Example Mechanic", "handle": "@ExampleMechanic",
+                "studio_channel": "Gatisjonaks Mechanic",
+            }])
+        self.assertEqual(errors, [])
+        self.assertEqual(rows[0]["studio_channel"], "Gatisjonaks Mechanic")
+
+    def test_rejects_invalid_handle_without_network_request(self):
         with patch("studio_bots.competitor.urlopen") as mocked:
-            rows, errors = fetch_youtube_uploads([{"name": "Example", "channel_id": "not-an-id"}])
+            rows, errors = fetch_youtube_uploads([{"name": "Example", "handle": "not a handle"}])
         self.assertEqual(rows, [])
         self.assertEqual(len(errors), 1)
         mocked.assert_not_called()
