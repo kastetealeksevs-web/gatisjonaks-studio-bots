@@ -68,5 +68,62 @@ class ContentBotTests(unittest.TestCase):
             prepare_content_package(item)
 
 
+    def test_builds_separate_caption_versions_for_multilingual_queue_items(self):
+        item = {
+            "id": "kid-multilingual", "channel": "Gatisjonaks Kid",
+            "title": "Zaķis skaita zvaigznes", "language": "lv/ru/en audio",
+            "status": "script_ready", "caption": "",
+            "hashtags": ["#Kids"], "publish_approved": False,
+        }
+        result = prepare_content_package(item)
+        self.assertEqual(result["languages"], ["lv", "ru", "en"])
+        self.assertEqual(set(result["captions_by_language"]), {"lv", "ru", "en"})
+        self.assertIn("Zaķis", result["captions_by_language"]["lv"])
+        self.assertIn("Тема видео", result["captions_by_language"]["ru"])
+        self.assertIn("Video topic", result["captions_by_language"]["en"])
+
+    def test_supports_en_lv_order_and_rejects_unassigned_language(self):
+        item = {
+            "id": "music-multilingual", "channel": "Gatisjonak Music",
+            "title": "RISE ABOVE", "language": "en/lv",
+            "status": "script_ready", "caption": "",
+            "hashtags": ["Music"], "publish_approved": False,
+        }
+        result = prepare_content_package(item)
+        self.assertEqual(result["languages"], ["en", "lv"])
+        item["language"] = "per original track"
+        with self.assertRaisesRegex(ValueError, "at least one supported code"):
+            prepare_content_package(item)
+
+    def test_published_content_requires_https_permalink_for_each_platform(self):
+        item = {
+            "id": "published-1", "channel": "Gatisjonaks Fun",
+            "title": "Episode 1", "language": "lv",
+            "status": "published", "caption": "Episode caption",
+            "hashtags": ["Fun"], "publish_approved": True,
+            "published_platforms": ["TikTok", "Instagram"],
+            "platform_urls": {
+                "TikTok": "https://www.tiktok.com/@studio/video/123",
+                "Instagram": "https://www.instagram.com/reel/abc/",
+            },
+        }
+        result = prepare_content_package(item)
+        self.assertEqual(result["status"], "published")
+        item["platform_urls"]["Instagram"] = "not-a-link"
+        with self.assertRaisesRegex(ValueError, "public HTTPS permalink"):
+            prepare_content_package(item)
+
+    def test_rejects_invalid_status_and_non_object_queue_item(self):
+        with self.assertRaisesRegex(ValueError, "JSON object"):
+            prepare_content_package(None)
+        item = {
+            "id": "bad", "channel": "Gatisjonaks Fun", "title": "Bad",
+            "language": "lv", "status": "uploaded_maybe", "caption": "",
+            "hashtags": ["Fun"], "publish_approved": False,
+        }
+        with self.assertRaisesRegex(ValueError, "Unsupported content status"):
+            prepare_content_package(item)
+
+
 if __name__ == "__main__":
     unittest.main()
