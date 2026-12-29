@@ -348,3 +348,10 @@ COMPETITOR ZERO-COST FALLBACK — 2026-12-29 06:15 UTC
 - Add as GitHub repository secret SCRIPTHAUL_API_KEY: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/settings/secrets/actions
 - Never paste the API key into ChatGPT.
 - Competitor stays partial until the secret is added and the live feed check returns uploads without source errors.
+
+
+FINAL VERIFIED STATE — 2026-12-29 06:16 UTC
+- Full Studio Bot Tests #255: success https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462615298
+- Telegram Worker Node tests #6: success https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462597760
+- Cloudflare deployment: eeaab7f6e0604f22a466550654ee84f2; Worker health endpoint online; AI/KV/secret bindings preserved.
+- 11 working, 2 partial: Competitor waits for free SCRIPTHAUL_API_KEY GitHub secret; Telegram workflow dispatch waits for Cloudflare GITHUB_TOKEN Actions:write.
