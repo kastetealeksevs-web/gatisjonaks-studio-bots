@@ -1,12 +1,14 @@
 import sys
 import unittest
 from datetime import date
+from io import BytesIO
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from studio_bots.trend import audit_trend_observations
+from studio_bots.trend import audit_trend_observations, fetch_google_trends
 
 
 class TrendBotTests(unittest.TestCase):
@@ -33,6 +35,22 @@ class TrendBotTests(unittest.TestCase):
         self.assertEqual(result["accepted_count"], 0)
         self.assertEqual(len(result["rejected"]), 1)
         self.assertGreaterEqual(len(result["rejected"][0]["reasons"]), 2)
+
+    def test_fetches_and_parses_google_trends_rss(self):
+        payload = b"<rss><channel><item><title>cartoon songs</title><link>https://trends.google.com/trends/explore?q=cartoon</link><pubDate>Tue, 29 Dec 2026 04:00:00 GMT</pubDate></item></channel></rss>"
+        with patch("studio_bots.trend.urlopen", return_value=BytesIO(payload)) as mocked:
+            rows = fetch_google_trends("ie")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["topic"], "cartoon songs")
+        self.assertEqual(rows[0]["platform"], "Google Trends")
+        self.assertEqual(rows[0]["observed_at"], "2026-12-29")
+        self.assertIn("geo=IE", mocked.call_args.args[0].full_url)
+
+    def test_rejects_invalid_geo_before_network_request(self):
+        with patch("studio_bots.trend.urlopen") as mocked:
+            with self.assertRaises(ValueError):
+                fetch_google_trends("Ireland")
+        mocked.assert_not_called()
 
 
 if __name__ == "__main__":
