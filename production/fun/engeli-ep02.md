@@ -1,35 +1,101 @@
-# Gatisjonaks Fun — Eņģeļi bija aizņemti | 2. sērija
+# Gatisjonaks Fun EP02 — Lucifera maiņas diena
+Cinematic comedy episode production script
+Status: SCRIPT DRAFT READY FOR PRODUCTION. Not rendered, not QA-approved, not published.
+Target duration: 4:00–5:00
+Language: Latvian dialogue master. Any additional language version is a separate audio export.
 
-**Status:** script-ready production brief  
-**Format:** 60–75 s vertical comedy short, 9:16  
-**Language:** Latvian master; visual comedy should travel without dialogue.
+## Canonical character cast
+- **Gabriels:** confident organiser who believes every problem can be solved with a checklist.
+- **Metatrons:** precise, calm and excessively procedural; notices every contradiction.
+- **Lucifers:** gets assigned the ordinary task of keeping the studio running for one shift and treats it as an existential insult.
+- **Artis:** practical observer who says little, but delivers the final punchline.
+Use the established character designs from EP01. Do not introduce replacement names or redesigns without approval.
 
 ## Episode premise
-Rūdis, Buksis and Lucis are assigned one tiny task: deliver a mysterious glowing parcel without opening it. The parcel starts reacting to every lie they tell about not being curious. The joke escalates until the parcel opens itself and reveals… a tiny mirror showing the three of them arguing.
+Gabriels gives Lucifer one simple shift: keep the studio calm while the others prepare a new episode. Lucifer insists he is perfectly qualified. Within minutes, he turns a simple checklist into a dramatic command centre, accidentally schedules a meeting with himself, and declares the coffee machine a hostile witness. Artis quietly fixes the actual problem by plugging in the loose cable Lucifer has been arguing with.
 
-## Scene plan
-1. **0–4 s — Hook:** parcel glows and vibrates. Text: “Viņiem uzticēja VIENU uzdevumu…”
-2. **4–14 s — The rule:** a clear instruction card reads “NEATVĒRT”. The three acknowledge it with exaggerated confidence.
-3. **14–28 s — First temptation:** a soft sound comes from inside. One character leans closer; another physically blocks the view; the third pretends not to care while slowly inching forward.
-4. **28–43 s — Escalation:** every time one says or signals “es to neatvēršu”, the parcel glows brighter and emits a comically dramatic warning chime.
-5. **43–58 s — Twist:** nobody touches it. The parcel opens by itself. Inside is a tiny mirror. In it, the three characters are still arguing, but the reflection is half a second ahead.
-6. **58–70 s — Button:** they all freeze, then simultaneously point at each other. Smash cut to title: “Turpinājums sekos…”
+## Scene 1 — The shift begins (0:00–0:35)
+**Visual/action:** Wide shot of the studio. Gabriels hands Lucifer a clipboard labelled “VIENA MIERĪGA MAIŅA”. Lucifer accepts it with a theatrical bow. Metatrons points to three simple tasks: keep the room tidy, check the render queue, do not touch the red button.
+**Dialogue:**
+- Gabriels: “Šodien tev ir viena mierīga maiņa.”
+- Lucifer: “Mierīga? Tu mani acīmredzot nepazīsti.”
+- Metatrons: “Instrukcijas ir trīs. Tās ir īsas.”
+- Lucifer: “Tieši tā sākas katastrofas.”
+**Camera:** Smooth dolly-in to the red button as Lucifer glances at it.
 
-## Visual direction
-Premium stylized 3D animation with expressive facial/body acting, detailed parcel materials, cinematic lighting and clean silhouettes. Use strong readable poses and deliberate comedic pauses. No cheap static slideshow; no low-resolution placeholder assets.
+## Scene 2 — The checklist grows teeth (0:35–1:15)
+**Visual/action:** Lucifer adds increasingly absurd checklist items: “pārbaudīt klusuma kvalitāti”, “uzraudzīt uzraudzītāju”, “neuzticēties printerim”. Metatrons silently crosses out each item. Lucifer adds them back in different handwriting.
+**Dialogue:**
+- Metatrons: “Šis nav prasību dokuments. Šis ir saraksts.”
+- Lucifer: “Katrs saraksts ir prasību dokuments, ja to pietiekami nopietni uztver.”
+- Gabriels: “Vienkārši pārbaudi renderi.”
+- Lucifer: “Es pārbaudu arī rendera raksturu.”
+**Action beat:** The printer feeds out a single blank page. Lucifer holds it up like classified evidence.
 
-## Audio
-- Original comic score and custom foley: parcel hum, cardboard creak, tiny chime, synchronized reaction beats.
-- Dialogue optional. The story must remain understandable with captions and sound effects alone.
-- Mix dialogue/foley/music so each joke lands clearly.
+## Scene 3 — The red button incident (1:15–2:00)
+**Visual/action:** Lucifer circles the red button with warning tape, then builds a tiny desk barricade around it. He never presses it. The button's light blinks because the studio is running a normal process.
+**Dialogue:**
+- Lucifer: “Tas mirgo. Tas zina, ka esmu te.”
+- Metatrons: “Tas ir statusa indikators.”
+- Lucifer: “Tieši tā viņi visi sāk.”
+- Gabriels: “Nespied to.”
+- Lucifer: “Es neesmu amatieris.”
+**Camera:** Slow dramatic push-in on Lucifer's finger hovering safely above the button, then snap back to reveal the button is labelled “POWER”.
 
-## Safety and originality
-- Original characters and assets only.
-- No dangerous stunts, weapons or imitations of real people.
-- Keep humour playful, not cruel.
+## Scene 4 — The coffee machine interrogation (2:00–2:45)
+**Visual/action:** Lucifer questions the coffee machine as if it were a suspect. He places a desk lamp beside it and slides a blank sheet across the counter. Metatrons checks the plug and sees it is disconnected.
+**Dialogue:**
+- Lucifer: “Kur tu biji laikā no deviņiem līdz deviņiem un piecām?”
+- Metatrons: “Tā nav aizdomīga. Tā nav pieslēgta.”
+- Lucifer: “Klasiska aizstāvības taktika.”
+- Artis (from off-screen): “Rozete.”
+**Action beat:** Lucifer slowly turns toward the wall socket, offended by the simplicity.
 
-## Caption draft
-Viņiem bija jāizdara tikai viena lieta. Protams, ka viss aizgāja greizi. 😇  
-#EngeliBijaAiznemti #GatisjonaksFun #3DAnimation #Comedy
+## Scene 5 — The actual problem (2:45–3:35)
+**Visual/action:** Artis plugs the coffee machine in. It starts normally. At the same moment, the render monitor displays “QUEUE: COMPLETE”. Gabriels looks at the screen, then at Lucifer's enormous checklist.
+**Dialogue:**
+- Gabriels: “Renderis gatavs. Kafija arī.”
+- Lucifer: “Tātad mana vadība strādāja.”
+- Metatrons: “Tu neko no tā neizdarīji.”
+- Lucifer: “Vadība ir māksla panākt, lai viss notiek tavā klātbūtnē.”
+**Camera:** Small orbit around Lucifer as he tries to look dignified beside the now-working coffee machine.
 
-**Publication gate:** check character continuity against episode 1, render, audio and final QA before approval.
+## Scene 6 — The handover (3:35–4:25)
+**Visual/action:** Gabriels asks for the shift report. Lucifer presents a 14-page report titled “Par nekārtību, kas tika novērsta, pirms tā notika”. Metatrons holds up the original three-item checklist. Artis places a mug beside it.
+**Dialogue:**
+- Gabriels: “Nākamreiz vienkārši seko trim punktiem.”
+- Lucifer: “Nākamreiz man vajag lielāku komandu.”
+- Artis: “Nākamreiz ieslēdz kafiju.”
+- Lucifer: “Šis jautājums vēl nav slēgts.”
+**Final visual punchline:** The coffee machine makes one normal drip. Everyone looks at Lucifer. Lucifer slowly backs away.
+
+## Scene 7 — Button and next-episode hook (4:25–4:45)
+**Visual/action:** Lucifer adds “uzraudzīt kafijas pilienus” to the checklist. Metatrons closes the clipboard. Hard cut to black.
+**End card:** “GATISJONAKS FUN — EP02” / “Turpinājums sekos”.
+**Caption:** “Luciferam uzticēja vienu mierīgu maiņu. Kļūda. 😈 #GatisjonaksFun #EP02 #Animācija”
+
+## Audio and Music-channel integration rules
+- Dialogue should be original character voice recordings or properly authorised generated voice output. Do not imitate a real person's voice without permission.
+- Any music, sound effect, ambience, stinger or foley used in this Fun episode must come only from Gatisjonak Music's own approved original catalogue.
+- Do not use stock music, external sound libraries, platform sounds, or generated replacement sound effects.
+- The Music catalogue inventory currently needs confirmation. Do not assume RISE ABOVE or another unreleased song is approved for this episode. Select an existing track only after its master and use permission are verified.
+- If no suitable approved catalogue asset is available, omit music and effects. The story must still work with dialogue and visual acting alone.
+- Mix dialogue clearly; never let music cover punchlines.
+
+## Production and QA
+- Premium stylised 3D animation; expressive facial/body acting and physical comedy.
+- 16:9 master or 9:16 if intended as a short-form episode; choose one format before rendering.
+- Maintain exact EP01 character models, proportions, clothing, colours and voices.
+- Render all scenes with actual character and camera movement; no still-image slideshow.
+- Check every scene, dialogue timing, lip sync, visual continuity, audio rights and complete MP4 playback.
+- Record final filename, file size, duration, resolution, frame rate, codec and audio sources.
+- Publication is separate and requires Gatis's approval.
+
+## Open checks
+- [ ] Compare the four character models against EP01 reference and lock designs.
+- [ ] Confirm the intended aspect ratio and final runtime before render.
+- [ ] Confirm dialogue voice assets and rights.
+- [ ] Check the approved Music catalogue for a suitable track; otherwise omit all music/effects.
+- [ ] Render a short proof scene and inspect it before rendering the full episode.
+- [ ] Final export passes full playback and QA.
+- [ ] Gatis approves publication separately.
