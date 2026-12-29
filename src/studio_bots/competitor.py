@@ -4,7 +4,9 @@ import argparse
 import json
 import os
 import re
-from datetime import date, datetime
+import subprocess
+import sys
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.error import URLError
 from urllib.parse import urlencode, urlparse
@@ -46,6 +48,9 @@ def audit_competitor_observations(rows: list[dict], today: date | None = None) -
     today = today or date.today()
     accepted, rejected = [], []
     for index, row in enumerate(rows, start=1):
+        if not isinstance(row, dict):
+            rejected.append({"row": index, "reasons": ["observation must be an object"]})
+            continue
         name = str(row.get("name", "")).strip()
         platform = str(row.get("platform", "")).strip()
         observation = str(row.get("observation", "")).strip()
@@ -53,6 +58,8 @@ def audit_competitor_observations(rows: list[dict], today: date | None = None) -
         observed_at = str(row.get("observed_at", "")).strip()
         errors = []
         try:
+            if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", observed_at):
+                raise ValueError
             observed_date = date.fromisoformat(observed_at)
         except ValueError:
             observed_date = None
@@ -139,6 +146,75 @@ def fetch_scripthaul_uploads(
     return rows, errors
 
 
+
+def fetch_ytdlp_uploads(sources: list[dict], timeout: int = 20) -> tuple[list[dict], list[dict]]:
+    """Collect public uploads through the free yt-dlp extractor, without an API key."""
+    rows, errors = [], []
+    for source in sources:
+        if not isinstance(source, dict):
+            errors.append({"name": "unnamed", "reason": "source entry must be an object"})
+            continue
+        name = str(source.get("name", "")).strip()
+        channel_id = str(source.get("channel_id", "")).strip()
+        handle = str(source.get("handle", "")).strip()
+        studio_channel = str(source.get("studio_channel", "")).strip()
+        if not name or (not CHANNEL_ID.fullmatch(channel_id) and not HANDLE.fullmatch(handle)):
+            errors.append({"name": name or "unnamed", "reason": "a display name and valid public channel ID or handle are required"})
+            continue
+        url = f"https://www.youtube.com/channel/{channel_id}/videos" if channel_id else f"https://www.youtube.com/{handle if handle.startswith('@') else '@' + handle}/videos"
+        command = [
+            sys.executable, "-m", "yt_dlp", "--flat-playlist", "--playlist-end", "5",
+            "--dump-single-json", "--no-warnings", "--skip-download",
+            "--socket-timeout", str(timeout), url,
+        ]
+        try:
+            result = subprocess.run(command, capture_output=True, text=True, timeout=timeout + 15, check=False)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            errors.append({"name": name, "reason": "yt-dlp fallback failed: " + str(exc)[:220]})
+            continue
+        if result.returncode != 0:
+            errors.append({"name": name, "reason": "yt-dlp fallback failed: " + (result.stderr or "non-zero exit status")[:220]})
+            continue
+        try:
+            payload = json.loads(result.stdout)
+        except json.JSONDecodeError:
+            errors.append({"name": name, "reason": "yt-dlp returned invalid JSON"})
+            continue
+        entries = payload.get("entries", []) if isinstance(payload, dict) else []
+        if not isinstance(entries, list):
+            errors.append({"name": name, "reason": "yt-dlp response did not contain an entries list"})
+            continue
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            title = str(entry.get("title") or "").strip()
+            video_id = str(entry.get("id") or "").strip()
+            upload_date = str(entry.get("upload_date") or "").strip()
+            try:
+                if re.fullmatch(r"\\d{8}", upload_date):
+                    observed = date.fromisoformat(f"{upload_date[:4]}-{upload_date[4:6]}-{upload_date[6:8]}")
+                else:
+                    timestamp = entry.get("timestamp")
+                    if not isinstance(timestamp, (int, float)):
+                        continue
+                    observed = datetime.fromtimestamp(timestamp, timezone.utc).date()
+            except (ValueError, OverflowError, OSError):
+                continue
+            if not title or not re.fullmatch(r"[A-Za-z0-9_-]{6,20}", video_id):
+                continue
+            row = {
+                "name": name,
+                "platform": "YouTube",
+                "observation": "New public video: " + title,
+                "source_url": "https://www.youtube.com/watch?" + urlencode({"v": video_id}),
+                "observed_at": observed.isoformat(),
+            }
+            if studio_channel:
+                row["studio_channel"] = studio_channel
+            rows.append(row)
+    return rows, errors
+
+
 def fetch_youtube_uploads(sources: list[dict], timeout: int = 20, api_key: str | None = None) -> tuple[list[dict], list[dict]]:
     if api_key:
         return fetch_scripthaul_uploads(sources, api_key, timeout)
@@ -166,7 +242,14 @@ def fetch_youtube_uploads(sources: list[dict], timeout: int = 20, api_key: str |
             with urlopen(request, timeout=timeout) as response:
                 root = ET.fromstring(response.read())
         except (OSError, URLError, TimeoutError, ET.ParseError) as exc:
-            errors.append({"name": name, "reason": str(exc)[:240]})
+            fallback_rows, fallback_errors = fetch_ytdlp_uploads([source], timeout=timeout)
+            if fallback_rows:
+                rows.extend(fallback_rows)
+            else:
+                reason = str(exc)[:160]
+                if fallback_errors:
+                    reason += "; " + str(fallback_errors[0].get("reason", "yt-dlp fallback unavailable"))[:160]
+                errors.append({"name": name, "reason": reason})
             continue
         for entry in root.findall(f"{ATOM}entry"):
             title = (entry.findtext(f"{ATOM}title") or "").strip()
@@ -212,7 +295,7 @@ def main() -> int:
         report = audit_competitor_observations(rows)
         report["configured_sources"] = len(sources)
         report["source_errors"] = source_errors
-        report["source_provider"] = "ScriptHaul free API" if args.live and api_key else ("YouTube public RSS" if args.live else "supplied observations")
+        report["source_provider"] = "ScriptHaul free API" if args.live and api_key else ("YouTube public RSS with free yt-dlp fallback" if args.live else "supplied observations")
     except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
         parser.error(f"Competitor monitoring failed: {exc}")
     rendered = json.dumps(report, ensure_ascii=False, indent=2)
