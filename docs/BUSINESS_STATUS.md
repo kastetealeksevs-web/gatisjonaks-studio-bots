@@ -1,4 +1,8 @@
 # Gatisjonaks Studio — pilnais biznesa stāvoklis
+> **Aktuālais biznesa izpildes plāns:** [BUSINESS_EXECUTION_PLAN.md](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BUSINESS_EXECUTION_PLAN.md) — šī ir galvenā tabula par to, kas vēl jāizveido, jāpalaiž, jāattīsta un jāmonetizē, lai bizness strādātu. Tā nav paveikto darbu atskaite.
+>
+> **Īpašnieka Music lēmums:** RISE ABOVE iznāk 2027-01-02 plkst. 18:00 pēc Īrijas laika. Līdz tam publicēt tikai reklāmas Reels/Shorts/teaser saturu; pilno dziesmu nepublicēt. RISE ABOVE ir galvenā Music izaugsmes kampaņa. Citas dziesmas nepublicēt bez atsevišķa īpašnieka lēmuma.
+>
 Pēdējais pārskats: 2026-12-29 06:40 UTC
 Pilnais 26.–29.12.2026 pārskats: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BUSINESS_REVIEW_2026-12-26_TO_29.md
 Budžets: €0
