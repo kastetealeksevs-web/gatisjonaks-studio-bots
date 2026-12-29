@@ -1,6 +1,6 @@
 # Gatisjonaks Fun — integrate Music tracks into existing series
 
-**Purpose:** let Gatisjonak Music songs appear naturally inside existing Fun episodes. This is sound integration into a series, not a new standalone film.
+**Purpose:** let Gatisjonak Music songs appear naturally inside existing Fun episodes. This is sound integration into a series, not a new standalone film.\n**Format:** vertical 9:16; 30–60 seconds, depending on the existing episode.
 
 ## Creative direction
 

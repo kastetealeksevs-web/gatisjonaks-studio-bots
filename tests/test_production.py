@@ -16,9 +16,27 @@ class ProductionAuditTests(unittest.TestCase):
         import json
         queue = json.loads((root / "data" / "content_queue.json").read_text(encoding="utf-8"))
         result = audit_items(queue["items"], root)
-        self.assertEqual(result["briefs_complete"], sum(bool(item.get("production_brief")) for item in queue["items"]))
+        expected_briefs = sum(
+            bool(item.get("production_brief")) and item.get("status") != "published"
+            for item in queue["items"]
+        )
+        self.assertEqual(result["briefs_complete"], expected_briefs)
         self.assertEqual(result["blocked_count"], 0)
         self.assertEqual(result["assets_verified"], 0)
+
+    def test_published_item_needs_publication_evidence_not_a_brief(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            result = inspect_item({
+                "id": "published",
+                "status": "published",
+                "production_brief": "",
+                "asset_path": "",
+                "published_platforms": ["youtube"],
+                "verification_note": "public URL checked by owner",
+            }, root)
+            self.assertEqual(result["issues"], [])
+            self.assertFalse(result["brief_ok"])
 
     def test_missing_brief_is_a_blocker(self):
         with tempfile.TemporaryDirectory() as tmp:
