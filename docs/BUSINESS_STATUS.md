@@ -637,3 +637,13 @@ https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BU
 - Both Music drafts are recorded in the canonical queue with `publish_approved=false`; evidence in reports/content_production_evidence_2026-12-29.md. Visual/human playback review remains pending.
 - Drive search found no audio MIME files and no separate RISE ABOVE full master. It found no exact Kid V2 or Fun EP02 export by name. Existing Kid folder has two older Missing Blue MP4s; Fun folder has EP01, a short draft, Garage Meeting Enhanced and Rajona Protocol EP04. Do not assume these older files are approved replacements for the current Kid/Fun briefs.
 - No public post, full-song upload, payment, account change or permission change was made.
+
+
+## 17. 2026-12-29 19:50 UTC — four RISE ABOVE teaser drafts prepared
+
+- Four separate 15-second pre-release MP4 drafts now exist in the existing Music Drive folder: LV v1, LV v2, EN v1 and RU v1. All use the real approved 30-second source teaser and preserve its original audio; the two LV drafts have different hooks. Each has the exact 2 January 2027, 18:00 Ireland release CTA.
+- Draft links: LV v1 https://drive.google.com/file/d/1x4ZawXCcPWek7xx557Bt-ZqL8Z8iTq25/view ; LV v2 https://drive.google.com/file/d/1jdZZOIoYC1q_1tvp7c0kYa6ogFjHezwV/view ; EN v1 https://drive.google.com/file/d/1muuRyapto4qWjnksiV3oyV1Bhir5HrQ6/view ; RU v1 https://drive.google.com/file/d/1Hu1SBLio09wZiipJRz3491lyiRuHBmad/view.
+- All four technical exports passed full FFmpeg decode; 720×1280, 30 fps, H.264, 15.00 seconds, AAC stereo 48 kHz. LV v1 mean/peak -22.9/-6.2 dB; LV v2 -22.1/-6.8 dB; EN and RU -22.9/-6.2 dB. No clipping or decode errors detected.
+- All are `READY_FOR_QA`, unpublished, with `publish_approved=false`. Visual/human playback review remains pending; technical decode alone is not final approval.
+- Fresh Drive search found no separate audio MIME master file. Do not upload the full song before 2027-01-02 18:00 Ireland time. No public publishing or account permission changes were made.
+- The current corrected Mechanic render run 52598322653 remained `in_progress` at this update. Do not claim a new artifact until it finishes and its MP4s are inspected.
