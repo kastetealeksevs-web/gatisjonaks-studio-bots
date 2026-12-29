@@ -1,0 +1,259 @@
+{
+  "updated_at": "2026-12-29",
+  "source": "Google Drive read-only inventory. Presence in Drive proves storage only, not publication or content quality.",
+  "budget_eur": 0,
+  "assets": [
+    {
+      "id": "kid-missing-blue-original",
+      "channel": "Gatisjonaks Kid",
+      "name": "Kids_Animation_The_Missing_Blue.mp4",
+      "drive_file_id": "11eJr1xj-cCB2ryJEeW1ru7nSna9Rf2J9",
+      "drive_url": "https://drive.google.com/file/d/11eJr1xj-cCB2ryJEeW1ru7nSna9Rf2J9/view",
+      "mime_type": "video/mp4",
+      "modified_at": "2026-12-26T19:32:52Z",
+      "size_bytes": 617209,
+      "storage_status": "found_in_drive",
+      "publication_status": "owner_reports_no_public_Kid_videos",
+      "technical_qa": "not_checked",
+      "visual_qa": "not_checked",
+      "next_step": "review visuals, age suitability, audio and whether it fits the Kid songs/cartoons direction"
+    },
+    {
+      "id": "kid-missing-blue-enhanced",
+      "channel": "Gatisjonaks Kid",
+      "name": "Gatisjonaks_Kid_The_Missing_Blue_Enhanced_v1.mp4",
+      "drive_file_id": "1FJn6biKtGyvrCUEmmAJNydoliB27Wdlj",
+      "drive_url": "https://drive.google.com/file/d/1FJn6biKtGyvrCUEmmAJNydoliB27Wdlj/view",
+      "mime_type": "video/mp4",
+      "modified_at": "2026-12-27T10:39:32Z",
+      "size_bytes": 739475,
+      "storage_status": "found_in_drive",
+      "publication_status": "owner_reports_no_public_Kid_videos",
+      "technical_qa": {
+        "result": "pass_basic_container_metadata",
+        "duration_seconds": 16,
+        "width": 720,
+        "height": 1280,
+        "fps": 30,
+        "video_codec": "H.264",
+        "audio_codec": "AAC",
+        "audio_channels": 2
+      },
+      "visual_qa": "not_checked",
+      "next_step": "review visuals, age suitability, audio and fit with the Kid songs/cartoons direction"
+    },
+    {
+      "id": "mechanic-hot-coolant-safety-original",
+      "channel": "Gatisjonaks Mechanic",
+      "name": "Auto_Repair_Hot_Coolant_Safety.mp4",
+      "drive_file_id": "1tnfXMDukunwskjMeFNDjGXxoAjDpRiuV",
+      "drive_url": "https://drive.google.com/file/d/1tnfXMDukunwskjMeFNDjGXxoAjDpRiuV/view",
+      "mime_type": "video/mp4",
+      "modified_at": "2026-12-26T19:32:52Z",
+      "size_bytes": 476292,
+      "storage_status": "found_in_drive",
+      "publication_status": "owner_reports_no_public_Mechanic_videos",
+      "technical_qa": "not_checked",
+      "visual_qa": "not_checked",
+      "next_step": "review factual safety, sound, duration and match to rural-style Opel/VW/Ford/Volvo/BMW/Nissan lifehacks"
+    },
+    {
+      "id": "mechanic-hot-coolant-enhanced",
+      "channel": "Gatisjonaks Mechanic",
+      "name": "Gatisjonaks_Mechanic_Hot_Coolant_Enhanced_v1.mp4",
+      "drive_file_id": "1wcLtivnsTmmjFeFw0IvJDwGLcZDeHPtR",
+      "drive_url": "https://drive.google.com/file/d/1wcLtivnsTmmjFeFw0IvJDwGLcZDeHPtR/view",
+      "mime_type": "video/mp4",
+      "modified_at": "2026-12-27T10:39:32Z",
+      "size_bytes": 621550,
+      "storage_status": "found_in_drive",
+      "publication_status": "owner_reports_no_public_Mechanic_videos",
+      "technical_qa": "not_checked",
+      "visual_qa": "not_checked",
+      "next_step": "review factual safety, sound and whether suitable as first Mechanic upload"
+    },
+    {
+      "id": "mechanic-cooling-system-test",
+      "channel": "Gatisjonaks Mechanic",
+      "name": "Mechanic_Cooling_System_3D_Test_v1.mp4",
+      "drive_file_id": "1lscef4XleJFxsfR5gM7dRAljtj1eG9R7",
+      "drive_url": "https://drive.google.com/file/d/1lscef4XleJFxsfR5gM7dRAljtj1eG9R7/view",
+      "mime_type": "video/mp4",
+      "modified_at": "2026-12-27T11:06:29Z",
+      "size_bytes": 334151,
+      "storage_status": "found_in_drive",
+      "publication_status": "owner_reports_no_public_Mechanic_videos",
+      "technical_qa": "not_checked",
+      "visual_qa": "not_checked",
+      "next_step": "review content and decide whether it is a test render or publishable lifehack"
+    },
+    {
+      "id": "mechanic-why-engines-overheat",
+      "channel": "Gatisjonaks Mechanic",
+      "name": "Gatisjonaks_Mechanic_Why_Engines_Overheat_3D_v2.mp4",
+      "drive_file_id": "1uRcwg-8YMYRGFELJXwWbZhdqjs8KTdwT",
+      "drive_url": "https://drive.google.com/file/d/1uRcwg-8YMYRGFELJXwWbZhdqjs8KTdwT/view",
+      "mime_type": "video/mp4",
+      "modified_at": "2026-12-27T11:10:56Z",
+      "size_bytes": 873284,
+      "storage_status": "found_in_drive",
+      "publication_status": "owner_reports_no_public_Mechanic_videos",
+      "technical_qa": {
+        "result": "pass_basic_container_metadata",
+        "duration_seconds": 9,
+        "width": 720,
+        "height": 1280,
+        "fps": 18,
+        "video_codec": "H.264",
+        "audio_codec": "AAC",
+        "audio_channels": 2
+      },
+      "visual_qa": "not_checked",
+      "next_step": "review visuals and facts; current owner direction requires practical rural-style lifehack"
+    },
+    {
+      "id": "fun-rajona-protokols-ep04",
+      "channel": "Gatisjonaks Fun",
+      "name": "Rajona_Protokols_Ep04_Garazas_Sapulce.mp4",
+      "drive_file_id": "1ntKcfleH-F7Qnjkvp7LdYzgZthJ-EMc7",
+      "drive_url": "https://drive.google.com/file/d/1ntKcfleH-F7Qnjkvp7LdYzgZthJ-EMc7/view",
+      "mime_type": "video/mp4",
+      "modified_at": "2026-12-26T19:32:52Z",
+      "size_bytes": 662891,
+      "storage_status": "found_in_drive",
+      "publication_status": "unknown",
+      "technical_qa": "not_checked",
+      "visual_qa": "not_checked",
+      "next_step": "identify series/episode and compare with current Fun channel uploads"
+    },
+    {
+      "id": "fun-garazas-sapulce-enhanced",
+      "channel": "Gatisjonaks Fun",
+      "name": "Gatisjonaks_Fun_Garazas_Sapulce_Enhanced_v1.mp4",
+      "drive_file_id": "1Wn2c3c_5M0aFOmVBG3uyAmXuD3D800TL",
+      "drive_url": "https://drive.google.com/file/d/1Wn2c3c_5M0aFOmVBG3uyAmXuD3D800TL/view",
+      "mime_type": "video/mp4",
+      "modified_at": "2026-12-27T10:39:32Z",
+      "size_bytes": 811419,
+      "storage_status": "found_in_drive",
+      "publication_status": "unknown",
+      "technical_qa": "not_checked",
+      "visual_qa": "not_checked",
+      "next_step": "identify series/episode and compare with current Fun channel uploads"
+    },
+    {
+      "id": "fun-angeli-short-draft",
+      "channel": "Gatisjonaks Fun",
+      "name": "ANGELI_BIJA_AIZNEMTI_Short_TikTok_YouTube_DRAFT.mp4",
+      "drive_file_id": "1KxVBZC0dlVc5n9DUR-diY68oobTX5ZFg",
+      "drive_url": "https://drive.google.com/file/d/1KxVBZC0dlVc5n9DUR-diY68oobTX5ZFg/view",
+      "mime_type": "video/mp4",
+      "modified_at": "2026-12-27T14:51:11Z",
+      "size_bytes": 9610274,
+      "storage_status": "found_in_drive",
+      "publication_status": "draft_name; public status unknown",
+      "technical_qa": "not_checked",
+      "visual_qa": "not_checked",
+      "next_step": "check whether this draft matches the reported published teaser and avoid duplicate upload"
+    },
+    {
+      "id": "fun-angeli-ep01-full-2min",
+      "channel": "Gatisjonaks Fun",
+      "name": "ANGELI_BIJA_AIZNEMTI_EP01_FULL_2MIN.mp4",
+      "drive_file_id": "17Eieb2G57Ep4j5mV6QV8xod3kkK-8cSZ",
+      "drive_url": "https://drive.google.com/file/d/17Eieb2G57Ep4j5mV6QV8xod3kkK-8cSZ/view",
+      "mime_type": "video/mp4",
+      "modified_at": "2026-12-27T15:29:17Z",
+      "size_bytes": 46239851,
+      "storage_status": "found_in_drive",
+      "publication_status": "owner reports YouTube EP01 published in a separate 3:20 version; this 2-minute file is not assumed to be the same upload",
+      "technical_qa": "not_checked",
+      "visual_qa": "not_checked",
+      "next_step": "compare versions and register exact published URLs"
+    },
+    {
+      "id": "music-rising-above-full",
+      "channel": "Gatisjonak Music",
+      "name": "Rising Above.mp4",
+      "drive_file_id": "1xtUsRuZfEPJ8D8NS67lF96CSTQFDIzaq",
+      "drive_url": "https://drive.google.com/file/d/1xtUsRuZfEPJ8D8NS67lF96CSTQFDIzaq/view",
+      "mime_type": "video/mp4",
+      "modified_at": "2026-12-26T21:59:08Z",
+      "size_bytes": 10024141,
+      "storage_status": "found_in_drive",
+      "publication_status": "release status owner-reported; verify final package and release URL",
+      "technical_qa": "not_checked",
+      "visual_qa": "not_checked",
+      "next_step": "verify original audio, rights, final cut and release metadata"
+    },
+    {
+      "id": "music-rise-above-reel-v1",
+      "channel": "Gatisjonak Music",
+      "name": "Gatisjonak_Music_Rise_Above_Reel_v1.mp4",
+      "drive_file_id": "1blwb3qwwa9_bAfCk2-oWThVSe1B9idkk",
+      "drive_url": "https://drive.google.com/file/d/1blwb3qwwa9_bAfCk2-oWThVSe1B9idkk/view",
+      "mime_type": "video/mp4",
+      "modified_at": "2026-12-27T10:37:30Z",
+      "size_bytes": 3766778,
+      "storage_status": "found_in_drive",
+      "publication_status": "owner reports first teaser published to TikTok/Shorts/Reels; corrected version still required",
+      "technical_qa": "not_checked",
+      "visual_qa": "not_checked",
+      "next_step": "rebuild with the actual song excerpt and moving video action"
+    },
+    {
+      "id": "music-still-standing-asset-zip",
+      "channel": "Gatisjonak Music",
+      "name": "Gatisjonak_Still_Standing_Assets.zip",
+      "drive_file_id": "1qytMMrh0gtMcR0G4T2ab1SaiJWvj4SxX",
+      "drive_url": "https://drive.google.com/file/d/1qytMMrh0gtMcR0G4T2ab1SaiJWvj4SxX/view",
+      "mime_type": "application/zip",
+      "modified_at": "2026-12-26T19:31:01Z",
+      "size_bytes": 1324099,
+      "storage_status": "found_in_drive",
+      "publication_status": "not checked",
+      "archive_contents": [
+        {
+          "name": "Gatisjonak_Still_Standing_Short.mp4",
+          "size_bytes": 1467771
+        },
+        {
+          "name": "Gatisjonak_Still_Standing_Thumbnail.jpg",
+          "size_bytes": 54968
+        }
+      ],
+      "technical_qa": "archive listing checked; contained short MP4 and thumbnail, no audio master",
+      "visual_qa": "not_checked",
+      "next_step": "locate original Music masters for all 13 tracks"
+    }
+  ],
+  "reference_documents": [
+    {
+      "channel": "Gatisjonak Music",
+      "name": "01_GATISJONAK_MUSIC_LAUNCH_PACKAGE",
+      "url": "https://docs.google.com/document/d/1BjelZ3hvLrvBfAPDqIjww3b6QQP_-FggW99jyYKDIzc/edit"
+    },
+    {
+      "channel": "Gatisjonaks Fun",
+      "name": "02_GATISJONAKS_FUN_LAUNCH_PACKAGE",
+      "url": "https://docs.google.com/document/d/1NYFji69oh4M6iguQgH8gZsh1cZXhvXs5bwzfzLpzp0o/edit"
+    },
+    {
+      "channel": "Gatisjonaks Kid",
+      "name": "03_GATISJONAKS_KID_LAUNCH_PACKAGE",
+      "url": "https://docs.google.com/document/d/11y0xx9BjMZwQhdDzylwBY6niClk5eVYvpuf2xrpmTfs/edit"
+    },
+    {
+      "channel": "Gatisjonaks Mechanic",
+      "name": "04_GATISJONAKS_MECHANIC_LAUNCH_PACKAGE",
+      "url": "https://docs.google.com/document/d/1eejxEu798HfyMJLvwegbGAUU71Q62Lj3FOoXuJ_VAnw/edit"
+    }
+  ],
+  "notes": [
+    "Kid and Mechanic channels have no public videos according to the owner; these Drive files are stored drafts, not proof of publication.",
+    "Fun EP01 YouTube publication is owner-reported at https://youtu.be/axneOgUr1xA (3:20). The stored 2-minute file is not assumed to be the same version.",
+    "The 13 Music songs are owner-reported as present on the Music channel. Drive-wide audio MIME search returned no audio masters; the inventory is incomplete.",
+    "Do not modify or delete pre-2020 Music videos.",
+    "No asset is marked QA-passed or ready-to-publish until visual, audio, factual and rights checks are complete."
+  ]
+}

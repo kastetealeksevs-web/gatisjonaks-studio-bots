@@ -408,3 +408,8 @@ Pierādījumi:
 - Kontrolētais audits: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52446672694
 - Operāciju atskaite: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52446700748
 - Labojuma commit: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/commit/2c50a4b99c98377ccd5d56e4ea55954dd0e19724
+
+
+## 19. Drive asset inventory
+
+A structured inventory of the found Fun, Kid, Mechanic and Music assets is now saved at [data/drive_asset_inventory.json](../data/drive_asset_inventory.json). It includes direct Drive links, file IDs, modified dates, sizes and QA status. Kid and Mechanic drafts exist in Drive, but their public channels still have no published videos according to the owner. None of these files is marked QA-passed or ready-to-publish.

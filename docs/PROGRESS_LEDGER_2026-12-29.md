@@ -12,7 +12,7 @@
 | 26.12 | Still Standing asset package created | ✓ | [ZIP in Drive](https://drive.google.com/file/d/1qytMMrh0gtMcR0G4T2ab1SaiJWvj4SxX/view); contains a short MP4 and thumbnail, not an audio master |
 | 26.12 | Early Fun, Kid and Mechanic MP4 drafts stored | ✓ | Drive files: [Fun garage episode](https://drive.google.com/file/d/1ntKcfleH-F7Qnjkvp7LdYzgZthJ-EMc7/view), [Kid Missing Blue](https://drive.google.com/file/d/11eJr1xj-cCB2ryJEeW1ru7nSna9Rf2J9/view), [Mechanic hot coolant](https://drive.google.com/file/d/1tnfXMDukunwskjMeFNDjGXxoAjDpRiuV/view). Existence verified; not public-publishing evidence. |
 | 26.12 | RISE ABOVE full video file stored | … | [Rising Above.mp4](https://drive.google.com/file/d/1xtUsRuZfEPJ8D8NS67lF96CSTQFDIzaq/view). File existence only; release package and final rights/QA still need confirmation. |
-| 27.12 | Four YouTube channel identities appear in connected account metadata | ✓ | Handles/IDs returned by connected accounts: Music/main @gatisjonak, Fun @gatisjonaksfun, Kid @gatisjonakskid, Mechanic @gatisjonaksmechanic. Video inventory API later returned 403/quota errors, so public upload counts were not verified. |
+| 29.12 | Four YouTube channel identities appear in connected account metadata | ✓ | Handles/IDs returned by connected accounts: Music/main @gatisjonak, Fun @gatisjonaksfun, Kid @gatisjonakskid, Mechanic @gatisjonaksmechanic. Video inventory API later returned 403/quota errors, so public upload counts were not verified. |
 | 27.12 | Fun episode assets stored | ✓ | [Full 2-minute MP4](https://drive.google.com/file/d/17Eieb2G57Ep4j5mV6QV8xod3kkK-8cSZ/view), [Short draft](https://drive.google.com/file/d/1KxVBZC0dlVc5n9DUR-diY68oobTX5ZFg/view). |
 | 27.12 | Kid video assets stored | ✓ | [The Missing Blue Enhanced](https://drive.google.com/file/d/1FJn6biKtGyvrCUEmmAJNydoliB27Wdlj/view) and [original version](https://drive.google.com/file/d/11eJr1xj-cCB2ryJEeW1ru7nSna9Rf2J9/view). |
 | 27.12 | Mechanic video assets stored | ✓ | [Why Engines Overheat 3D v2](https://drive.google.com/file/d/1uRcwg-8YMYRGFELJXwWbZhdqjs8KTdwT/view), [Cooling System Test](https://drive.google.com/file/d/1lscef4XleJFxsfR5gM7dRAljtj1eG9R7/view), [Hot Coolant Enhanced](https://drive.google.com/file/d/1wcLtivnsTmmjFeFw0IvJDwGLcZDeHPtR/view). |
@@ -101,3 +101,13 @@
 | Latest queue status | ✓ | Weekly report: Music 3, Fun 2, Kid 2, Mechanic 2; 9 total; zero items at QA/publish stage. No trend or competitor observations; auto-publishing OFF. |
 
 The initial failed CI run is retained as history; the later successful run is the current state.
+
+
+## 7. Drive asset inventory
+
+Structured inventory: data/drive_asset_inventory.json. It records file IDs, direct links, timestamps, sizes, limited technical metadata and next QA steps. Drive storage is not treated as publication or QA approval.
+
+
+## 7. Drive asset inventory
+
+Structured inventory: data/drive_asset_inventory.json. It records file IDs, direct links, timestamps, sizes, limited technical metadata and next QA steps. Drive storage is not treated as publication or QA approval.

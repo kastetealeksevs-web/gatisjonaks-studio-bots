@@ -219,3 +219,9 @@ NEXT ACTION
 5. Owner/Astro securely updates Cloudflare GITHUB_TOKEN and verifies Telegram /atskaite.
 6. Verify Ko-fi/PayPal purchase path and start targeted outreach; no income is recorded until a real payment is evidenced.
 7. Keep testing the 12 partial modules one by one.
+
+
+ASSET INVENTORY
+- Structured Drive inventory is saved at data/drive_asset_inventory.json. Use it as the source for exact asset names, file IDs, direct links, timestamps, sizes and next QA steps.
+- Kid/Mechanic files are stored drafts; owner reports no public videos on those channels. Fun EP01 stored 2-minute file is not assumed to be the same as the owner-reported published 3:20 YouTube version. Music masters for the 13 tracks are still missing from the Drive inventory.
+- Do not mark any asset QA-passed or ready-to-publish until visual, audio, factual and rights checks are complete.
