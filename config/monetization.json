@@ -21,10 +21,10 @@
     },
     {
       "id": "commission_offer_25",
-      "status": "owner_reported_live_unverified",
+      "status": "public_page_verified_checkout_unverified",
       "price_eur": 25,
       "offer_url": "https://ko-fi.com/c/eaac879ca9",
-      "notes": "Owner/Astro reports the Commission offer is published. This is separate from the direct one-time support page. Public offer, checkout and payout path are not independently verified. Do not record revenue until a real cleared payment is evidenced."
+      "notes": "Public Ko-fi Commission page fetched 2026-12-29. Page title: Cinematic AI animated video ad for your business; €25 goal; displayed progress 0% of €25 goal. Checkout interaction and PayPal payout are not verified; no cleared payment evidenced. Separate from direct one-time support page."
     },
     {
       "id": "platform_creator_programmes",
