@@ -555,3 +555,10 @@ Aktuālie pierādījumi:
 - [Live platform snapshot 29.12.2026](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/reports/platform_metrics_snapshot_2026-12-29.md)
 
 Biznesa gala mērķis joprojām IN_PROGRESS: verified income €0; viral reach not demonstrated; premium publishable video pipeline not complete; 24/7 publishing/recovery loop not verified.
+
+
+## 18. Public offer and link hub verification — 2026-12-29 06:19 UTC
+
+- Ko-fi Commission page fetched successfully; public title: “Cinematic AI animated video ad for your business”; €25 goal; visible progress 0% of €25 goal. This verifies the offer page is public, not a sale or payout. [Public offer](https://ko-fi.com/c/eaac879ca9).
+- Music link hub fetched successfully; title “Gatisjonak Music | Official Links”; page lists MOTIVATION and connected social channels. [Music link hub](https://gatisjonak-music-links-kastetealeksevs-1990.vercel.app).
+- No purchase, payment, account change or financial action was performed. Verified revenue remains €0.
