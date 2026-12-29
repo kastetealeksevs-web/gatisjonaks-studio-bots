@@ -24,6 +24,7 @@ class ViewsBotTests(unittest.TestCase):
         result = summarize_rows([
             {"video_title": "Good", "views": "10", "likes": "1", "comments": "0", "shares": "0"},
             {"video_title": "Bad", "views": "-2", "likes": "x", "comments": "0", "shares": "0"},
+            {"video_title": "Fraction", "views": "1.5", "likes": "0", "comments": "0", "shares": "0"},
         ])
         self.assertEqual(result["accepted_rows"], 1)
         self.assertEqual(result["views"], 10)
