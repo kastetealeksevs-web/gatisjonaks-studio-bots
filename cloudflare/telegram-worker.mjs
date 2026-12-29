@@ -145,7 +145,7 @@ export async function handleCommand(text, env) {
     return `GATISJONAKS STUDIO | BIZNESA ATSKAITE 📊\n\n${businessStatus.slice(0, 2500) || "Biznesa statusa fails nav pieejams."}\n\n${latestText}\n\nŠī ir nolasīšanas atskaite. Tā neveic GitHub workflow palaišanu un neko nepublicē.`;
   }
   if (command === "/boti") {
-    return "BOTU KOMANDA: 13 moduļi\n\n✅ Working (11): Studio Manager, Views, Growth, Trend, Content, Video, Voice, Publishing, Analytics, Monetization, Quality.\n🟡 Partial (2): Competitor (4 reference ID konfigurēti, bet YouTube RSS atgriež HTTP 503); Telegram Control (read-only /atskaite un /status darbojas, bet workflow palaišanai vajag Actions: write).\n🆕 AI Studio Agent: lasa statusu un ziņo par vajadzīgo īpašnieka darbību.";
+    return "BOTU KOMANDA: 13 moduļi\n\n✅ Working (11): Studio Manager, Views, Growth, Trend, Content, Video, Voice, Publishing, Analytics, Monetization, Quality.\n🟡 Partial (2): Competitor (YouTube RSS 503; bezmaksas ScriptHaul fallback gaida API key); Telegram Control (read-only /atskaite un /status darbojas, bet workflow palaišanai vajag Actions: write).\n🆕 AI Studio Agent: lasa statusu un ziņo par vajadzīgo īpašnieka darbību.";
   }
   if (command === "/kanali") return "Mūsu kanāli:\n• Gatisjonak Music\n• Gatisjonaks Fun\n• Gatisjonaks Kid\n• Gatisjonaks Mechanic";
   if (command === "/dziesma") {
