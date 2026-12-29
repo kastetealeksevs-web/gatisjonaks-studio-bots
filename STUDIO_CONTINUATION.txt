@@ -473,3 +473,8 @@ RENDER STATE RECONCILIATION — 2026-12-29 19:53 UTC
 - Confirmed old 24-sample run 52598322653 is `cancelled` after the runtime tuning commit; no artifact was produced.
 - Follow-up 16-sample run 52600355549 is `in_progress`. At last check it was installing free Blender/FFmpeg/eSpeak tools; render step had not started yet. Test run 52600355502 passed.
 - Do not claim a new Mechanic MP4 until artifact exists and each language file is inspected.
+
+
+OWNER REVIEW HANDOFF — 2026-12-29 19:54 UTC
+- Added section 7 to docs/OWNER_ACTIONS.md with direct links to the four private RISE ABOVE teaser drafts and a concise visual/audio review + account approval checklist. This is only required before public posting; cloud-side work continues without owner availability.
+- No public posts or full-song release were made.
