@@ -229,3 +229,18 @@ Main characters: Poga, a small cream-coloured rabbit with a teal scarf; Mākonī
 - [ ] Export three separate 9:16 MP4 files; inspect complete playback.
 - [ ] Adult review confirms suitability for ages 3–5.
 - [ ] Keep unpublished until the correct Kid account and publication approval are confirmed.
+
+
+## Visual direction
+Soft, premium 3D children's animation in a vertical 9:16 composition. Keep Poga and the pale-blue cloud visually identical across all three language exports. Gentle expressions, clear silhouettes, slow camera moves, no frightening weather, no flashing lights and no on-screen words.
+
+## Caption draft
+A little cloud has forgotten how to make gentle rain. With a friend nearby, it learns that small steps matter. ☁️🐰
+
+## Publication gate
+- Three language exports exist, each at least 3:00 and preferably 3:20–3:40.
+- Fluent speakers review pronunciation and meaning in LV, RU and EN.
+- Adult review confirms suitability for ages 3–5.
+- No subtitles, captions, logos or on-screen text are burned into the video.
+- Visual and audio QA is complete; exact Kid destination account is verified.
+- Keep unpublished until owner publication approval is recorded.
