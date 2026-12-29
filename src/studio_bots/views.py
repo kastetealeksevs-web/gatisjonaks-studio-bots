@@ -26,7 +26,7 @@ def summarize_rows(rows: Iterable[dict[str, str]]) -> dict:
             raw = (row.get(field) or "").strip()
             try:
                 value = Decimal(raw)
-                if not value.is_finite() or value < 0:
+                if not value.is_finite() or value < 0 or value != value.to_integral_value():
                     raise InvalidOperation
                 parsed[field] = int(value)
             except (InvalidOperation, ValueError):
