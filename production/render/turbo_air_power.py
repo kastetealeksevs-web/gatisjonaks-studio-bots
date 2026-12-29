@@ -7,7 +7,7 @@ bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=Fal
 s=bpy.context.scene
 s.render.engine="BLENDER_EEVEE"; s.eevee.taa_render_samples=24
 s.render.resolution_x=720; s.render.resolution_y=1280; s.render.resolution_percentage=100
-s.render.fps=24; s.frame_start=1; s.frame_end=144
+s.render.fps=24; s.frame_start=1; s.frame_end=max(48,min(240,int(os.environ.get("RENDER_FRAMES","192"))))
 s.render.image_settings.file_format="PNG"; s.render.image_settings.color_mode="RGBA"
 s.world.color=(0.006,0.012,0.024)
 s.view_settings.view_transform="AgX"
