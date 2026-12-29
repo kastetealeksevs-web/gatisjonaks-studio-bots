@@ -403,3 +403,9 @@ Current verified status:
 - Cloud Video Factory run 52463676916 remains in progress at install step; no final artifact verified.
 
 Next action: finish the free Kid/Mechanic audio-video production pipeline, then recover the 11 Music titles/master files. Preserve €0 budget. Never publish without explicit owner approval. Do not call scripts or tests finished videos, do not claim 24/7 autonomy, and do not count pending payments as income.
+
+
+RENDER RECOVERY — 2026-12-29 06:42 UTC
+- Cloud Video Factory install steps are now bounded (apt update 8m, apt install 12m); concurrency cancel-in-progress is enabled to replace stuck runs.
+- New render run #52466518993 is queued/pending; previous #52463676916 remained in_progress. No final video artifact yet.
+- Workflow code/test run #52466519007 is in_progress. Verify success and artifact before marking Mechanic video complete.
