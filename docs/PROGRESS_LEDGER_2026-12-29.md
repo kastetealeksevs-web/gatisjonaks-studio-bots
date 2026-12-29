@@ -263,3 +263,12 @@ Extended the existing Blender workflow to create a vertical 8-second 3D Mechanic
 - Telegram /turpinat workflow dispatch still requires GitHub token Actions:write. Do not claim automatic dispatch.
 - Cloud Video Factory run 52463676916 remained in_progress at tool-install step; no output artifact verified. Kid/Mechanic scripts are not finished videos.
 - No publishing, payment, paid service or paid API was performed during this review.
+
+
+## 2026-12-29 06:42 UTC — render workflow recovery
+
+- Cloud Video Factory workflow changed: apt update capped at 8 minutes, apt install capped at 12 minutes, and concurrency now cancels an older run when a newer render starts.
+- Commit: e4764831ce9e9dc21e49c286f63309b47247ac8d.
+- New render attempt: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52466518993 (queued/pending at check time).
+- Prior render 52463676916 remained in_progress at tool-install step; no video artifact has been verified.
+- Studio CI for workflow change: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52466519007 (in_progress at check time).
