@@ -111,9 +111,25 @@
           "visual_review": "PENDING",
           "unpublished": true,
           "publish_approved": false
+        },
+        {
+          "filename": "RISE_ABOVE_Prelaunch_Teaser_LV_v2_DRAFT_DO_NOT_PUBLISH.mp4",
+          "drive_url": "https://drive.google.com/file/d/1jdZZOIoYC1q_1tvp7c0kYa6ogFjHezwV/view",
+          "drive_file_id": "1jdZZOIoYC1q_1tvp7c0kYa6ogFjHezwV",
+          "state": "READY_FOR_QA",
+          "duration_seconds": 15,
+          "resolution": "720x1280",
+          "fps": 30,
+          "video_codec": "H.264",
+          "audio_codec": "AAC stereo",
+          "source_drive_file_id": "1blwb3qwwa9_bAfCk2-oWThVSe1B9idkk",
+          "technical_qa": "Full FFmpeg decode passed; no decode errors; mean audio -22.1 dB, peak -6.8 dB.",
+          "visual_review": "PENDING",
+          "unpublished": true,
+          "publish_approved": false
         }
       ],
-      "production_note": "A 15-second Latvian pre-release teaser draft exists in the Music Drive folder. Technical media QA passed; full visual/human playback review remains pending. Do not publish before owner approval or publish the full song before 2027-01-02 18:00 Ireland time."
+      "production_note": "Two separate 15-second Latvian pre-release teaser drafts exist in the Music Drive folder. Both use the genuine approved source MP4 and original audio; technical QA passed. Full visual/human playback review remains pending. Do not publish before owner approval or publish the full song before 2027-01-02 18:00 Ireland time."
     },
     {
       "id": "kid-bunny-counts-stars",
