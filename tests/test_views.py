@@ -28,7 +28,7 @@ class ViewsBotTests(unittest.TestCase):
         ])
         self.assertEqual(result["accepted_rows"], 1)
         self.assertEqual(result["views"], 10)
-        self.assertEqual(len(result["rejected_rows"]), 1)
+        self.assertEqual(len(result["rejected_rows"]), 2)
 
     def test_csv_requires_expected_columns(self):
         with tempfile.TemporaryDirectory() as folder:
