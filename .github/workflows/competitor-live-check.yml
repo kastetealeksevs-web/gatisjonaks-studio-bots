@@ -1,4 +1,4 @@
-name: Competitor Live Feed Check
+name: Competitor Live Feed Health Check
 
 on:
   push:
@@ -21,10 +21,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Fetch configured public benchmark channel feeds
+      - name: Collect configured public benchmark feed status; record external source errors
         env:
           PYTHONPATH: src
-        run: python -m studio_bots.competitor --live --output reports/competitor-live.json
+        run: python -m studio_bots.competitor --live --allow-source-errors --output reports/competitor-live.json
       - name: Upload public feed report
         uses: actions/upload-artifact@v4
         with:
