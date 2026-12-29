@@ -162,6 +162,40 @@
       "publish_approved": false,
       "production_brief": "production/mechanic/opel-coolant-level-lifehack.md",
       "production_note": "General safety guidance only; verify exact model/year and coolant specification against the owner's manual before production."
+    },
+    {
+      "id": "kid-cloudlet-3min-trilingual",
+      "channel": "Gatisjonaks Kid",
+      "series": "Mazais mākonis, kas pazaudēja lietu",
+      "title": "Mazais mākonis, kas pazaudēja lietu | 3 valodu epizode",
+      "language": "lv/ru/en",
+      "status": "script_ready",
+      "caption": "Maigs stāsts par draudzību, pacietību un maziem soļiem.",
+      "hashtags": [
+        "GatisjonaksKid",
+        "KidsCartoon",
+        "Trilingual"
+      ],
+      "asset_path": "",
+      "publish_approved": false,
+      "production_brief": "production/kid/mazais-makonis-3valodas-3min.md"
+    },
+    {
+      "id": "mechanic-coolant-3min-trilingual",
+      "channel": "Gatisjonaks Mechanic",
+      "series": "Praktiskā garāža",
+      "title": "Dzesēšanas šķidrums bez minēšanas | 3 valodu epizode",
+      "language": "lv/ru/en",
+      "status": "script_ready",
+      "caption": "Droša dzesēšanas šķidruma līmeņa pārbaude. Nekad neatver karstu sistēmu.",
+      "hashtags": [
+        "Opel",
+        "CarCare",
+        "GatisjonaksMechanic"
+      ],
+      "asset_path": "",
+      "publish_approved": false,
+      "production_brief": "production/mechanic/dzesesanas-skidrums-3valodas-3min.md"
     }
   ]
 }
