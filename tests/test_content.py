@@ -49,6 +49,15 @@ class ContentBotTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             generate_caption({"channel": "Other", "language": "en", "title": "Test"})
 
+    def test_rejects_unsupported_language_even_when_caption_is_supplied(self):
+        item = {
+            "id": "kid-3", "channel": "Gatisjonaks Kid", "title": "Stars",
+            "language": "de", "status": "script_ready", "caption": "Ready caption",
+            "hashtags": ["Kids"], "publish_approved": False,
+        }
+        with self.assertRaises(ValueError):
+            prepare_content_package(item)
+
     def test_rejects_published_item_without_evidence(self):
         item = {
             "id": "fun-1", "channel": "Gatisjonaks Fun", "title": "Episode",
