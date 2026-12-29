@@ -448,3 +448,16 @@ ADDITIONAL SESSION UPDATE — 2026-12-29 19:45 UTC
 - Both teaser drafts are in data/content_queue.json with publish_approved=false. Visual/human playback review pending.
 - Fresh Drive inventory search: no audio MIME files found, so no separate full RISE ABOVE master is available in Drive. No exact Kid V2 or Fun EP02 export by name. Older Kid Missing Blue videos and Fun EP01/Garage Meeting/Rajona Protocol assets exist but are not presumed to replace the current briefs.
 - No public publishing or full-song release occurred.
+
+
+SESSION UPDATE — 2026-12-29 19:50 UTC
+- Four unpublished 15-second RISE ABOVE teaser MP4s are now saved in the existing Music Drive folder: LV v1, LV v2, EN v1, RU v1. Each uses the actual approved 30-second teaser source and its original audio. Two LV variants have different hooks; EN/RU use localized date/time CTA. All exact release CTAs point to 2 Jan 2027, 18:00 Ireland time.
+- Links: LV1 https://drive.google.com/file/d/1x4ZawXCcPWek7xx557Bt-ZqL8Z8iTq25/view ; LV2 https://drive.google.com/file/d/1jdZZOIoYC1q_1tvp7c0kYa6ogFjHezwV/view ; EN https://drive.google.com/file/d/1muuRyapto4qWjnksiV3oyV1Bhir5HrQ6/view ; RU https://drive.google.com/file/d/1Hu1SBLio09wZiipJRz3491lyiRuHBmad/view.
+- All four pass full FFmpeg decode; H.264 720x1280 30fps, AAC stereo 48kHz, 15.00s. Audio mean/peak: LV1 -22.9/-6.2 dB; LV2 -22.1/-6.8 dB; EN -22.9/-6.2 dB; RU -22.9/-6.2 dB. No clipping or decode errors detected. Visual/human playback review still pending. All remain READY_FOR_QA and unpublished.
+- Drive search found no separate audio MIME master. Full song embargo remains until 2027-01-02 18:00 Ireland time. No public posts, account changes or permission changes were made.
+- Mechanic corrected cloud render run 52598322653 is still in_progress at handoff; no new artifact is claimed.
+
+NEXT
+1. Check 52598322653; verify the new LV/RU/EN captioned Mechanic outputs and artifact.
+2. Complete visual/human playback review for the four Music drafts; only after approval may they move to publish-ready.
+3. Continue Fun EP02 and Kid V2 proof production using approved existing assets only.
