@@ -6,6 +6,15 @@
 **Source material:** existing 30-second Instagram Reel “RISE ABOVE. The chorus is coming.” (published 2026-12-26) and the existing private 16-second YouTube Short. The full 4:19 YouTube music video remains private.  
 **Critical audio rule:** use only the real approved Rise Above recording. Do not write substitute lyrics, synthesize a replacement song, or publish a guessed lyric. Extract the strongest 8–15 second musical moment from the approved master/teaser once the source file is available.
 
+## OWNER RELEASE RULE — 2026-12-29 (supersedes any ambiguous wording below)
+
+- **The song itself must NOT be published before 2027-01-02 at 18:00 Ireland time.**
+- Until that exact time, the only Music publication activity authorised by this campaign is promotional Reels/Shorts/teasers about the upcoming RISE ABOVE release. Do not upload the full song, full music video, or a full-length audio post early.
+- RISE ABOVE is the priority Music growth campaign. Each pre-release Reel must build anticipation, identify the release as 2 January at 18:00 Ireland time, and encourage viewers to follow Gatisjonak Music.
+- On 2 January, any “out now / listen now” CTA and link may be used **only after 18:00 Ireland time** and only after the actual release destination is verified. Before 18:00, use “today at 18:00” wording.
+- No other song is to be published without a separate owner decision.
+- Creating a Reel draft is not permission to publish it. Final export, playback/audio QA, rights check and required owner publishing approval remain mandatory.
+
 ## Creative direction
 A cinematic, emotionally uplifting daily music campaign using the approved original Rise Above recording and a consistent premium visual identity.
 
@@ -31,7 +40,8 @@ One distinct vertical Short per day. Keep the song recognisable, but change the 
 | 30 Dec | “Ne katra uzvara sākas ar aplausiem.” | Alternate dark/bright frames; keep the musical payoff on the brightest frame. | “RISE ABOVE • 2 JAN” |
 | 31 Dec | “Atstāj to, kas tevi vilka lejā.” | New-year transition: old frame falls away, new light opens; no fake countdown claims. | “Jauns gads. Jauns augstums.” |
 | 1 Jan | “Šogad nepadodies sev.” | Strongest chorus snippet, minimal text, one clean visual reveal. | “Rīt • 18:00 • RISE ABOVE” |
-| 2 Jan | “ŠODIEN. 18:00. RISE ABOVE.” | Release-day cut; show full title and real release time. | “Klausies pilno dziesmu Gatisjonak Music.” |
+| 2 Jan (before 18:00) | “ŠODIEN. 18:00. RISE ABOVE.” | Release-day teaser only; show the title and exact release time. | “Šodien plkst. 18:00. Seko Gatisjonak Music.” |
+| 2 Jan (after 18:00) | “RISE ABOVE ir klāt.” | Optional post-release Reel only after the release destination is verified. | “Klausies pilno dziesmu” + verified official link. |
 
 ## Production rules
 
@@ -50,7 +60,7 @@ One distinct vertical Short per day. Keep the song recognisable, but change the 
 3. “Neapstājies tikai tāpēc, ka vēl nav aplausu. RISE ABOVE.”
 4. “Jauns gads. Tā pati uguns. RISE ABOVE.”
 5. “Rīt plkst. 18:00 pēc Īrijas laika. RISE ABOVE.”
-6. “RISE ABOVE ir klāt. Pilnā dziesma tagad Gatisjonak Music.”
+6. “RISE ABOVE ir klāt. Pilnā dziesma tagad Gatisjonak Music.” (use only after 2 Jan, 18:00 Ireland time, once the release is verified)
 
 ## Current blockers
 
