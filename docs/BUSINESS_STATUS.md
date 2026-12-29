@@ -661,3 +661,9 @@ https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BU
 - The earlier 24-sample render run 52598322653 is now confirmed `cancelled` after the 16-sample runtime-tuning commit. No artifact was produced from that run.
 - The 16-sample follow-up run 52600355549 is now `in_progress`; at the latest check it was installing the free render/voice tools, with the Blender render step still pending. Test run 52600355502 passed.
 - The 16-sample change preserves 192 frames, 720×1280 output and the same 3D scene, while reducing the render sample count to protect the free runner's timeout. Await the actual artifact before declaring the captioned Mechanic render complete.
+
+
+## 20. 2026-12-29 19:54 UTC — owner review handoff prepared
+
+- Added `docs/OWNER_ACTIONS.md` section 7 with direct links to the four private RISE ABOVE teaser drafts and the exact human playback/visual approval checklist. This is a publishing gate only; cloud production continues without the owner's phone.
+- No public post was made. Full song remains embargoed until 2027-01-02 18:00 Ireland time.
