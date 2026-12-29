@@ -6,7 +6,7 @@ import re
 from datetime import date, datetime
 from pathlib import Path
 from urllib.error import URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
@@ -15,6 +15,30 @@ SIGNALS = ROOT / "data" / "market_signals.json"
 ATOM = "{http://www.w3.org/2005/Atom}"
 YT = "{http://www.youtube.com/xml/schemas/2015}"
 CHANNEL_ID = re.compile(r"^UC[A-Za-z0-9_-]{22}$")
+HANDLE = re.compile(r"^@?[A-Za-z0-9._-]{3,30}$")
+
+
+def resolve_youtube_channel_id(handle: str, timeout: int = 20) -> str:
+    value = str(handle or "").strip()
+    if not HANDLE.fullmatch(value):
+        raise ValueError("a valid public YouTube handle is required")
+    normalized = value if value.startswith("@") else "@" + value
+    request = Request(
+        "https://www.youtube.com/" + normalized,
+        headers={"User-Agent": "Mozilla/5.0 (compatible; GatisjonaksStudioBot/1.0)"},
+    )
+    with urlopen(request, timeout=timeout) as response:
+        html = response.read().decode("utf-8", "replace")
+    patterns = (
+        r'"channelId"\s*:\s*"(UC[A-Za-z0-9_-]{22})"',
+        r'itemprop=["\\']channelId["\\']\s+content=["\\'](UC[A-Za-z0-9_-]{22})["\\']',
+        r'"externalId"\s*:\s*"(UC[A-Za-z0-9_-]{22})"',
+    )
+    for pattern in patterns:
+        match = re.search(pattern, html)
+        if match:
+            return match.group(1)
+    raise ValueError("YouTube channel page did not expose a canonical channel ID")
 
 
 def audit_competitor_observations(rows: list[dict], today: date | None = None) -> dict:
@@ -32,7 +56,6 @@ def audit_competitor_observations(rows: list[dict], today: date | None = None) -
         except ValueError:
             observed_date = None
             errors.append("observed_at must be YYYY-MM-DD")
-        from urllib.parse import urlparse
         parsed = urlparse(source_url)
         if parsed.scheme != "https" or not parsed.netloc:
             errors.append("source_url must be a public HTTPS URL")
@@ -44,7 +67,7 @@ def audit_competitor_observations(rows: list[dict], today: date | None = None) -
             rejected.append({"row": index, "reasons": errors})
             continue
         age = (today - observed_date).days
-        accepted.append({
+        item = {
             "name": name,
             "platform": platform,
             "observation": observation,
@@ -52,22 +75,37 @@ def audit_competitor_observations(rows: list[dict], today: date | None = None) -
             "observed_at": observed_date.isoformat(),
             "age_days": age,
             "freshness": "recent" if age <= 30 else "stale",
-        })
+        }
+        studio_channel = str(row.get("studio_channel", "")).strip()
+        if studio_channel:
+            item["studio_channel"] = studio_channel
+        accepted.append(item)
     return {
         "accepted_count": len(accepted),
         "rejected": rejected,
         "observations": accepted,
-        "source_note": "Public competitor uploads are sourced from YouTube channel RSS; views, ranking and audience performance are not inferred.",
+        "source_note": "Public benchmark-channel uploads are sourced from YouTube RSS; views, ranking and audience performance are not inferred.",
     }
 
 
-def fetch_youtube_uploads(sources: list[dict], timeout: int = 15) -> tuple[list[dict], list[dict]]:
+def fetch_youtube_uploads(sources: list[dict], timeout: int = 20) -> tuple[list[dict], list[dict]]:
     rows, errors = [], []
     for source in sources:
         name = str(source.get("name", "")).strip()
         channel_id = str(source.get("channel_id", "")).strip()
-        if not name or not CHANNEL_ID.fullmatch(channel_id):
-            errors.append({"name": name or "unnamed", "reason": "a name and valid 24-character YouTube channel ID are required"})
+        handle = str(source.get("handle", "")).strip()
+        studio_channel = str(source.get("studio_channel", "")).strip()
+        if not name:
+            errors.append({"name": "unnamed", "reason": "a display name is required"})
+            continue
+        if not channel_id and handle:
+            try:
+                channel_id = resolve_youtube_channel_id(handle, timeout=timeout)
+            except (OSError, URLError, TimeoutError, ValueError) as exc:
+                errors.append({"name": name, "reason": "could not resolve channel handle: " + str(exc)[:200]})
+                continue
+        if not CHANNEL_ID.fullmatch(channel_id):
+            errors.append({"name": name, "reason": "a valid 24-character YouTube channel ID or resolvable handle is required"})
             continue
         url = "https://www.youtube.com/feeds/videos.xml?" + urlencode({"channel_id": channel_id})
         request = Request(url, headers={"User-Agent": "GatisjonaksStudioBot/1.0"})
@@ -87,19 +125,22 @@ def fetch_youtube_uploads(sources: list[dict], timeout: int = 15) -> tuple[list[
                 observed = datetime.fromisoformat(published.replace("Z", "+00:00")).date().isoformat()
             except ValueError:
                 continue
-            rows.append({
+            row = {
                 "name": name,
                 "platform": "YouTube",
                 "observation": "New public video: " + title,
                 "source_url": "https://www.youtube.com/watch?" + urlencode({"v": video_id}),
                 "observed_at": observed,
-            })
+            }
+            if studio_channel:
+                row["studio_channel"] = studio_channel
+            rows.append(row)
     return rows, errors
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Audit public competitor observations or monitor YouTube channel RSS feeds")
-    parser.add_argument("--live", action="store_true", help="Fetch public uploads for configured YouTube competitor channel IDs")
+    parser = argparse.ArgumentParser(description="Monitor public benchmark YouTube channels or audit supplied observations")
+    parser.add_argument("--live", action="store_true", help="Fetch uploads for configured public YouTube handles or channel IDs")
     parser.add_argument("--input", help="Optional JSON file containing a competitors array")
     parser.add_argument("--output", help="Optional JSON report path")
     args = parser.parse_args()
