@@ -10,9 +10,11 @@ ESPEAK_VOICES = {"lv": "lv", "ru": "ru", "en": "en-us"}
 
 
 def validate_wav(path: Path) -> dict:
-    if not path.is_file() or path.stat().st_size == 0:
-        return {"passed": False, "errors": ["WAV file is missing or empty."]}
     try:
+        if not isinstance(path, Path):
+            path = Path(path)
+        if not path.is_file() or path.stat().st_size == 0:
+            return {"passed": False, "errors": ["WAV file is missing or empty."]}
         with wave.open(str(path), "rb") as audio:
             channels = audio.getnchannels()
             sample_rate = audio.getframerate()
@@ -41,30 +43,41 @@ def synthesize(text: str, model: str, output: str, timeout: int = 300) -> int:
     if not python:
         print("python3 not found")
         return 2
-    model_path = Path(model).expanduser()
-    if not model_path.is_file() or model_path.stat().st_size == 0:
-        print(f"Piper voice model not found or empty: {model_path}")
-        return 2
-    config_path = Path(str(model_path) + ".json")
-    if not config_path.is_file() or config_path.stat().st_size == 0:
-        print(f"Piper voice config not found or empty: {config_path}")
+    try:
+        model_path = Path(model).expanduser()
+        if not model_path.is_file() or model_path.stat().st_size == 0:
+            print(f"Piper voice model not found or empty: {model_path}")
+            return 2
+        config_path = Path(str(model_path) + ".json")
+        if not config_path.is_file() or config_path.stat().st_size == 0:
+            print(f"Piper voice config not found or empty: {config_path}")
+            return 2
+    except (OSError, TypeError, ValueError) as exc:
+        print("Could not inspect Piper model files: " + str(exc)[:200])
         return 2
     out = Path(output).expanduser()
     if out.suffix.lower() != ".wav":
         print("Voice output must use the .wav extension")
         return 2
-    out.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        out.parent.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        print("Could not create voice output folder: " + str(exc)[:200])
+        return 2
     cmd = [python, "-m", "piper", "-m", str(model_path), "-f", str(out), "--", text]
     try:
         result = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=timeout)
     except (OSError, subprocess.TimeoutExpired) as exc:
+        out.unlink(missing_ok=True)
         print("Piper execution failed: " + str(exc)[:200])
         return 1
     if result.returncode:
+        out.unlink(missing_ok=True)
         print("Piper failed: " + (result.stderr or "unknown runtime error")[-500:])
         return result.returncode
     report = validate_wav(out)
     if not report["passed"]:
+        out.unlink(missing_ok=True)
         print("; ".join(report["errors"]))
         return 1
     print(f"Voice created: {out} ({report['duration_seconds']} seconds, {report['sample_rate']} Hz)")
@@ -104,13 +117,16 @@ def synthesize_espeak(text: str, language: str, output: str, timeout: int = 120)
             capture_output=True, text=True, check=False, timeout=timeout,
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
+        out.unlink(missing_ok=True)
         print("eSpeak NG execution failed: " + str(exc)[:200])
         return 1
     if result.returncode:
+        out.unlink(missing_ok=True)
         print("eSpeak NG failed: " + (result.stderr or "unknown runtime error")[-500:])
         return result.returncode
     report = validate_wav(out)
     if not report["passed"]:
+        out.unlink(missing_ok=True)
         print("; ".join(report["errors"]))
         return 1
     print(f"Voice created: {out} ({language}, {report['duration_seconds']} seconds)")
@@ -118,7 +134,12 @@ def synthesize_espeak(text: str, language: str, output: str, timeout: int = 120)
 
 
 def synthesize_multilingual(texts: dict[str, str], output_dir: str) -> dict:
-    root = Path(output_dir).expanduser()
+    if not isinstance(texts, dict):
+        return {"passed": False, "languages": {}, "engine": "eSpeak NG", "error": "texts must be a language-to-text object"}
+    try:
+        root = Path(output_dir).expanduser()
+    except (TypeError, ValueError) as exc:
+        return {"passed": False, "languages": {}, "engine": "eSpeak NG", "error": "invalid output directory: " + str(exc)[:160]}
     results = {}
     for language in ("lv", "ru", "en"):
         if not str(texts.get(language, "")).strip():
