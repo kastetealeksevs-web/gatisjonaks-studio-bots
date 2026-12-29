@@ -54,6 +54,34 @@ test("/turpinat reports the missing Actions permission and provides the exact wo
   assert.equal(calls.length, 0);
 });
 
+
+test("/dziesma creates and stores a local multilingual campaign without GitHub dispatch", async () => {
+  const calls = [];
+  globalThis.fetch = async (...args) => { calls.push(args); throw new Error("GitHub must not be called"); };
+  let savedKey = "";
+  let savedValue = "";
+  let savedOptions = null;
+  const reply = await handleCommand("/dziesma RISE ABOVE | Rise above the noise", {
+    STUDIO_STATE: {
+      async put(key, value, options) {
+        savedKey = key;
+        savedValue = value;
+        savedOptions = options;
+      },
+    },
+  });
+  const campaign = JSON.parse(savedValue);
+  assert.match(savedKey, /^music-campaign:/);
+  assert.equal(campaign.song_title, "RISE ABOVE");
+  assert.equal(campaign.hook_line, "Rise above the noise");
+  assert.equal(campaign.status, "draft");
+  assert.equal(campaign.publication_action, "not_performed");
+  assert.deepEqual(Object.keys(campaign.captions).sort(), ["en", "lv", "ru"]);
+  assert.equal(savedOptions.expirationTtl, 2592000);
+  assert.match(reply, /Nekas nav publicēts/);
+  assert.equal(calls.length, 0);
+});
+
 test("/boti reports the current 11 working and 2 partial modules", async () => {
   const reply = await handleCommand("/boti", {});
   assert.match(reply, /Working \(11\)/);
