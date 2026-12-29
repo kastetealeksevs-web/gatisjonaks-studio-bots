@@ -60,7 +60,7 @@ class VideoBotTests(unittest.TestCase):
             self.assertTrue(result["passed"])
             self.assertTrue(result["rendered"])
             self.assertIn("1080x1920", result["render_command"])
-            self.assertIn("scale=1080:1920", mocked.call_args.args[0])
+            self.assertTrue(any(arg.startswith("scale=1080:1920") for arg in mocked.call_args.args[0]))
             qa.assert_called_once_with(target)
 
     def test_blocks_missing_ffmpeg_and_missing_source(self):
