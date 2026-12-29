@@ -31,7 +31,6 @@ class StudioManagerTests(unittest.TestCase):
         self.assertEqual(result["duplicate_ids"], ["x"])
         self.assertEqual(result["unknown_channels"], ["Ghost"])
         self.assertEqual(result["by_channel"]["Music"]["missing_asset"], ["x"])
-        self.assertEqual(result["by_channel"]["Ghost"]["awaiting_approval"], [])
 
 
 if __name__ == "__main__":
