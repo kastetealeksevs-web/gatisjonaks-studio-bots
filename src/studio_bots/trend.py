@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from datetime import date
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -20,6 +21,9 @@ def audit_trend_observations(rows: list[dict], today: date | None = None) -> dic
     accepted = []
     rejected = []
     for index, row in enumerate(rows, start=1):
+        if not isinstance(row, dict):
+            rejected.append({"row": index, "reasons": ["observation must be an object"]})
+            continue
         topic = str(row.get("topic", "")).strip()
         platform = str(row.get("platform", "")).strip()
         observation = str(row.get("observation", "")).strip()
@@ -27,6 +31,8 @@ def audit_trend_observations(rows: list[dict], today: date | None = None) -> dic
         observed_at = str(row.get("observed_at", "")).strip()
         reason = []
         try:
+            if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", observed_at):
+                raise ValueError
             observed_date = date.fromisoformat(observed_at)
         except ValueError:
             observed_date = None
@@ -60,9 +66,13 @@ def audit_trend_observations(rows: list[dict], today: date | None = None) -> dic
 
 
 def fetch_google_trends(geo: str = "IE", timeout: int = 15) -> list[dict]:
+    if not isinstance(geo, str):
+        raise ValueError("geo must be a two-letter ASCII country code, for example IE or LV")
     geo = geo.strip().upper()
-    if len(geo) != 2 or not geo.isalpha():
+    if not re.fullmatch(r"[A-Z]{2}", geo):
         raise ValueError("geo must be a two-letter country code, for example IE or LV")
+    if not isinstance(timeout, (int, float)) or timeout <= 0:
+        raise ValueError("timeout must be a positive number of seconds")
     request = Request(
         f"{GOOGLE_TRENDS_RSS}?geo={geo}",
         headers={"User-Agent": "GatisjonaksStudioBot/1.0 (+https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots)"},
