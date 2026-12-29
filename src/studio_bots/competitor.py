@@ -144,8 +144,6 @@ def fetch_scripthaul_uploads(
             if studio_channel:
                 row["studio_channel"] = studio_channel
             rows.append(row)
-        if len(rows) == before_count:
-            errors.append({"name": name, "reason": "yt-dlp entries contained no usable video IDs and titles"})
     return rows, errors
 
 
@@ -222,6 +220,8 @@ def fetch_ytdlp_uploads(sources: list[dict], timeout: int = 20, today: date | No
             if studio_channel:
                 row["studio_channel"] = studio_channel
             rows.append(row)
+        if len(rows) == before_count:
+            errors.append({"name": name, "reason": "yt-dlp entries contained no usable video IDs and titles"})
     return rows, errors
 
 
