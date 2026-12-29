@@ -13,6 +13,7 @@ from studio_bots.competitor import (
     audit_competitor_observations,
     fetch_scripthaul_uploads,
     fetch_youtube_uploads,
+    fetch_ytdlp_uploads,
     resolve_youtube_channel_id,
 )
 
@@ -103,6 +104,48 @@ class CompetitorBotTests(unittest.TestCase):
         self.assertEqual(rows, [])
         self.assertEqual(len(errors), 1)
         mocked.assert_not_called()
+
+
+    def test_uses_free_ytdlp_fallback_when_public_rss_is_unavailable(self):
+        channel_id = "UC" + "d" * 22
+        output = json.dumps({
+            "entries": [{
+                "id": "video789",
+                "title": "Latest free upload",
+                "upload_date": "20261229",
+            }],
+        })
+        completed = __import__("subprocess").CompletedProcess(
+            args=["python", "-m", "yt_dlp"], returncode=0, stdout=output, stderr="",
+        )
+        with patch("studio_bots.competitor.urlopen", side_effect=OSError("HTTP 503")), \
+             patch("studio_bots.competitor.subprocess.run", return_value=completed) as mocked:
+            rows, errors = fetch_youtube_uploads([{
+                "name": "Example Studio", "channel_id": channel_id,
+                "studio_channel": "Gatisjonaks Fun",
+            }])
+        self.assertEqual(errors, [])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["source_url"], "https://www.youtube.com/watch?v=video789")
+        self.assertEqual(rows[0]["observed_at"], "2026-12-29")
+        self.assertEqual(rows[0]["studio_channel"], "Gatisjonaks Fun")
+        self.assertIn("-m", mocked.call_args.args[0])
+        self.assertIn("yt_dlp", mocked.call_args.args[0])
+
+    def test_rejects_malformed_competitor_rows_and_non_iso_dates(self):
+        result = audit_competitor_observations([
+            None,
+            {
+                "name": "Example", "platform": "YouTube",
+                "observation": "Invalid compact date",
+                "source_url": "https://example.com/channel",
+                "observed_at": "20261229",
+            },
+        ], today=date(2026, 12, 29))
+        self.assertEqual(result["accepted_count"], 0)
+        self.assertEqual(len(result["rejected"]), 2)
+        self.assertIn("observation must be an object", result["rejected"][0]["reasons"])
+        self.assertIn("observed_at must be YYYY-MM-DD", result["rejected"][1]["reasons"])
 
 
 if __name__ == "__main__":
