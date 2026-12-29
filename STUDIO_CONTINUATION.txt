@@ -247,3 +247,10 @@ NEXT ACTION
 2. Continue source recovery for the 12 missing song titles and masters from the correct Music channel or owner archive. Do not guess.
 3. Produce the two long-form video versions with free generation/rendering tools; first complete narration and audio, then animation and QA.
 4. Next bot module after Manager verification: Views. Implement deterministic CSV analytics import and validation, with tests. Do not claim live platform ingestion until an authorized connector is verified.
+
+
+SESSION ADDENDUM — Views bot module
+- Implemented `src/studio_bots/views.py` with CSV schema validation, strict non-negative integer metrics, invalid-row reporting and engagement calculation.
+- Added `tests/test_views.py`; test cases cover valid aggregation, invalid/fractional counts and missing columns.
+- Registered Views as working provisionally. Awaiting CI result. It does not claim live platform API ingestion.
+NEXT ACTION: inspect latest Actions run. Fix any test failure before registering either new module as verified working. Then move to Growth module.
