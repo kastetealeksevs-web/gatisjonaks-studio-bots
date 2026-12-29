@@ -245,3 +245,7 @@ The business goal is not complete. Public posts exist on TikTok and Instagram, b
 - Ko-fi Commission page publicly reachable; offer title “Cinematic AI animated video ad for your business”, €25 goal, visible 0% progress. Page existence verified; checkout/payout not tested; no revenue.
 - Music link hub publicly reachable and lists MOTIVATION and social links.
 - Evidence URLs: https://ko-fi.com/c/eaac879ca9 ; https://gatisjonak-music-links-kastetealeksevs-1990.vercel.app
+
+
+### Mechanic 3D render pipeline — 2026-12-29 06:22 UTC
+Extended the existing Blender workflow to create a vertical 8-second 3D Mechanic short and separate eSpeak NG LV/RU/EN narrated MP4s, with ffprobe QA. Code/test CI #? [run 52463676864](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52463676864) passed. First render attempt #? [run 52463629536](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52463629536) failed because the old workflow passed literal \144 as frame count; fixed workflow now runs in [run 52463676916](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52463676916). Do not mark the media done until artifact and playback are checked. Prototype only, not a finished premium episode.
