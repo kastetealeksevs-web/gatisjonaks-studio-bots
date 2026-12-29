@@ -31,7 +31,7 @@ def resolve_youtube_channel_id(handle: str, timeout: int = 20) -> str:
         html = response.read().decode("utf-8", "replace")
     patterns = (
         r'"channelId"\s*:\s*"(UC[A-Za-z0-9_-]{22})"',
-        r'itemprop=["\\']channelId["\\']\s+content=["\\'](UC[A-Za-z0-9_-]{22})["\\']',
+        r"itemprop=['\"]channelId['\"]\s+content=['\"](UC[A-Za-z0-9_-]{22})['\"]",
         r'"externalId"\s*:\s*"(UC[A-Za-z0-9_-]{22})"',
     )
     for pattern in patterns:
