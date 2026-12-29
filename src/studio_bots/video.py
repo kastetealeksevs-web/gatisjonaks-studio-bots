@@ -74,9 +74,9 @@ def validate_file(path: Path) -> dict:
     ffprobe = shutil.which("ffprobe")
     if not ffprobe:
         return {"passed": False, "errors": ["ffprobe is not installed; no media validation performed."]}
-    if not path.is_file() or path.stat().st_size == 0:
-        return {"passed": False, "errors": ["File is missing or empty."]}
     try:
+        if not path.is_file() or path.stat().st_size == 0:
+            return {"passed": False, "errors": ["File is missing or empty."]}
         result = subprocess.run(
             [ffprobe, "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)],
             capture_output=True, text=True, check=False, timeout=60,
@@ -92,13 +92,19 @@ def render_vertical_video(input_path: Path, output_path: Path) -> dict:
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
         return {"passed": False, "rendered": False, "errors": ["ffmpeg is not installed."]}
-    if not input_path.is_file() or input_path.stat().st_size == 0:
-        return {"passed": False, "rendered": False, "errors": ["Input video is missing or empty."]}
+    try:
+        if not input_path.is_file() or input_path.stat().st_size == 0:
+            return {"passed": False, "rendered": False, "errors": ["Input video is missing or empty."]}
+    except OSError as exc:
+        return {"passed": False, "rendered": False, "errors": ["Could not inspect input video: " + str(exc)[:200]]}
     if input_path.resolve() == output_path.resolve():
         return {"passed": False, "rendered": False, "errors": ["Input and output paths must be different."]}
     if output_path.suffix.lower() != ".mp4":
         return {"passed": False, "rendered": False, "errors": ["Output must use the .mp4 extension."]}
-    output_path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        return {"passed": False, "rendered": False, "errors": ["Could not create output folder: " + str(exc)[:200]]}
     command = [
         ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", str(input_path),
         "-map", "0:v:0", "-map", "0:a:0?",
@@ -109,11 +115,22 @@ def render_vertical_video(input_path: Path, output_path: Path) -> dict:
     try:
         result = subprocess.run(command, capture_output=True, text=True, check=False, timeout=600)
     except (OSError, subprocess.TimeoutExpired) as exc:
+        try:
+            output_path.unlink(missing_ok=True)
+        except OSError:
+            pass
         return {"passed": False, "rendered": False, "errors": ["ffmpeg failed: " + str(exc)[:200]]}
     if result.returncode:
+        try:
+            output_path.unlink(missing_ok=True)
+        except OSError:
+            pass
         return {"passed": False, "rendered": False, "errors": [(result.stderr or "ffmpeg returned a non-zero exit code")[-1000:]]}
-    if not output_path.is_file() or output_path.stat().st_size == 0:
-        return {"passed": False, "rendered": False, "errors": ["ffmpeg returned success but no output file was created."]}
+    try:
+        if not output_path.is_file() or output_path.stat().st_size == 0:
+            return {"passed": False, "rendered": False, "errors": ["ffmpeg returned success but no output file was created."]}
+    except OSError as exc:
+        return {"passed": False, "rendered": False, "errors": ["Could not inspect rendered output: " + str(exc)[:200]]}
     qa = validate_file(output_path)
     return {
         **qa,
