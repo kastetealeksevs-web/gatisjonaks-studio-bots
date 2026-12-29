@@ -30,6 +30,5 @@
       "channel_id": "UCes1EvRjcKU4sY_UEavndBw"
     }
   ],
-  "experiments": [],
-  "competitor_note": "Starter public reference channels for benchmarking, not owner-confirmed direct competitors. Channel IDs verified from public channel records. Direct YouTube RSS currently returns HTTP 503 from the hosted runner; source errors are recorded and the module remains partial until a reachable feed source is available."
+  "experiments": []
 }
