@@ -384,3 +384,22 @@ MECHANIC 3D MEDIA PIPELINE — 2026-12-29 06:22 UTC
 - First render attempt failed due old workflow literal \144 frame input: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52463629536
 - Corrected media run currently in progress: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52463676916
 - Not done until artifact exists and playback/visual/audio QA passes. This is an 8-second prototype, not a final 3+ minute premium video.
+
+
+CONTINUATION — 2026-12-29 06:40 UTC
+Full business review: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BUSINESS_REVIEW_2026-12-26_TO_29.md
+
+Current verified status:
+- 13/13 bot modules working within documented/tested scope; Studio CI #52465851224 passed 95 tests.
+- Competitor live feed #52465257372: 20 accepted observations, 4 configured sources, 0 source errors.
+- Telegram Worker version 18 deployed 100% at 06:40:07 UTC; deployment 7ffdc5f8-201e-4f16-b3a6-dfda245be111. AI, KV and four secret bindings preserved.
+- Telegram workflow dispatch still blocked by missing GitHub token Actions:write.
+- Instagram @gatisonaks: 237 followers; 492 views and 15 interactions for 26–29 Dec.
+- TikTok @gatisonaks: 41 followers; four public videos, 573 summed video views, 4 likes, 3 shares. Display name “Kārumniece💣” requires owner identity confirmation.
+- Four YouTube channel identities documented; live YouTube API quota exhausted. Kid last verified 0 subscribers, 1 video, 0 views.
+- Revenue €0. Ko-fi Commission page exists, checkout/payout not verified.
+- Music: 2/13 titles known (RISE ABOVE, MOTIVATION); 11 titles and original masters missing.
+- Kid and Mechanic trilingual 3+ minute scripts ready; final audio/video and human QA not done.
+- Cloud Video Factory run 52463676916 remains in progress at install step; no final artifact verified.
+
+Next action: finish the free Kid/Mechanic audio-video production pipeline, then recover the 11 Music titles/master files. Preserve €0 budget. Never publish without explicit owner approval. Do not call scripts or tests finished videos, do not claim 24/7 autonomy, and do not count pending payments as income.
