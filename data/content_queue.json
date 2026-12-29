@@ -94,7 +94,26 @@
       ],
       "asset_path": "",
       "publish_approved": false,
-      "production_brief": "production/music/rise-above-daily-shorts.md"
+      "production_brief": "production/music/rise-above-daily-shorts.md",
+      "draft_assets": [
+        {
+          "filename": "RISE_ABOVE_Prelaunch_Teaser_LV_v1_DRAFT_DO_NOT_PUBLISH.mp4",
+          "drive_url": "https://drive.google.com/file/d/1x4ZawXCcPWek7xx557Bt-ZqL8Z8iTq25/view",
+          "drive_file_id": "1x4ZawXCcPWek7xx557Bt-ZqL8Z8iTq25",
+          "state": "READY_FOR_QA",
+          "duration_seconds": 15,
+          "resolution": "720x1280",
+          "fps": 30,
+          "video_codec": "H.264",
+          "audio_codec": "AAC stereo",
+          "source_drive_file_id": "1blwb3qwwa9_bAfCk2-oWThVSe1B9idkk",
+          "technical_qa": "Full FFmpeg decode passed; no decode errors; mean audio -22.9 dB, peak -6.2 dB.",
+          "visual_review": "PENDING",
+          "unpublished": true,
+          "publish_approved": false
+        }
+      ],
+      "production_note": "A 15-second Latvian pre-release teaser draft exists in the Music Drive folder. Technical media QA passed; full visual/human playback review remains pending. Do not publish before owner approval or publish the full song before 2027-01-02 18:00 Ireland time."
     },
     {
       "id": "kid-bunny-counts-stars",
