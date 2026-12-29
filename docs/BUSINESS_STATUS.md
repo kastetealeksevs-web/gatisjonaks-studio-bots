@@ -531,3 +531,16 @@ Telegram Worker Node tests #6 passed: https://github.com/kastetealeksevs-web/gat
 Latest Cloudflare Worker deployment: eeaab7f6e0604f22a466550654ee84f2. Health endpoint verified online. AI, KV and all four secret bindings remain present.
 
 Current registry remains 11 working / 2 partial. Competitor has a zero-credit ScriptHaul fallback in code and tests, but the free SCRIPTHAUL_API_KEY must be added to GitHub Actions secrets before the live source can be validated. Telegram Control read-only commands work; /turpinat workflow dispatch still needs Actions: write on the Cloudflare GITHUB_TOKEN.
+
+## 16. Live channel and business reality — 2026-12-29 06:15 UTC
+
+The latest read-only connected-account check supersedes older platform snapshots:
+- TikTok @gatisonaks: 41 followers, 4 public videos, 565 combined views across those four videos (41 + 47 + 195 + 282), 4 likes, 3 shares, 0 comments. [Video 1](https://www.tiktok.com/@gatisonaks/video/7724549455214611734) · [Video 2](https://www.tiktok.com/@gatisonaks/video/7724528190265249046) · [Fun EP01](https://www.tiktok.com/@gatisonaks/video/7724008255130832150) · [RISE ABOVE sound prompt](https://www.tiktok.com/@gatisonaks/video/7723741042670865666).
+- Instagram @gatisonaks: 237 followers, 18 media items. For 26–29 Dec: 492 views, 15 interactions (9 likes, 2 comments, 0 shares, 4 saves); daily reach values 103, 201 and 19, summing to 323 daily reach events, not unique period reach. [Latest Reel](https://www.instagram.com/reel/DhhBZDavD06/).
+- Four connected YouTube identities verified: [Music/main](https://www.youtube.com/@gatisjonak), [Fun](https://www.youtube.com/@gatisjonaksfun), [Kid](https://www.youtube.com/@gatisjonakskid), [Mechanic](https://www.youtube.com/@gatisjonaksmechanic). The Kid channel API returned 0 subscribers, 1 video and 0 views at capture time. Other YouTube statistics/list calls returned 403 quota/access errors, so their upload counts are unverified.
+- Music Drive folder contains 3 items (launch doc, RISE ABOVE Reel v1, Still Standing ZIP); full Drive audio-MIME search returned zero original audio files.
+- data/revenue.csv remains header-only: verified income €0. The reported Ko-fi Commission offer has not had checkout/payout independently verified.
+
+Latest code evidence: [Studio Bot Tests #253](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462604057) passed **79 tests**, including real FFmpeg render and real eSpeak LV/RU/EN WAV checks, team command, production readiness and artifact upload. [Telegram Worker Tests #6](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462597760) passed. Current registry: **11 working within their documented/tested scope, 2 partial** (Telegram Control and Competitor). This is not 13 fully autonomous end-to-end bots.
+
+The business goal is NOT YET ACHIEVED: there is no verified revenue, no demonstrated viral reach, no completed continuous publishing loop, and no finished premium videos for every channel. Do not mark the goal complete based on CI success or account connections.
