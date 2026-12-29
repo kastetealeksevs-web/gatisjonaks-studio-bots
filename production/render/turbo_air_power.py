@@ -55,19 +55,21 @@ for i in range(11):
 torus("Rear turbine housing",(0,.38,0),.92,.17,black,axis)
 torus("Hot exhaust rim",(0,.40,0),.73,.045,red,axis)
 cyl("Rear shaft",(0,.47,0),.16,.85,copper,axis)
-# side pipe details
-for side in [-1,1]:
- torus("Housing bolt ring",(side*1.35,0,0),.075,.028,copper,(0,0,0))
-# floating intake/exhaust streams
-for i in range(5):
- z=-.8+i*.4
- o=torus("Blue intake flow",( -1.85,-.05,z),.22,.025,cyan,(0,math.pi/2,0))
- o.scale=(1.1,1,1)
- o.location.x=-1.85-(i%2)*.12
-for i in range(4):
- z=-.6+i*.4
- o=torus("Exhaust flow",(1.85,.25,z),.19,.022,red,(0,math.pi/2,0))
- o.scale=(1.2,1,1)
+# Smooth, continuous airflow paths replace the earlier loop-shaped placeholder rings.
+def airflow(name, points, mat, bevel):
+ cu=bpy.data.curves.new(name,"CURVE"); cu.dimensions="3D"; cu.resolution_u=32
+ cu.bevel_depth=bevel; cu.bevel_resolution=5
+ sp=cu.splines.new("BEZIER"); sp.bezier_points.add(len(points)-1)
+ for bp,co in zip(sp.bezier_points,points):
+  bp.co=co; bp.handle_left_type="AUTO"; bp.handle_right_type="AUTO"
+ ob=bpy.data.objects.new(name,cu); s.collection.objects.link(ob); ob.data.materials.append(mat)
+ return ob
+airflow("Blue compressed intake stream",[(-2.55,-.12,-.55),(-2.15,-.16,-.28),(-1.85,-.18,.18),(-1.48,-.2,.36)],cyan,.035)
+airflow("Red exhaust stream",[(2.55,.28,-.38),(2.18,.3,-.12),(1.88,.32,.28),(1.5,.34,.48)],red,.035)
+# Machined fasteners around the compressor housing.
+for i in range(8):
+ a=math.tau*i/8
+ sphere("Copper housing fastener",(1.36*math.cos(a),-.08,1.36*math.sin(a)),(.065,.065,.065),copper)
 # mount plinth
 cyl("Display pedestal",(0,0,-1.72),1.08,.18,black)
 torus("Pedestal accent",(0,0,-1.62),.93,.035,cyan)
@@ -76,6 +78,16 @@ torus("Pedestal accent",(0,0,-1.62),.93,.035,cyan)
 bpy.ops.object.camera_add(location=(4.8,-8.7,3.8))
 cam=bpy.context.object; cam.rotation_euler=(Vector((0,0,-.05))-cam.location).to_track_quat("-Z","Y").to_euler()
 cam.data.lens=52;s.camera=cam
+# Slow cinematic push-in so the turbine is not a single frozen camera shot.
+cam.keyframe_insert(data_path="location",frame=1)
+cam.keyframe_insert(data_path="rotation_euler",frame=1)
+cam.location=Vector((3.7,-9.3,2.8))
+cam.rotation_euler=(Vector((0,0,-.05))-cam.location).to_track_quat("-Z","Y").to_euler()
+cam.keyframe_insert(data_path="location",frame=s.frame_end)
+cam.keyframe_insert(data_path="rotation_euler",frame=s.frame_end)
+if cam.animation_data:
+ for fc in cam.animation_data.action.fcurves:
+  for kp in fc.keyframe_points: kp.interpolation="BEZIER"
 def area(n,loc,power,color,size,target=(0,0,0)):
  bpy.ops.object.light_add(type="AREA",location=loc);l=bpy.context.object;l.name=n;l.data.energy=power;l.data.color=color;l.data.shape="DISK";l.data.size=size
  l.rotation_euler=(Vector(target)-l.location).to_track_quat("-Z","Y").to_euler()
@@ -101,7 +113,7 @@ text_obj("GATISJONAKS MECHANIC",(screenpos(0,-2.48)),.105,copper,"Brand")
 for ob in [o for o in s.objects if "blade" in o.name.lower()]:
  ob.keyframe_insert(data_path="rotation_euler",frame=1)
  ob.rotation_euler[1]+=math.tau*2
- ob.keyframe_insert(data_path="rotation_euler",frame=144)
+ ob.keyframe_insert(data_path="rotation_euler",frame=s.frame_end)
 # animate flow pulses
 for ob in [o for o in s.objects if "flow" in o.name.lower()]:
  ob.keyframe_insert(data_path="scale",frame=1);ob.scale*=1.22;ob.keyframe_insert(data_path="scale",frame=72);ob.scale/=1.22;ob.keyframe_insert(data_path="scale",frame=144)
