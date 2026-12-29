@@ -1,3 +1,12 @@
+AUTHORITATIVE OWNER CORRECTION — 2026-12-29
+- The business execution table is a forward-looking operating plan: what must be built, launched, grown and monetised for the business to work. It is NOT a list of tasks ChatGPT/ Astro already completed. Canonical table: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BUSINESS_EXECUTION_PLAN.md
+- RISE ABOVE release: 2027-01-02 at 18:00 Ireland time.
+- Until that release time, DO NOT publish the full song/audio release. Only promotional Reels/Shorts/teasers about the upcoming release may be made/published. Keep the full track under embargo until the agreed release time and verified release destination.
+- RISE ABOVE is the priority Music growth campaign. Each Reel should build anticipation, give a clear release date/time and direct viewers to follow/wait for the release.
+- Do not publish any other songs unless the owner separately approves a release plan.
+- Historical work logs remain evidence only. Business status tables must describe the target operating state, completion criteria, status and next business action.
+- This correction supersedes any older handoff line that could be interpreted as publishing the full RISE ABOVE song before 2027-01-02 18:00 Ireland time.
+
 GATISJONAKS STUDIO - CONTINUATION HANDOFF
 Updated: 2026-12-28 17:45 UTC
 Owner budget: EUR 0
