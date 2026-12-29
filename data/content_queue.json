@@ -17,9 +17,14 @@
       "asset_path": "",
       "publish_approved": true,
       "published_platforms": [
-        "TikTok"
+        "TikTok",
+        "Instagram"
       ],
-      "verification_note": "Publicēšanu TikTok apstiprinājis lietotājs 2026-12-27."
+      "verification_note": "Public TikTok and Instagram posts verified from connected account listings on 2026-12-29. TikTok snapshot: 195 views, 2 likes, 2 shares; Instagram media listing confirms the Reel permalink.",
+      "platform_urls": {
+        "TikTok": "https://www.tiktok.com/@gatisonaks/video/7724008255130832150",
+        "Instagram": "https://www.instagram.com/reel/DhdQJv1JXZ8/"
+      }
     },
     {
       "id": "music-first-concept",
@@ -196,6 +201,173 @@
       "asset_path": "",
       "publish_approved": false,
       "production_brief": "production/mechanic/dzesesanas-skidrums-3valodas-3min.md"
+    },
+    {
+      "id": "music-rise-above-tiktok-chorus-2026-12-29",
+      "channel": "Gatisjonak Music",
+      "series": "RISE ABOVE release countdown",
+      "title": "RISE ABOVE. The chorus is coming.",
+      "language": "en",
+      "status": "published",
+      "caption": "The chorus is coming. Full original song arrives 2 January 2027 at 18:00 Ireland time.",
+      "hashtags": [
+        "RISEABOVE",
+        "NewMusic",
+        "ComingSoon",
+        "GatisjonakMusic"
+      ],
+      "asset_path": "",
+      "publish_approved": true,
+      "published_platforms": [
+        "TikTok"
+      ],
+      "platform_urls": {
+        "TikTok": "https://www.tiktok.com/@gatisonaks/video/7724549455214611734"
+      },
+      "verification_note": "Public post verified from connected TikTok account on 2026-12-29.",
+      "performance_snapshot": {
+        "views": 41,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "snapshot_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "music-rise-above-tiktok-coming-2026-12-29",
+      "channel": "Gatisjonak Music",
+      "series": "RISE ABOVE release countdown",
+      "title": "Something is coming. RISE ABOVE.",
+      "language": "en",
+      "status": "published",
+      "caption": "Something is coming. RISE ABOVE. Full release: January 2.",
+      "hashtags": [
+        "RISEABOVE",
+        "NewMusic",
+        "ComingSoon",
+        "GatisjonakMusic"
+      ],
+      "asset_path": "",
+      "publish_approved": true,
+      "published_platforms": [
+        "TikTok"
+      ],
+      "platform_urls": {
+        "TikTok": "https://www.tiktok.com/@gatisonaks/video/7724528190265249046"
+      },
+      "verification_note": "Public post verified from connected TikTok account on 2026-12-29.",
+      "performance_snapshot": {
+        "views": 47,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "snapshot_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "music-rise-above-tiktok-use-sound-2026-12-26",
+      "channel": "Gatisjonak Music",
+      "series": "RISE ABOVE user-generated sound prompt",
+      "title": "Life throws the most unexpected things at you. Rise Above.",
+      "language": "en",
+      "status": "published",
+      "caption": "Use the original Gatisjonak Music sound for fails, wins, memories and unexpected moments.",
+      "hashtags": [
+        "RiseAbove",
+        "GatisjonakMusic",
+        "UseThisSound",
+        "TikTokTrend",
+        "YourStory"
+      ],
+      "asset_path": "",
+      "publish_approved": true,
+      "published_platforms": [
+        "TikTok"
+      ],
+      "platform_urls": {
+        "TikTok": "https://www.tiktok.com/@gatisonaks/video/7723741042670865666"
+      },
+      "verification_note": "Public post verified from connected TikTok account on 2026-12-29.",
+      "performance_snapshot": {
+        "views": 282,
+        "likes": 1,
+        "comments": 0,
+        "shares": 1,
+        "snapshot_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "music-rise-above-instagram-reel-2026-12-26",
+      "channel": "Gatisjonak Music",
+      "series": "RISE ABOVE release countdown",
+      "title": "RISE ABOVE. The chorus is coming.",
+      "language": "en",
+      "status": "published",
+      "caption": "The chorus is coming. Full original song arrives 2 January 2027 at 18:00 Ireland time.",
+      "hashtags": [
+        "GatisjonakMusic",
+        "RiseAbove",
+        "OriginalMusic",
+        "NewMusic",
+        "ComingSoon"
+      ],
+      "asset_path": "",
+      "publish_approved": true,
+      "published_platforms": [
+        "Instagram"
+      ],
+      "platform_urls": {
+        "Instagram": "https://www.instagram.com/reel/DhbYdhsKmkE/"
+      },
+      "verification_note": "Public Instagram Reel verified from connected account media listing on 2026-12-29."
+    },
+    {
+      "id": "music-rise-above-instagram-reel-2026-12-29a",
+      "channel": "Gatisjonak Music",
+      "series": "RISE ABOVE release countdown",
+      "title": "Something is coming. RISE ABOVE.",
+      "language": "en",
+      "status": "published",
+      "caption": "Something is coming. RISE ABOVE. Full release: January 2.",
+      "hashtags": [
+        "RISEABOVE",
+        "NewMusic",
+        "ComingSoon",
+        "GatisjonakMusic"
+      ],
+      "asset_path": "",
+      "publish_approved": true,
+      "published_platforms": [
+        "Instagram"
+      ],
+      "platform_urls": {
+        "Instagram": "https://www.instagram.com/reel/Dhg1H4lTmey/"
+      },
+      "verification_note": "Public Instagram Reel verified from connected account media listing on 2026-12-29."
+    },
+    {
+      "id": "music-rise-above-instagram-reel-2026-12-29b",
+      "channel": "Gatisjonak Music",
+      "series": "RISE ABOVE release countdown",
+      "title": "RISE ABOVE. The chorus is coming.",
+      "language": "en",
+      "status": "published",
+      "caption": "The chorus is coming. Full original song arrives 2 January 2027 at 18:00 Ireland time.",
+      "hashtags": [
+        "RISEABOVE",
+        "NewMusic",
+        "ComingSoon",
+        "GatisjonakMusic"
+      ],
+      "asset_path": "",
+      "publish_approved": true,
+      "published_platforms": [
+        "Instagram"
+      ],
+      "platform_urls": {
+        "Instagram": "https://www.instagram.com/reel/DhhBZDavD06/"
+      },
+      "verification_note": "Public Instagram Reel verified from connected account media listing on 2026-12-29."
     }
   ]
 }
