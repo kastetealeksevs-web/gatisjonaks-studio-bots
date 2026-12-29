@@ -338,3 +338,13 @@ TELEGRAM WORKER FINAL DEPLOYMENT — 2026-12-29 06:10 UTC
 - All existing Worker bindings and secrets remain configured.
 - Telegram Node CI #5: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462032061
 - Competitor has four provisional benchmark IDs but all four YouTube RSS feeds returned HTTP 503; see live feed health run #4: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52461953670
+
+
+COMPETITOR ZERO-COST FALLBACK — 2026-12-29 06:15 UTC
+- Direct YouTube RSS is returning HTTP 503 from the hosted runner.
+- Optional ScriptHaul latest-upload API fallback is implemented and unit-tested.
+- Latest uploads and channel resolution cost 0 credits; free tier has 500 latest-upload calls/day and 100 monthly credits. API key required.
+- Create key: https://api.scripthaul.com/
+- Add as GitHub repository secret SCRIPTHAUL_API_KEY: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/settings/secrets/actions
+- Never paste the API key into ChatGPT.
+- Competitor stays partial until the secret is added and the live feed check returns uploads without source errors.
