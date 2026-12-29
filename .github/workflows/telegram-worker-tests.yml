@@ -1,0 +1,27 @@
+name: Telegram Worker Tests
+
+on:
+  push:
+    paths:
+      - "cloudflare/telegram-worker.mjs"
+      - "tests/telegram-worker.test.mjs"
+      - ".github/workflows/telegram-worker-tests.yml"
+  pull_request:
+    paths:
+      - "cloudflare/telegram-worker.mjs"
+      - "tests/telegram-worker.test.mjs"
+      - ".github/workflows/telegram-worker-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  telegram-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Telegram Worker tests
+        run: node --test tests/telegram-worker.test.mjs
