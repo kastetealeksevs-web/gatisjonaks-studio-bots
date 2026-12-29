@@ -34,3 +34,12 @@
 1. Verify run 52598322653 and inspect its new artifact; require actual LV/RU/EN caption streams burned into the video, correct duration, resolution and audio.
 2. Complete visual QA of the RISE ABOVE draft and the new Mechanic render. Keep both unpublished until approved.
 3. Continue with the Music release pack and Fun EP02 / Kid V2 proof renders using only available approved original assets; do not invent audio.
+
+
+## RISE ABOVE teaser v2 — 2026-12-29
+
+- Source: same owner-approved 30-second Music teaser; second 15-second cut uses the latter half of the source and a different Latvian hook: “Ne katra uzvara sākas ar aplausiem.” The original source audio is retained.
+- Draft: [RISE_ABOVE_Prelaunch_Teaser_LV_v2_DRAFT_DO_NOT_PUBLISH.mp4](https://drive.google.com/file/d/1jdZZOIoYC1q_1tvp7c0kYa6ogFjHezwV/view).
+- Drive verification: file exists in the same Music folder, MIME type video/mp4, size 5,140,152 bytes, modified 2026-12-29 19:43 UTC. The first draft and source remain unchanged.
+- Technical QA: 15.00 seconds, H.264 720×1280 at 30 fps, AAC stereo 48 kHz, full FFmpeg decode exit code 0, mean audio -22.1 dB, peak -6.8 dB, no decode errors or clipping detected.
+- State: READY_FOR_QA, unpublished. Full visual/human playback review remains pending. Both pre-release drafts remain subject to owner approval before publication.
