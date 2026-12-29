@@ -240,3 +240,8 @@ The business goal is not complete. Public posts exist on TikTok and Instagram, b
 4. Reconcile all 13 Music titles and original masters; 2 names are known (RISE ABOVE, MOTIVATION), 11 remain unknown.
 5. Verify Ko-fi checkout/payout and activate a real, compliant revenue route; record only cleared payments.
 6. Build a tested schedule/recovery loop and measure uptime before claiming continuous operation.
+
+### Public sales funnel verification — 2026-12-29 06:19 UTC
+- Ko-fi Commission page publicly reachable; offer title “Cinematic AI animated video ad for your business”, €25 goal, visible 0% progress. Page existence verified; checkout/payout not tested; no revenue.
+- Music link hub publicly reachable and lists MOTIVATION and social links.
+- Evidence URLs: https://ko-fi.com/c/eaac879ca9 ; https://gatisjonak-music-links-kastetealeksevs-1990.vercel.app
