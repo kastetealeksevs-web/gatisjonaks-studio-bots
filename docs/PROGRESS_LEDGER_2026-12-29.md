@@ -128,3 +128,10 @@ Structured inventory: data/drive_asset_inventory.json. It records file IDs, dire
 2. Recover exact remaining 12 song titles from the correct Music channel/owner archive; locate original masters and rights metadata.
 3. Produce Kid voice/animation versions and Mechanic voice/animation versions with free tools; keep all exports unpublished pending QA.
 4. Implement the next bot module only after Studio Manager passes. Next module: Views, with deterministic CSV import/aggregation tests before any platform API connection.
+
+
+### Bot module continuation — Views
+- Implemented `src/studio_bots/views.py`: strict CSV column checks, non-negative integer validation, rejected-row reporting, aggregate views/likes/comments/shares and engagement rate.
+- Added `tests/test_views.py` for correct aggregation, invalid/fractional values and missing columns.
+- Registered Views as working provisionally in `src/studio_bots/team.py`. Final status depends on GitHub Actions passing.
+- Scope boundary: CSV exports only. Live platform API ingestion and retention analytics remain unconnected.
