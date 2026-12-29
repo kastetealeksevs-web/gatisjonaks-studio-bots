@@ -2,7 +2,7 @@
 
 **Inventory state:** IN_PROGRESS / source verification required.
 **Owner-reported catalogue size:** 13 songs on the channel.
-**Verified from current accessible project evidence:** RISE ABOVE is a named release in the current campaign. The exact titles of the other 11 songs and their original master files are not present in the accessible repository/Drive inventory.
+**Verified named titles:** RISE ABOVE and MOTIVATION. MOTIVATION was recovered from prior owner conversation; the owner previously reported an audio fragment in the phone's Music folder, but that file is not accessible in the current project workspace. The exact titles of the other 11 songs and the original master files remain unverified.
 **Important:** Do not confuse the Gatisjonak Music channel with similarly named external artists. Do not import unrelated catalogue titles. Do not edit or replace pre-2020 videos.
 
 ## Track register
@@ -10,7 +10,7 @@
 | Slot | Exact title | Evidence | Original master | Rights/credits | Teaser status |
 |---:|---|---|---|---|---|
 | 01 | RISE ABOVE | Current Studio release campaign and Drive video asset | Master audio not independently located | Owner confirmation required | … rebuild teaser with actual master audio |
-| 02 | Awaiting source | Not yet verified | Not located | Not checked | X |
+| 02 | MOTIVATION | Recovered from prior owner conversation; owner previously reported an original audio fragment in the phone's Music folder | Master not supplied or independently located | Not checked | X |
 | 03 | Awaiting source | Not yet verified | Not located | Not checked | X |
 | 04 | Awaiting source | Not yet verified | Not located | Not checked | X |
 | 05 | Awaiting source | Not yet verified | Not located | Not checked | X |
@@ -46,4 +46,4 @@
 - Publish only after owner approval for the destination account.
 
 ## Current conclusion
-The 13-slot catalogue framework is now recorded, but the 13-title inventory is **not complete**. Only RISE ABOVE is currently evidenced in this Studio campaign context. The next required source is the actual Music channel's Videos/Shorts list or the owner's original track archive.
+The 13-slot catalogue framework is recorded, but the 13-title inventory is **not complete**. Two names are known (RISE ABOVE and MOTIVATION); 11 titles and all original masters still require source verification. The next required source is the actual Music channel's Videos/Shorts list or the owner's original track archive.
