@@ -562,3 +562,18 @@ Biznesa gala mērķis joprojām IN_PROGRESS: verified income €0; viral reach n
 - Ko-fi Commission page fetched successfully; public title: “Cinematic AI animated video ad for your business”; €25 goal; visible progress 0% of €25 goal. This verifies the offer page is public, not a sale or payout. [Public offer](https://ko-fi.com/c/eaac879ca9).
 - Music link hub fetched successfully; title “Gatisjonak Music | Official Links”; page lists MOTIVATION and connected social channels. [Music link hub](https://gatisjonak-music-links-kastetealeksevs-1990.vercel.app).
 - No purchase, payment, account change or financial action was performed. Verified revenue remains €0.
+
+
+## 19. Mechanic 3D trilingual render pipeline — 2026-12-29 06:22 UTC
+
+A free cloud production path was extended:
+- Blender render duration is now configurable through RENDER_FRAMES (bounded 48–240 frames).
+- Cloud Video Factory installs free Blender, FFmpeg and eSpeak NG.
+- Pipeline now renders an 8-second vertical 3D turbocharger visual, synthesizes separate LV/RU/EN narration tracks, muxes each track into its own MP4 and runs ffprobe checks for 720x1280, audio presence, duration and file size.
+- No paid generation service, paid API, or publishing action is involved.
+
+Evidence:
+- Code/test CI after the pipeline change passed: [Studio Bot Tests run 52463676864](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52463676864).
+- First render run 52463629536 failed before rendering because the old workflow passed a literal backslash before the frame count (\144). This was diagnosed and corrected in the workflow.
+- Corrected 3-language render is running as [Cloud Video Factory run 52463676916](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52463676916). Until that run succeeds and the artifact is checked, do not claim the videos exist or are QA-passed.
+- This is an 8-second prototype teaser, not a finished 3+ minute premium Mechanic episode.
