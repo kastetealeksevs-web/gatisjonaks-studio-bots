@@ -60,5 +60,18 @@ class StudioManagerTests(unittest.TestCase):
             self.assertEqual(json.loads(output.read_text(encoding="utf-8"))["health"], "ok")
 
 
+    def test_blocks_invalid_queue_status_and_duplicate_channel_configuration(self):
+        queue = {"items": [
+            {"id": "bad", "channel": "Music", "status": "uploaded_maybe", "title": "Bad"},
+        ]}
+        channels = {"channels": ["Music", "Music"], "auto_publish": False}
+        result = build_manager_snapshot(queue, channels)
+        self.assertEqual(result["health"], "blocked")
+        self.assertEqual(result["invalid_statuses"], [
+            {"row": 1, "id": "bad", "status": "uploaded_maybe"},
+        ])
+        self.assertEqual(result["duplicate_channels"], ["Music"])
+
+
 if __name__ == "__main__":
     unittest.main()
