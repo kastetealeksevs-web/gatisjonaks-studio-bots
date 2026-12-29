@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 from datetime import date
@@ -10,6 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from studio_bots.competitor import (
     audit_competitor_observations,
+    fetch_scripthaul_uploads,
     fetch_youtube_uploads,
     resolve_youtube_channel_id,
 )
@@ -72,6 +74,28 @@ class CompetitorBotTests(unittest.TestCase):
             }])
         self.assertEqual(errors, [])
         self.assertEqual(rows[0]["studio_channel"], "Gatisjonaks Mechanic")
+
+
+    def test_fetches_latest_uploads_from_scripthaul_with_free_key(self):
+        channel_id = "UC" + "c" * 22
+        payload = {
+            "ok": True,
+            "videos": [{
+                "video_id": "video456",
+                "title": "New workshop tip",
+                "published_at": "2026-12-29T04:00:00Z",
+                "url": "https://www.youtube.com/watch?v=video456",
+            }],
+        }
+        with patch("studio_bots.competitor.urlopen", return_value=BytesIO(json.dumps(payload).encode())) as mocked:
+            rows, errors = fetch_scripthaul_uploads([{
+                "name": "Example Mechanic", "channel_id": channel_id,
+                "studio_channel": "Gatisjonaks Mechanic",
+            }], "free-test-key")
+        self.assertEqual(errors, [])
+        self.assertEqual(rows[0]["studio_channel"], "Gatisjonaks Mechanic")
+        self.assertEqual(rows[0]["observed_at"], "2026-12-29")
+        self.assertEqual(mocked.call_args.args[0].get_header("Authorization"), "Bearer free-test-key")
 
     def test_rejects_invalid_handle_without_network_request(self):
         with patch("studio_bots.competitor.urlopen") as mocked:
