@@ -23,6 +23,13 @@ def build_manager_snapshot(queue_data: dict, channels_data: dict) -> dict:
     if not isinstance(channels, list) or not all(isinstance(channel, str) and channel.strip() for channel in channels):
         raise ValueError("Configured channels must be a list of non-empty strings")
 
+    duplicate_channels = sorted(value for value, count in Counter(channels).items() if count > 1)
+    invalid_statuses = [
+        {"row": index, "id": str(item.get("id", "")).strip(), "status": str(item.get("status", "")).strip()}
+        for index, item in enumerate(items, start=1)
+        if str(item.get("status", "")).strip() not in VALID_STATUSES
+    ]
+
     ids = [str(item.get("id", "")).strip() for item in items]
     counts = Counter(value for value in ids if value)
     duplicate_ids = sorted(value for value, count in counts.items() if count > 1)
@@ -57,6 +64,8 @@ def build_manager_snapshot(queue_data: dict, channels_data: dict) -> dict:
         "queue_total": len(items),
         "duplicate_ids": duplicate_ids,
         "unknown_channels": unknown_channels,
+        "duplicate_channels": duplicate_channels,
+        "invalid_statuses": invalid_statuses,
         "missing_required_fields": missing_required,
         "by_channel": by_channel,
         "next_items": next_items,
