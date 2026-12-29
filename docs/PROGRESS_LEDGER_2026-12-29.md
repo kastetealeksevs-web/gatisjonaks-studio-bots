@@ -152,6 +152,13 @@ Structured inventory: data/drive_asset_inventory.json. It records file IDs, dire
 
 
 ### Bot module verification and next module — 29 Dec
-- Growth planner tests and full Studio CI passed in run [52456638221](https://github.com/kastetevs-web/gatisjonaks-studio-bots/actions/runs/52456638221) (repository URL corrected in source below if needed). Growth remains partial because actual per-channel baselines and measured experiment outcomes are missing.
+- Growth planner tests and full Studio CI passed in run [52456638221](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52456638221) (repository URL corrected in source below if needed). Growth remains partial because actual per-channel baselines and measured experiment outcomes are missing.
 - Started Trend module: `src/studio_bots/trend.py` validates public HTTPS source URLs, ISO observation dates, future-date rejection and 14-day freshness. Added `tests/test_trend.py`.
 - Trend remains partial: the validator processes supplied observations; no live trend feed or scraping is connected.
+
+
+### Bot module continuation — Competitor
+- Added `src/studio_bots/competitor.py`: validates public HTTPS source, competitor name/platform/observation, ISO date, future-date rejection and 30-day freshness.
+- Added `tests/test_competitor.py`.
+- Competitor remains partial until a legitimate source-ingestion process is connected. No competitor scraping or performance claims are made.
+- Trend tests passed in run [52456696650](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52456696650). Full CI for the latest Competitor change is pending.
