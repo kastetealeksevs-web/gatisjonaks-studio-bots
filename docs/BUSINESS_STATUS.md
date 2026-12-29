@@ -43,7 +43,7 @@ Svarīgi: dokumenta esamība, plāns vai sekmīgs tests pats par sevi nenozīmē
 |---|---|---|---|
 | GitHub projekts | Publisks repozitorijs https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots | VERIFIED_DONE | Turpināt izmantot kā koda un progresa avotu. |
 | Python rīku komplekts | Audit, team, package, media, analytics, ops-report, revenue un production-audit komandas dokumentētas. | IN_PROGRESS | Pārbaudīt katru komandu un tās reālo lietojumu; neuzskatīt reģistru par pilnu autonomiju. |
-| 13 moduļu reģistrs | Telegram Control ir working; pārējie 12 ir partial: Studio Manager, Views, Growth, Trend, Competitor, Content, Video, Voice, Publishing, Analytics, Monetization, Quality. | IN_PROGRESS | Pabeigt pa vienam ar testiem un reālu integrāciju. |
+| 13 moduļu reģistrs | Telegram Control, Studio Manager un Views ir working pēc CI; Growth, Trend, Competitor, Content, Video, Voice, Publishing, Analytics, Monetization un Quality ir partial. | IN_PROGRESS | Growth gaida īstus kanālu baseline datus; Trend/Competitor gaida avotu ingestēšanu; pārējie moduļi jāpabeidz pa vienam ar testiem un reālām integrācijām. |
 | Telegram Worker | Cloudflare Worker “gatisjonaks-studio-telegram”; komandas /status, /boti, /dziesma, /kanali, /turpinat, /palidziba, /atskaite. | IN_PROGRESS | End-to-end pārbaudīt visas komandas un kļūdu paziņojumus. |
 | GitHub Actions | Nedēļas operāciju atskaite palaista; artefakta nosaukums weekly-operations-brief; iepriekšējais veiksmīgais run ID 52282213327. | VERIFIED_DONE | Pārbaudīt katru jauno artefaktu pirms apgalvot, ka tas pieejams. |
 | Production audit | production.py, tests/test_production.py un CLI production-audit ieviesti. CI run 52315896581 izgāja 12 testus; run 52316016627 veiksmīgi izpildīja workflow soļus. | VERIFIED_DONE | Artefakta pieejamība pēc pēdējā run vēl nebija neatkarīgi apstiprināta; neapgalvot, ka tas lejupielādējams, kamēr pārbaudīts. |
@@ -418,3 +418,13 @@ A structured inventory of the found Fun, Kid, Mechanic and Music assets is now s
 ## 20. Ko-fi Commission unbundled from one-time support — 2026-12-29
 
 The €25 Commission offer at https://ko-fi.com/c/eaac879ca9 is reported live by the owner/Astro, but its public checkout and payout have not been independently verified. This is a separate track from the optional one-time support page, which remains setup_required in the configuration. The owner/Astro also reports PayPal connected; that connection has not been independently tested. No revenue is recorded until a real cleared payment is evidenced.
+
+
+## 2026-12-29 session addendum — current verified work
+- Added three-language 3+ minute Kid story and three-language 3+ minute Mechanic cooling-system safety script. Both pass production brief structure audit; neither has a generated video asset yet.
+- Added a 13-slot Music catalogue inventory. RISE ABOVE is the only title currently evidenced in this Studio campaign context; 12 exact titles and original masters remain to be recovered. YouTube connector daily quota is exhausted and its free history window does not cover older videos.
+- Studio Manager and Views are verified working within scope by GitHub Actions run 52456554149 (unit tests, team command, production readiness and artifact save all passed).
+- Growth experiment planner implemented and tests passed in run 52456638221. Status remains partial until channel baselines and measured experiment results exist.
+- Trend source/date/freshness validator implemented; tests passed in run 52456720733. Status remains partial because no live trend source feed is connected.
+- Competitor public-source/date/freshness validator implemented; latest full CI pending at time of this update. Status remains partial because automated source ingestion is not connected.
+- Budget remains EUR 0. No video has been published by this session and no income is recorded.
