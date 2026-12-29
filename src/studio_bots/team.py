@@ -7,7 +7,7 @@ BOTS = [
     ("Trend", "Reviews dated trend observations", "partial", "HTTPS source/date/freshness validator implemented in trend.py; live trend collection is not connected."),
     ("Competitor", "Reviews public competitor observations", "partial", "HTTPS source/date/freshness validator implemented in competitor.py; no automated competitor feed or scraping is connected."),
     ("Content", "Creates briefs, captions and publishing metadata", "partial", "Validated queue-to-metadata package implemented in content.py with no-publish guard; AI caption generation and platform-specific adaptation remain."),
-    ("Video", "Builds and validates video assets", "partial", "Media file validation exists; automated premium video rendering is not implemented."),
+    ("Video", "Builds and validates video assets", "partial", "ffprobe-based vertical 9:16 resolution, frame-rate, duration and audio-stream QA implemented in video.py; video rendering is not implemented."),
     ("Voice", "Generates narration from a local Piper model", "partial", "A Piper wrapper exists; CLI integration and model/runtime verification remain."),
     ("Publishing", "Checks publication readiness and approval gates", "partial", "Approval checklist exists; platform publishing is disabled until official API permissions and human approval."),
     ("Analytics", "Aggregates and reports performance data", "partial", "CSV aggregation exists; automated platform ingestion and dashboards remain."),
