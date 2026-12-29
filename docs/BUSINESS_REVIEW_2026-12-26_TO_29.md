@@ -76,3 +76,12 @@ Piezīme: Instagram konta perioda views/interactions ir konta līmeņa metrikas.
 6. **Auditorija:** publicēt pēc QA, veikt iknedēļas metrikas pārskatu un uzlabot saturu pēc reālajiem datiem.
 
 **Pašreizējais biznesa statuss: IN_PROGRESS. Pirmais mērķis nav “vairāk botu”, bet gatavi, droši publicējami video visiem četriem kanāliem un pirmais reālais, pierādāmais ieņēmums.**
+
+
+## 6. Pēc pārskata izdarītie labojumi — 2026-12-29 06:42 UTC
+
+- Telegram Worker ir Cloudflare versija **18**, ID `81bb5202-4795-47d4-ae46-d32a8c4ee5d7`, un jaunākais deployment ir 100% traffic. Pēc deploy vēlreiz pārbaudīti AI/KV un visas četras secret bindings.
+- Pilnais pārskats ir pievienots `docs/BUSINESS_STATUS.md`, `docs/PROGRESS_LEDGER_2026-12-29.md` un `STUDIO_CONTINUATION.txt`.
+- Šo dokumentu un statusa atjauninājumu CI pārbaudes izgāja: [52466422704](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52466422704), [52466446914](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52466446914), [52466469295](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52466469295), [52466475473](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52466475473).
+- Cloud Video Factory instalēšanas solim pievienoti 8 minūšu apt update un 12 minūšu apt install timeout, kā arī concurrency `cancel-in-progress: true`, lai jauns mēģinājums neaizķertos aiz veca iestrēguša rendera. Jaunais rendera mēģinājums [52466518993](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52466518993) ir queued/pending; vecais [52463676916](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52463676916) joprojām rādās in_progress. Tāpēc video artefakts vēl nav pierādīts.
+- Jaunā workflow labojuma Studio CI [52466519007](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52466519007) ir in_progress. Neatzīmēt kā pabeigtu, kamēr tas nav success.
