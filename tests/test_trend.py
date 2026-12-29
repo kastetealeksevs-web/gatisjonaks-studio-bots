@@ -53,5 +53,30 @@ class TrendBotTests(unittest.TestCase):
         mocked.assert_not_called()
 
 
+    def test_rejects_non_object_rows_and_non_iso_dates(self):
+        result = audit_trend_observations([
+            None,
+            {
+                "topic": "Compact date",
+                "platform": "YouTube",
+                "observation": "Date must use the exact ISO calendar format.",
+                "source_url": "https://example.com/trend",
+                "observed_at": "20261229",
+            },
+        ], today=date(2026, 12, 29))
+        self.assertEqual(result["accepted_count"], 0)
+        self.assertEqual(len(result["rejected"]), 2)
+        self.assertIn("observation must be an object", result["rejected"][0]["reasons"])
+        self.assertIn("observed_at must be YYYY-MM-DD", result["rejected"][1]["reasons"])
+
+    def test_rejects_non_ascii_geo_and_non_positive_timeout(self):
+        with patch("studio_bots.trend.urlopen") as mocked:
+            with self.assertRaises(ValueError):
+                fetch_google_trends("ĪE")
+            with self.assertRaises(ValueError):
+                fetch_google_trends("IE", timeout=0)
+        mocked.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()
