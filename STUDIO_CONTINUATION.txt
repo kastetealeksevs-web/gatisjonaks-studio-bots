@@ -375,3 +375,12 @@ FINAL HANDOFF UPDATE — 2026-12-29 06:20 UTC
 - Monetisation config now says public_page_verified_checkout_unverified, not owner_reported_live_unverified.
 - Music catalogue: RISE ABOVE and MOTIVATION named; 11 exact song titles unknown, original masters not found in Drive.
 - Next: free ScriptHaul key + GitHub secret; Cloudflare GITHUB_TOKEN Actions:write; produce actual premium media for all four channels; verify revenue conversion; build and measure continuous operation. €0 budget.
+
+
+MECHANIC 3D MEDIA PIPELINE — 2026-12-29 06:22 UTC
+- Blender render duration configurable; Cloud Video Factory now installs free Blender + FFmpeg + eSpeak NG.
+- Intended outputs: 8-second vertical 3D turbocharger video with separate LV/RU/EN narration MP4s; ffprobe checks all outputs.
+- Code/test CI passed: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52463676864
+- First render attempt failed due old workflow literal \144 frame input: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52463629536
+- Corrected media run currently in progress: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52463676916
+- Not done until artifact exists and playback/visual/audio QA passes. This is an 8-second prototype, not a final 3+ minute premium video.
