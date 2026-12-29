@@ -17,10 +17,20 @@ REQUIRED = {"channel", "video_count", "avg_views", "avg_view_percentage"}
 
 def plan_experiments(rows: list[dict[str, str]]) -> dict:
     grouped: dict[str, list[dict[str, str]]] = {}
-    for row in rows:
+    rejected_rows = []
+    for index, row in enumerate(rows, start=1):
+        if not isinstance(row, dict):
+            rejected_rows.append({"row": index, "reason": "baseline row must be an object"})
+            continue
         channel = str(row.get("channel", "")).strip()
-        if channel:
-            grouped.setdefault(channel, []).append(row)
+        if channel not in CHANNELS:
+            rejected_rows.append({
+                "row": index,
+                "channel": channel,
+                "reason": "channel is missing or is not one of the four configured Studio channels",
+            })
+            continue
+        grouped.setdefault(channel, []).append(row)
     plans = []
     for channel, (creative_variable, metric) in CHANNELS.items():
         matches = grouped.get(channel, [])
@@ -57,6 +67,8 @@ def plan_experiments(rows: list[dict[str, str]]) -> dict:
         "ready_for_review": sum(p["status"] == "ready_for_owner_review" for p in plans),
         "needs_baseline": sum(p["status"] == "needs_baseline" for p in plans),
         "invalid_baseline": sum(p["status"] == "invalid_baseline" for p in plans),
+        "rejected_count": len(rejected_rows),
+        "rejected_rows": rejected_rows,
         "plans": plans,
         "source_note": "Plans are hypotheses based only on supplied baseline data; no live analytics or experiment execution is claimed.",
     }
@@ -84,7 +96,7 @@ def main() -> int:
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(rendered + "\n", encoding="utf-8")
     print(rendered)
-    return 0 if result["invalid_baseline"] == 0 else 1
+    return 0 if result["invalid_baseline"] == 0 and result["rejected_count"] == 0 else 1
 
 
 if __name__ == "__main__":
