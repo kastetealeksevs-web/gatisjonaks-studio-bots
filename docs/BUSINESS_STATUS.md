@@ -484,3 +484,14 @@ Nākamie divi ārējie atbloķēšanas uzdevumi:
 2. Īpašnieks apstiprina konkurentu YouTube kanālu ID sarakstu katram attiecīgajam kanālam.
 
 Pēc tam jāpabeidz reālo satura failu ražošana, vizuālā QA un publicēšana ar īpašnieka apstiprinājumu. Botu CI panākumi nav pierādījums, ka video ir publicēti vai ieņēmumi saņemti.
+
+
+## 13. Competitor live-source correction — 2026-12-29 06:09 UTC
+
+Four provisional reference channel IDs are now configured in data/market_signals.json:
+- Music benchmark: TheFatRat
+- Fun benchmark: FailArmy
+- Kid benchmark: CoComelon
+- Mechanic benchmark: ChrisFix
+
+These are provisional public reference channels, not owner-confirmed direct competitors. The live feed health workflow #4 successfully ran and produced a report, but it found zero accepted uploads and four external HTTP 503 errors from YouTube RSS. The code and channel mapping are tested; the actual data source is unavailable from the hosted runner. Competitor remains PARTIAL until a reachable public feed/proxy is selected. Workflow report: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52461953670
