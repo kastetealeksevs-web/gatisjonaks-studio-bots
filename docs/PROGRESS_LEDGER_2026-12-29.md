@@ -197,3 +197,7 @@ Structured inventory: data/drive_asset_inventory.json. It records file IDs, dire
 - Telegram Control: Worker deployed with read-only /atskaite; /status and /boti available. GitHub Actions dispatch still requires token Actions:write. Node CI #1 success; deployed health endpoint returned online.
 
 Verified module registry: 11 working, 2 partial/blockers (Competitor source IDs; Telegram token permission). Do not claim all 13 fully integrated until these two external inputs are resolved.
+
+
+### Competitor feed status correction — 2026-12-29 06:09 UTC
+Four provisional reference channel IDs were added to data/market_signals.json (TheFatRat, FailArmy, CoComelon, ChrisFix). Live health workflow #4 completed successfully as a diagnostic, but the four direct YouTube RSS calls returned HTTP 503 and accepted_count=0. Do not mark the data feed operational until a reachable source is found. https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52461953670
