@@ -428,3 +428,12 @@ The €25 Commission offer at https://ko-fi.com/c/eaac879ca9 is reported live by
 - Trend source/date/freshness validator implemented; tests passed in run 52456720733. Status remains partial because no live trend source feed is connected.
 - Competitor public-source/date/freshness validator implemented; latest full CI pending at time of this update. Status remains partial because automated source ingestion is not connected.
 - Budget remains EUR 0. No video has been published by this session and no income is recorded.
+
+
+### Bot module detail — 29.12.2026
+- **Working (3):** Telegram Control, Studio Manager, Views.
+- **Partial (10):** Growth, Trend, Competitor, Content, Video, Voice, Publishing, Analytics, Monetization, Quality.
+- Tested sub-functions now include: baseline-driven growth experiment planning; dated/source-linked trend and competitor observation validation; queue metadata packaging; ffprobe vertical video QA; Piper wrapper input/output guards; explicit publish readiness gate; cross-channel CSV analytics; cleared-payment-only revenue reconciliation; and channel-specific quality evidence checks.
+- These are bounded functions, not fully autonomous agents. Live platform feeds, automated rendering, real multilingual TTS, human QA and platform publishing remain separate gates.
+- Music catalogue: two titles recovered from Studio context (RISE ABOVE and MOTIVATION); 11 titles and original masters remain to be identified. An original MOTIVATION audio fragment was previously reported in the phone Music folder but is not yet available in the project workspace.
+- Latest module CI checks passed through run 52457134745. The ledger and handoff contain detailed run links and scope limits.
