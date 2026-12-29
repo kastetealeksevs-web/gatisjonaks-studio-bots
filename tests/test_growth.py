@@ -48,5 +48,18 @@ class GrowthBotTests(unittest.TestCase):
         self.assertEqual(result["invalid_baseline"], 0)
 
 
+    def test_rejects_unknown_blank_and_malformed_channel_rows(self):
+        result = plan_experiments([
+            {"channel": "Gatisjonaks Mechanic", "video_count": "2", "avg_views": "50", "avg_view_percentage": "35"},
+            {"channel": "Gatisjonak Mech", "video_count": "2", "avg_views": "50", "avg_view_percentage": "35"},
+            {"channel": "", "video_count": "1", "avg_views": "10", "avg_view_percentage": "20"},
+            None,
+        ])
+        self.assertEqual(result["ready_for_review"], 1)
+        self.assertEqual(result["rejected_count"], 3)
+        self.assertEqual(result["rejected_rows"][0]["reason"], "channel is missing or is not one of the four configured Studio channels")
+        self.assertEqual(result["rejected_rows"][2]["reason"], "baseline row must be an object")
+
+
 if __name__ == "__main__":
     unittest.main()
