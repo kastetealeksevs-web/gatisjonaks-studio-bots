@@ -20,19 +20,23 @@ def summarize_rows(rows: Iterable[dict[str, str]]) -> dict:
         if missing:
             rejected.append({"line": line_number, "reason": "missing columns: " + ", ".join(sorted(missing))})
             continue
+        title = str(row.get("video_title") or "").strip()
+        if not title:
+            rejected.append({"line": line_number, "reason": "video_title is required"})
+            continue
         parsed = {}
         errors = []
         for field in NUMERIC_FIELDS:
-            raw = (row.get(field) or "").strip()
+            raw = str(row.get(field) or "").strip()
             try:
                 value = Decimal(raw)
                 if not value.is_finite() or value < 0 or value != value.to_integral_value():
                     raise InvalidOperation
                 parsed[field] = int(value)
-            except (InvalidOperation, ValueError):
+            except (InvalidOperation, ValueError, TypeError):
                 errors.append(field)
         if errors:
-            rejected.append({"line": line_number, "reason": "invalid non-negative numeric value(s): " + ", ".join(errors)})
+            rejected.append({"line": line_number, "reason": "invalid non-negative integer metric(s): " + ", ".join(errors)})
             continue
         for field, value in parsed.items():
             totals[field] += value
@@ -44,7 +48,7 @@ def summarize_rows(rows: Iterable[dict[str, str]]) -> dict:
         **totals,
         "interactions": interactions,
         "engagement_rate": round(interactions / totals["views"], 4) if totals["views"] else 0.0,
-        "source_note": "CSV rows only; no live platform API ingestion is claimed.",
+        "source_note": "Only supplied platform-export CSV rows are used; invalid rows are excluded and no live platform API ingestion is claimed.",
     }
 
 
@@ -59,15 +63,21 @@ def read_csv(path: Path) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Aggregate verified Studio video analytics from a CSV export")
     parser.add_argument("--csv", required=True, help="Path to a platform-exported CSV file")
+    parser.add_argument("--output", help="Optional JSON report path")
     args = parser.parse_args()
     path = Path(args.csv).expanduser()
     if not path.is_file():
         parser.error(f"CSV file not found: {path}")
     try:
         result = read_csv(path)
-    except (OSError, ValueError) as exc:
+    except (OSError, UnicodeError, csv.Error, ValueError) as exc:
         parser.error(str(exc))
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    rendered = json.dumps(result, ensure_ascii=False, indent=2)
+    if args.output:
+        destination = Path(args.output).expanduser()
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(rendered + "\n", encoding="utf-8")
+    print(rendered)
     return 1 if result["rejected_rows"] else 0
 
 
