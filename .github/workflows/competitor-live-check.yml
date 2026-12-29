@@ -1,0 +1,33 @@
+name: Competitor Live Feed Check
+
+on:
+  push:
+    paths:
+      - "src/studio_bots/competitor.py"
+      - "data/market_signals.json"
+      - ".github/workflows/competitor-live-check.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "25 7 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  public-youtube-feeds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch configured public benchmark channel feeds
+        env:
+          PYTHONPATH: src
+        run: python -m studio_bots.competitor --live --output reports/competitor-live.json
+      - name: Upload public feed report
+        uses: actions/upload-artifact@v4
+        with:
+          name: competitor-live-feed-report
+          path: reports/competitor-live.json
+          retention-days: 7
