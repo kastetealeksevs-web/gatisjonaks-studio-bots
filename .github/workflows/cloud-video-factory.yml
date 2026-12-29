@@ -38,7 +38,7 @@ jobs:
       - name: Install free render and voice tools
         run: |
           timeout 8m sudo apt-get update -o Acquire::Retries=2 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20
-          timeout 12m sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends blender ffmpeg espeak-ng libegl1 libgl1 libxkbcommon0 libxrender1
+          timeout 12m sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends blender ffmpeg espeak-ng fonts-dejavu-core libegl1 libgl1 libxkbcommon0 libxrender1
           blender --version
           espeak-ng --version
           ffmpeg -version | head -n 1
@@ -64,10 +64,44 @@ jobs:
           espeak-ng -v lv -s 145 -w output/voice-lv.wav "Turbokompresors palīdz motoram. Gaiss ieplūst, tiek saspiests un palīdz radīt jaudu. Gatisjonaks Mechanic."
           espeak-ng -v ru -s 145 -w output/voice-ru.wav "Турбокомпрессор помогает двигателю. Воздух поступает внутрь, сжимается и помогает увеличить мощность. Gatisjonaks Mechanic."
           espeak-ng -v en-us -s 145 -w output/voice-en.wav "A turbocharger helps the engine. Air flows in, gets compressed, and helps create power. Gatisjonaks Mechanic."
+          cat > output/captions-lv.srt <<'EOF'
+          1
+          00:00:00,300 --> 00:00:03,600
+          Turbokompresors palīdz motoram.
+
+          2
+          00:00:03,600 --> 00:00:07,700
+          Gaiss tiek saspiests un palīdz radīt jaudu.
+          EOF
+          cat > output/captions-ru.srt <<'EOF'
+          1
+          00:00:00,300 --> 00:00:03,600
+          Турбокомпрессор помогает двигателю.
+
+          2
+          00:00:03,600 --> 00:00:07,700
+          Воздух сжимается и помогает увеличить мощность.
+          EOF
+          cat > output/captions-en.srt <<'EOF'
+          1
+          00:00:00,300 --> 00:00:03,600
+          A turbocharger helps the engine.
+
+          2
+          00:00:03,600 --> 00:00:07,700
+          Compressed air helps create more power.
+          EOF
           for lang in lv ru en; do
+            case "$lang" in
+              lv) title="TURBOKOMPRESORS"; subtitle="KĀ GAISS KĻŪST PAR JAUDU" ;;
+              ru) title="ТУРБОКОМПРЕССОР"; subtitle="КАК ВОЗДУХ ДАЁТ МОЩНОСТЬ" ;;
+              en) title="TURBOCHARGER"; subtitle="HOW AIR BECOMES POWER" ;;
+            esac
+            vf="subtitles=output/captions-${lang}.srt:force_style='FontName=DejaVu Sans,FontSize=27,Outline=2,Shadow=1,Alignment=2,MarginV=230',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='${title}':fontcolor=white:fontsize=44:x=(w-text_w)/2:y=72:shadowcolor=black:shadowx=2:shadowy=2,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='${subtitle}':fontcolor=0x70DFFF:fontsize=23:x=(w-text_w)/2:y=132:shadowcolor=black:shadowx=1:shadowy=1,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='GATISJONAKS MECHANIC':fontcolor=0xF5A35B:fontsize=22:x=(w-text_w)/2:y=h-92:shadowcolor=black:shadowx=1:shadowy=1"
             ffmpeg -hide_banner -loglevel error -y -i output/turbo-air-power.mp4 -i "output/voice-${lang}.wav" \
-              -map 0:v:0 -map 1:a:0 -c:v copy -af "apad=pad_dur=8" -t 8 -c:a aac -b:a 192k \
-              -movflags +faststart "output/turbo-air-power-${lang}.mp4"
+              -vf "$vf" -map 0:v:0 -map 1:a:0 -af "apad=pad_dur=8,loudnorm=I=-16:LRA=11:TP=-1.5" \
+              -t 8 -c:v libx264 -preset veryfast -crf 20 -c:a aac -b:a 192k -movflags +faststart "output/turbo-air-power-${lang}.mp4"
+            test -s "output/captions-${lang}.srt"
             ffprobe -v error -show_entries stream=codec_type,width,height,avg_frame_rate -show_entries format=duration,size -of json "output/turbo-air-power-${lang}.mp4" > "output/qa-${lang}.json"
           done
           python - <<'PY'
