@@ -81,8 +81,9 @@ def audit_competitor_observations(rows: list[dict], today: date | None = None) -
             "observation": observation,
             "source_url": source_url,
             "observed_at": observed_date.isoformat(),
-            "age_days": age,
-            "freshness": "recent" if age <= 30 else "stale",
+            "age_days": None if str(row.get("date_basis", "published")) == "observed" else age,
+            "freshness": "unknown_upload_age" if str(row.get("date_basis", "published")) == "observed" else ("recent" if age <= 30 else "stale"),
+            "date_basis": str(row.get("date_basis", "published")),
         }
         studio_channel = str(row.get("studio_channel", "")).strip()
         if studio_channel:
@@ -92,7 +93,7 @@ def audit_competitor_observations(rows: list[dict], today: date | None = None) -
         "accepted_count": len(accepted),
         "rejected": rejected,
         "observations": accepted,
-        "source_note": "Public benchmark-channel uploads are sourced from YouTube RSS; views, ranking and audience performance are not inferred.",
+        "source_note": "Uploads are sourced from public YouTube RSS or the free yt-dlp extractor. date_basis=observed means the upload date was not exposed and only the collection date is known; views and ranking are not inferred.",
     }
 
 
@@ -143,13 +144,16 @@ def fetch_scripthaul_uploads(
             if studio_channel:
                 row["studio_channel"] = studio_channel
             rows.append(row)
+        if len(rows) == before_count:
+            errors.append({"name": name, "reason": "yt-dlp entries contained no usable video IDs and titles"})
     return rows, errors
 
 
 
-def fetch_ytdlp_uploads(sources: list[dict], timeout: int = 20) -> tuple[list[dict], list[dict]]:
+def fetch_ytdlp_uploads(sources: list[dict], timeout: int = 20, today: date | None = None) -> tuple[list[dict], list[dict]]:
     """Collect public uploads through the free yt-dlp extractor, without an API key."""
     rows, errors = [], []
+    observed_today = today or datetime.now(timezone.utc).date()
     for source in sources:
         if not isinstance(source, dict):
             errors.append({"name": "unnamed", "reason": "source entry must be an object"})
@@ -181,33 +185,39 @@ def fetch_ytdlp_uploads(sources: list[dict], timeout: int = 20) -> tuple[list[di
             errors.append({"name": name, "reason": "yt-dlp returned invalid JSON"})
             continue
         entries = payload.get("entries", []) if isinstance(payload, dict) else []
-        if not isinstance(entries, list):
-            errors.append({"name": name, "reason": "yt-dlp response did not contain an entries list"})
+        if not isinstance(entries, list) or not entries:
+            errors.append({"name": name, "reason": "yt-dlp response contained no public upload entries"})
             continue
+        before_count = len(rows)
         for entry in entries:
             if not isinstance(entry, dict):
                 continue
             title = str(entry.get("title") or "").strip()
             video_id = str(entry.get("id") or "").strip()
             upload_date = str(entry.get("upload_date") or "").strip()
+            date_basis = "published"
             try:
                 if re.fullmatch(r"\d{8}", upload_date):
                     observed = date.fromisoformat(f"{upload_date[:4]}-{upload_date[4:6]}-{upload_date[6:8]}")
                 else:
                     timestamp = entry.get("timestamp")
-                    if not isinstance(timestamp, (int, float)):
-                        continue
-                    observed = datetime.fromtimestamp(timestamp, timezone.utc).date()
+                    if isinstance(timestamp, (int, float)):
+                        observed = datetime.fromtimestamp(timestamp, timezone.utc).date()
+                    else:
+                        observed = observed_today
+                        date_basis = "observed"
             except (ValueError, OverflowError, OSError):
-                continue
+                observed = observed_today
+                date_basis = "observed"
             if not title or not re.fullmatch(r"[A-Za-z0-9_-]{6,20}", video_id):
                 continue
             row = {
                 "name": name,
                 "platform": "YouTube",
-                "observation": "New public video: " + title,
+                "observation": ("Latest public video in channel feed: " if date_basis == "published" else "Latest public video observed in channel feed; upload date unavailable: ") + title,
                 "source_url": "https://www.youtube.com/watch?" + urlencode({"v": video_id}),
                 "observed_at": observed.isoformat(),
+                "date_basis": date_basis,
             }
             if studio_channel:
                 row["studio_channel"] = studio_channel
