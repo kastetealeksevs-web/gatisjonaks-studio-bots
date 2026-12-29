@@ -133,3 +133,56 @@ test("Authorized Telegram /atskaite sends a read-only report", async () => {
   assert.match(sent.text, /BUSINESS_STATUS_MARKER/);
   assert.match(sent.text, /#205/);
 });
+
+
+test("/agent runs a bounded read-only AI decision and never dispatches workflows", async () => {
+  const calls = [];
+  globalThis.fetch = async (input, init = {}) => {
+    const url = String(input);
+    const method = init.method || "GET";
+    calls.push({ url, method, body: init.body });
+    if (url.includes("/actions/runs?per_page=12")) {
+      return new Response(JSON.stringify({ workflow_runs: [] }), { status: 200 });
+    }
+    if (url.includes("/contents/docs/BUSINESS_STATUS.md")) {
+      return new Response(JSON.stringify({ content: Buffer.from("verified status").toString("base64") }), { status: 200 });
+    }
+    if (url.includes("/issues/1")) {
+      return new Response(JSON.stringify({ title: "Next task", body: "Run tests", state: "open" }), { status: 200 });
+    }
+    throw new Error("Unexpected request: " + url);
+  };
+  let used = 0;
+  let aiCalls = 0;
+  const env = {
+    GITHUB_TOKEN: "read-only-token",
+    STUDIO_STATE: {
+      async get() { return String(used); },
+      async put(_key, value) { used = Number(value); },
+    },
+    AI: {
+      async run(model, input) {
+        aiCalls += 1;
+        assert.match(model, /granite/);
+        assert.match(input.messages[1].content, /verified status/);
+        return { choices: [{ message: { content: JSON.stringify({
+          action: "none", reason: "No safe task is ready",
+        }) } }] };
+      },
+    },
+  };
+  const reply = await handleCommand("/agent", env);
+  assert.match(reply, /AI aģents pārbaudīja Studio/);
+  assert.equal(aiCalls, 1);
+  assert.equal(used, 1);
+  assert.ok(calls.length >= 3);
+  assert.ok(calls.every(call => call.method === "GET"));
+  assert.equal(calls.some(call => call.url.includes("/dispatches")), false);
+});
+
+test("/agent stops safely when its required AI or state binding is missing", async () => {
+  await assert.rejects(
+    () => handleCommand("/agent", { GITHUB_TOKEN: "read-only-token" }),
+    /STUDIO_STATE/,
+  );
+});
