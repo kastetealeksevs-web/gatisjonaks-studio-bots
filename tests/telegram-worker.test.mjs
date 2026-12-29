@@ -84,8 +84,8 @@ test("/dziesma creates and stores a local multilingual campaign without GitHub d
 
 test("/boti reports the current 11 working and 2 partial modules", async () => {
   const reply = await handleCommand("/boti", {});
-  assert.match(reply, /Working \(12\)/);
-  assert.match(reply, /Partial \(1\)/);
+  assert.match(reply, /Working \(13\)/);
+  assert.match(reply, /Partial \(0\)/);
   assert.match(reply, /Voice/);
   assert.match(reply, /Telegram Control/);
 });
