@@ -355,3 +355,14 @@ FINAL VERIFIED STATE — 2026-12-29 06:16 UTC
 - Telegram Worker Node tests #6: success https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462597760
 - Cloudflare deployment: eeaab7f6e0604f22a466550654ee84f2; Worker health endpoint online; AI/KV/secret bindings preserved.
 - 11 working, 2 partial: Competitor waits for free SCRIPTHAUL_API_KEY GitHub secret; Telegram workflow dispatch waits for Cloudflare GITHUB_TOKEN Actions:write.
+
+LIVE BUSINESS CHECK — 2026-12-29 06:15 UTC
+- Latest evidence report: reports/platform_metrics_snapshot_2026-12-29.md
+- TikTok @gatisonaks: 41 followers, 4 public videos, 565 total views across those videos, 4 likes, 3 shares.
+- Instagram @gatisonaks: 237 followers; 492 views and 15 interactions for 26–29 Dec; daily reach values 103/201/19 (not unique period reach).
+- Four YouTube channel identities are connected; Kid stats API returned 0 subscribers, 1 video, 0 views. Other YouTube list/stats requests are quota/access blocked.
+- Music Drive folder: three items; no original audio MIME files found. Music inventory has RISE ABOVE and MOTIVATION named; 11 titles and original masters remain unknown.
+- Revenue ledger is empty, €0 verified. Ko-fi Commission checkout/payout is unverified.
+- CI evidence: Studio Bot Tests #253 passed 79 tests; Telegram Worker Tests #6 passed.
+- Bot registry: 11 working within tested scope, 2 partial. Competitor needs free SCRIPTHAUL_API_KEY; Telegram /turpinat needs GITHUB_TOKEN Actions:write.
+- Do not claim viral reach, revenue, finished premium videos or 24/7 publishing. The business goal remains IN_PROGRESS.
