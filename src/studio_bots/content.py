@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -58,7 +59,20 @@ def generate_caption(item: dict) -> str:
     return " ".join(pieces)
 
 
+VALID_STATUSES = {"idea", "script_ready", "asset_ready", "qa_passed", "ready_to_publish", "published"}
+
+
+def parse_language_codes(value: str) -> list[str]:
+    normalized = str(value or "").strip().lower()
+    codes = list(dict.fromkeys(re.findall(r"(?<![a-z])(lv|ru|en)(?![a-z])", normalized)))
+    if not codes:
+        raise ValueError("language must specify at least one supported code: lv, ru or en")
+    return codes
+
+
 def prepare_content_package(item: dict) -> dict:
+    if not isinstance(item, dict):
+        raise ValueError("Content item must be a JSON object")
     missing = sorted(REQUIRED - set(item))
     if missing:
         raise ValueError("Missing content fields: " + ", ".join(missing))
@@ -66,13 +80,23 @@ def prepare_content_package(item: dict) -> dict:
     language = str(item["language"]).strip().lower()
     if channel not in CHANNEL_TAGS:
         raise ValueError("Unknown Studio channel: " + (channel or "(empty)"))
-    if language not in LANGUAGE_NOTES:
-        raise ValueError("language must be lv, ru or en")
+    languages = parse_language_codes(language)
     title = str(item["title"]).strip()
+    content_id = str(item["id"]).strip()
+    if not content_id:
+        raise ValueError("Content id must not be empty")
     if not title:
         raise ValueError("Title must not be empty")
-    caption = str(item.get("caption") or "").strip() or generate_caption(item)
-    raw_tags = item.get("hashtags") or CHANNEL_TAGS.get(str(item["channel"]).strip(), [])
+    status = str(item["status"]).strip()
+    if status not in VALID_STATUSES:
+        raise ValueError("Unsupported content status: " + (status or "(empty)"))
+    captions_by_language = {
+        code: generate_caption({**item, "channel": channel, "language": code, "title": title})
+        for code in languages
+    }
+    supplied_caption = str(item.get("caption") or "").strip()
+    caption = supplied_caption or captions_by_language[languages[0]]
+    raw_tags = item.get("hashtags") or CHANNEL_TAGS[channel]
     if not isinstance(raw_tags, list):
         raise ValueError("hashtags must be a list")
     hashtags = []
@@ -82,17 +106,28 @@ def prepare_content_package(item: dict) -> dict:
             hashtags.append(cleaned)
     if not hashtags:
         raise ValueError("At least one hashtag is required")
-    if item["status"] == "published" and not item.get("published_platforms"):
-        raise ValueError("Published content requires platform evidence")
+    if not isinstance(item["publish_approved"], bool):
+        raise ValueError("publish_approved must be a boolean")
+    if status == "published":
+        platforms = item.get("published_platforms")
+        urls = item.get("platform_urls")
+        if not isinstance(platforms, list) or not platforms or not isinstance(urls, dict):
+            raise ValueError("Published content requires platform names and permalink evidence")
+        for platform in platforms:
+            link = str(urls.get(platform, "")).strip()
+            if not str(platform).strip() or not link.startswith("https://"):
+                raise ValueError("Each published platform requires a public HTTPS permalink")
     return {
-        "content_id": item["id"],
+        "content_id": content_id,
         "channel": channel,
         "title": title,
         "language": language,
+        "languages": languages,
         "caption": caption,
+        "captions_by_language": captions_by_language,
         "hashtags": hashtags,
-        "status": item["status"],
-        "publish_approved": item["publish_approved"] is True,
+        "status": status,
+        "publish_approved": item["publish_approved"],
         "publication_action": "not_performed",
         "note": "Caption and metadata are generated only from supplied fields and channel templates. No account is accessed and nothing is published.",
     }
