@@ -418,3 +418,26 @@ RENDER RECOVERY — 2026-12-29 06:42 UTC
 - Cloud Video Factory install steps are now bounded (apt update 8m, apt install 12m); concurrency cancel-in-progress is enabled to replace stuck runs.
 - New render run #52466518993 is queued/pending; previous #52463676916 remained in_progress. No final video artifact yet.
 - Workflow code/test run #52466519007 is in_progress. Verify success and artifact before marking Mechanic video complete.
+
+
+SESSION UPDATE — 2026-12-29 19:40 UTC
+
+VERIFIED MUSIC OUTPUT
+- Found the real approved source teaser in the connected owner's Music Drive folder: Gatisjonak_Music_Rise_Above_Reel_v1.mp4 (30 sec, 720x1280, H.264/AAC). Downloaded its actual bytes through the active Google Drive connection.
+- Rendered an unpublished 15-second Latvian pre-release teaser from the real source, retaining its original soundtrack. Added the RISE ABOVE title and CTA for 2 January 2027 at 18:00 Ireland time.
+- Saved a separate file in the existing Music Drive folder: https://drive.google.com/file/d/1x4ZawXCcPWek7xx557Bt-ZqL8Z8iTq25/view. Verified it exists as video/mp4, 3,939,224 bytes, in the intended folder. Source untouched.
+- Technical QA: 15.00 seconds, H.264 720x1280 at 30 fps, AAC stereo 48 kHz, full FFmpeg decode exit code 0, mean audio -22.9 dB, peak -6.2 dB. No clipping or decode errors. State READY_FOR_QA, not publish-ready. Human visual/playback review still pending. Full song must remain private until 2027-01-02 18:00 Ireland time.
+- Queue updated with the external draft link, source file ID, technical QA and publish_approved=false. Evidence report: reports/content_production_evidence_2026-12-29.md.
+
+MECHANIC CLOUD VIDEO FACTORY
+- Scheduled run 52564639623 completed successfully and created 4.88 MB artifact 18166830927 with LV/RU/EN 8-second MP4s. Technical streams, resolution, duration and audio levels were checked. This is a working prototype, not final premium content.
+- Improved 3D flow geometry and camera motion in ffd8d0cc9ca0cf4f000ac2844e5dd70a9307a15d. Added burned-in LV/RU/EN captions and title overlays in f8d8341ff6f15d5dd3c1b332a567f00ac80f5679. CI passed: 52598281003 and 52598322623.
+- Blender 5 error in run 52597128849: `AttributeError: 'Action' object has no attribute 'fcurves'`. Fixed in 9818a351dab312c02667990462178fb6deb9599f by removing unsupported Action.fcurves access. Render run 52598322653 is still in progress at handoff.
+- A first 1080p local sandbox render attempt was killed with exit -9 and left a 48-byte partial output; partial file removed. Retried at native 720x1280 with one thread and ultrafast preset; the Music teaser succeeded. No duplicate external writes occurred.
+- Cloud factory schedule is 08:15 UTC daily. One scheduled run has succeeded; GitHub may delay scheduled starts. Public standard runners remain the €0 route, with artifact retention/storage limits.
+
+NEXT
+1. Check run 52598322653 until final state. If success, download and inspect the new artifact; require actual LV/RU/EN caption/title overlays and valid audio streams.
+2. Complete full visual/playback QA on the Music teaser draft; keep unpublished until required owner approval.
+3. Move to Fun EP02 and Kid V2 proof renders after Mechanic's corrected render is verified. Do not invent original Music audio or bypass child-safety review.
+4. Preserve all 13 bots, Worker, secrets, bindings, accounts and existing schedules.
