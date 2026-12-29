@@ -1,0 +1,49 @@
+# Gatisjonak Music — 13-song catalogue inventory
+
+**Inventory state:** IN_PROGRESS / source verification required.
+**Owner-reported catalogue size:** 13 songs on the channel.
+**Verified from current accessible project evidence:** RISE ABOVE is a named release in the current campaign. The exact titles of the other 12 songs and their original master files are not present in the accessible repository/Drive inventory.
+**Important:** Do not confuse the Gatisjonak Music channel with similarly named external artists. Do not import unrelated catalogue titles. Do not edit or replace pre-2020 videos.
+
+## Track register
+
+| Slot | Exact title | Evidence | Original master | Rights/credits | Teaser status |
+|---:|---|---|---|---|---|
+| 01 | RISE ABOVE | Current Studio release campaign and Drive video asset | Master audio not independently located | Owner confirmation required | … rebuild teaser with actual master audio |
+| 02 | Awaiting source | Not yet verified | Not located | Not checked | X |
+| 03 | Awaiting source | Not yet verified | Not located | Not checked | X |
+| 04 | Awaiting source | Not yet verified | Not located | Not checked | X |
+| 05 | Awaiting source | Not yet verified | Not located | Not checked | X |
+| 06 | Awaiting source | Not yet verified | Not located | Not checked | X |
+| 07 | Awaiting source | Not yet verified | Not located | Not checked | X |
+| 08 | Awaiting source | Not yet verified | Not located | Not checked | X |
+| 09 | Awaiting source | Not yet verified | Not located | Not checked | X |
+| 10 | Awaiting source | Not yet verified | Not located | Not checked | X |
+| 11 | Awaiting source | Not yet verified | Not located | Not checked | X |
+| 12 | Awaiting source | Not yet verified | Not located | Not checked | X |
+| 13 | Awaiting source | Not yet verified | Not located | Not checked | X |
+
+## Files already located
+- [Rising Above.mp4](https://drive.google.com/file/d/1xtUsRuZfEPJ8D8NS67lF96CSTQFDIzaq/view) — video file, not confirmed as the original audio master.
+- [RISE ABOVE Reel v1](https://drive.google.com/file/d/1blwb3qwwa9_bAfCk2-oWThVSe1B9idkk/view) — existing teaser video; not the corrected audio-led teaser.
+- [Still Standing assets ZIP](https://drive.google.com/file/d/1qytMMrh0gtMcR0G4T2ab1SaiJWvj4SxX/view) — archive contains a short MP4 and thumbnail, not a verified master audio file.
+- Drive search on 29 Dec 2026 returned no audio-MIME files. This is a limitation of the searched Drive inventory, not proof that masters do not exist elsewhere.
+
+## Required source recovery
+1. Open the correct [Gatisjonak Music YouTube channel](https://www.youtube.com/@gatisjonak) and capture the exact titles and URLs of all 13 owner-confirmed tracks. Do not infer the catalogue from another artist with a similar name.
+2. For each title, record whether it is an original song, instrumental, remix or video-only upload.
+3. Locate the corresponding original WAV/MP3/master in the owner's archive or authorised distributor. A YouTube playback/download is not a substitute for the original master or proof of rights.
+4. Record writer, composer, performer, producer and sample/licence status where relevant. Leave unknown fields blank until confirmed.
+5. Keep all pre-2020 videos untouched. Only create new derivative teaser assets from files the owner has rights to use.
+
+## Per-track production gate
+- Exact title and public source URL verified.
+- Original master audio located and playback checked.
+- Composition and sound-recording rights cleared for the intended use.
+- Best 8–15 second hook selected from the actual audio, with start/end time logged.
+- Short visual story matches the track's real mood and lyrics; no invented song meaning.
+- 9:16 export, clean audio sync, captions/metadata and visual QA.
+- Publish only after owner approval for the destination account.
+
+## Current conclusion
+The 13-slot catalogue framework is now recorded, but the 13-title inventory is **not complete**. Only RISE ABOVE is currently evidenced in this Studio campaign context. The next required source is the actual Music channel's Videos/Shorts list or the owner's original track archive.
