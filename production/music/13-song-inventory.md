@@ -2,7 +2,7 @@
 
 **Inventory state:** IN_PROGRESS / source verification required.
 **Owner-reported catalogue size:** 13 songs on the channel.
-**Verified from current accessible project evidence:** RISE ABOVE is a named release in the current campaign. The exact titles of the other 12 songs and their original master files are not present in the accessible repository/Drive inventory.
+**Verified from current accessible project evidence:** RISE ABOVE is a named release in the current campaign. The exact titles of the other 11 songs and their original master files are not present in the accessible repository/Drive inventory.
 **Important:** Do not confuse the Gatisjonak Music channel with similarly named external artists. Do not import unrelated catalogue titles. Do not edit or replace pre-2020 videos.
 
 ## Track register
