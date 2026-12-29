@@ -201,3 +201,7 @@ Verified module registry: 11 working, 2 partial/blockers (Competitor source IDs;
 
 ### Competitor feed status correction — 2026-12-29 06:09 UTC
 Four provisional reference channel IDs were added to data/market_signals.json (TheFatRat, FailArmy, CoComelon, ChrisFix). Live health workflow #4 completed successfully as a diagnostic, but the four direct YouTube RSS calls returned HTTP 503 and accepted_count=0. Do not mark the data feed operational until a reachable source is found. https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52461953670
+
+
+### Telegram Worker final deployment — 2026-12-29 06:10 UTC
+Deployed Worker version 9e303c6368404051a657e720cbb0c9fc. /dziesma now builds and stores a multilingual campaign draft in KV; /atskaite is read-only. /turpinat remains blocked by missing Actions:write. Node Worker CI #5 success. Live Worker health endpoint returned online. https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462032061
