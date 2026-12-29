@@ -90,6 +90,78 @@
       "asset_path": "",
       "publish_approved": false,
       "production_brief": "production/music/rise-above-daily-shorts.md"
+    },
+    {
+      "id": "kid-bunny-counts-stars",
+      "channel": "Gatisjonaks Kid",
+      "series": "Zaķis skaita zvaigznes",
+      "title": "Zaķis skaita zvaigznes",
+      "language": "lv/ru/en audio",
+      "status": "script_ready",
+      "caption": "Zaķis šovakar skaita zvaigznes. Saskaitīsim kopā!",
+      "hashtags": [
+        "GatisjonaksKid",
+        "KidsCartoon",
+        "ZaķisSkaitaZvaigznes"
+      ],
+      "asset_path": "",
+      "publish_approved": false,
+      "production_brief": "production/kid/zakis-skaita-zvaigznes.md",
+      "production_note": "30 sec 9:16; four 8-sec Flow clips with final clip trimmed to 6 sec; separate LV/RU/EN voice tracks; no subtitles."
+    },
+    {
+      "id": "music-13-song-teaser-framework",
+      "channel": "Gatisjonak Music",
+      "series": "13-song cinematic teaser campaign",
+      "title": "13 original songs | cinematic teaser framework",
+      "language": "per original track",
+      "status": "idea",
+      "caption": "Each original track gets its own short visual story based on its real audio and emotional character.",
+      "hashtags": [
+        "GatisjonakMusic",
+        "OriginalMusic",
+        "CinematicTeaser"
+      ],
+      "asset_path": "",
+      "publish_approved": false,
+      "production_brief": "production/music/13-song-teaser-template.md",
+      "production_note": "Framework only. Inventory the 13 song titles and approved masters before writing track-specific scripts. Do not edit pre-2020 videos."
+    },
+    {
+      "id": "fun-music-integration",
+      "channel": "Gatisjonaks Fun",
+      "series": "Existing Fun series",
+      "title": "Integrate original Music track into an existing Fun episode",
+      "language": "lv",
+      "status": "idea",
+      "caption": "An original Gatisjonak Music track becomes an in-story sound source in an existing Fun episode.",
+      "hashtags": [
+        "GatisjonaksFun",
+        "GatisjonakMusic",
+        "OriginalMusic"
+      ],
+      "asset_path": "",
+      "publish_approved": false,
+      "production_brief": "production/fun/music-integration-guide.md",
+      "production_note": "Sound integration into an existing series, not a new standalone film. Select track only after checking the original Music catalogue."
+    },
+    {
+      "id": "mechanic-opel-coolant-level-lifehack",
+      "channel": "Gatisjonaks Mechanic",
+      "series": "Praktisk garāžas lifehack",
+      "title": "Opel: pārbaudi dzesēšanas šķidruma līmeni droši",
+      "language": "lv",
+      "status": "script_ready",
+      "caption": "Opel dzesēšanas šķidruma līmeni pārbaudi tikai ar pilnībā aukstu motoru. Ja līmenis regulāri krītas, pārbaudi noplūdi.",
+      "hashtags": [
+        "Opel",
+        "GatisjonaksMechanic",
+        "AutoLifehack"
+      ],
+      "asset_path": "",
+      "publish_approved": false,
+      "production_brief": "production/mechanic/opel-coolant-level-lifehack.md",
+      "production_note": "General safety guidance only; verify exact model/year and coolant specification against the owner's manual before production."
     }
   ]
 }

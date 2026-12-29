@@ -1,0 +1,89 @@
+# Gatisjonaks Studio — progress ledger, 26–29 December 2026
+
+**Owner budget:** €0.  
+**Primary goal:** build the complete Studio business, produce publishable content for all four channels, establish lawful distribution and obtain the first real, evidenced income.  
+**Status rule:** ✓ verified artifact/action; … in progress, reported or awaiting QA; X not started; BLOCKED external dependency. A file existing is not proof of publication or quality.
+
+## 1. Day-by-day work
+
+| Date | Work | Status | Evidence / qualification |
+|---|---|:---:|---|
+| 26.12 | Gatisjonak Music launch package created | ✓ | [Music launch document](https://docs.google.com/document/d/1BjelZ3hvLrvBfAPDqIjww3b6QQP_-FggW99jyYKDIzc/edit) |
+| 26.12 | Still Standing asset package created | ✓ | [ZIP in Drive](https://drive.google.com/file/d/1qytMMrh0gtMcR0G4T2ab1SaiJWvj4SxX/view); contains a short MP4 and thumbnail, not an audio master |
+| 26.12 | Early Fun, Kid and Mechanic MP4 drafts stored | ✓ | Drive files: [Fun garage episode](https://drive.google.com/file/d/1ntKcfleH-F7Qnjkvp7LdYzgZthJ-EMc7/view), [Kid Missing Blue](https://drive.google.com/file/d/11eJr1xj-cCB2ryJEeW1ru7nSna9Rf2J9/view), [Mechanic hot coolant](https://drive.google.com/file/d/1tnfXMDukunwskjMeFNDjGXxoAjDpRiuV/view). Existence verified; not public-publishing evidence. |
+| 26.12 | RISE ABOVE full video file stored | … | [Rising Above.mp4](https://drive.google.com/file/d/1xtUsRuZfEPJ8D8NS67lF96CSTQFDIzaq/view). File existence only; release package and final rights/QA still need confirmation. |
+| 27.12 | Four YouTube channel identities appear in connected account metadata | ✓ | Handles/IDs returned by connected accounts: Music/main @gatisjonak, Fun @gatisjonaksfun, Kid @gatisjonakskid, Mechanic @gatisjonaksmechanic. Video inventory API later returned 403/quota errors, so public upload counts were not verified. |
+| 27.12 | Fun episode assets stored | ✓ | [Full 2-minute MP4](https://drive.google.com/file/d/17Eieb2G57Ep4j5mV6QV8xod3kkK-8cSZ/view), [Short draft](https://drive.google.com/file/d/1KxVBZC0dlVc5n9DUR-diY68oobTX5ZFg/view). |
+| 27.12 | Kid video assets stored | ✓ | [The Missing Blue Enhanced](https://drive.google.com/file/d/1FJn6biKtGyvrCUEmmAJNydoliB27Wdlj/view) and [original version](https://drive.google.com/file/d/11eJr1xj-cCB2ryJEeW1ru7nSna9Rf2J9/view). |
+| 27.12 | Mechanic video assets stored | ✓ | [Why Engines Overheat 3D v2](https://drive.google.com/file/d/1uRcwg-8YMYRGFELJXwWbZhdqjs8KTdwT/view), [Cooling System Test](https://drive.google.com/file/d/1lscef4XleJFxsfR5gM7dRAljtj1eG9R7/view), [Hot Coolant Enhanced](https://drive.google.com/file/d/1wcLtivnsTmmjFeFw0IvJDwGLcZDeHPtR/view). |
+| 27.12 | RISE ABOVE Reel v1 stored | ✓ | [Drive MP4](https://drive.google.com/file/d/1blwb3qwwa9_bAfCk2-oWThVSe1B9idkk/view). This is an existing version, not the requested corrected teaser. |
+| 27.12 | Fun episode 1 TikTok publication | … | Repo queue records owner-confirmed TikTok publication. Public URL not recorded in the queue. |
+| 27.12 | Telegram /status and /boti | ✓ | Owner confirmed both commands responded. /boti output is a static registry, not live health tests for all modules. |
+| 28.12 | GitHub project status, operations, monetization and production docs | ✓ | Repository documentation and content queue exist. Some sections are stale and are being reconciled in this update. |
+| 28.12 | 6-second Blender/FFmpeg Mechanic prototype rendered in GitHub Actions | ✓ | [Cloud Video Factory run](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52367638500). Technical prototype only, not a finished premium episode. |
+| 28.12 | Production audit and tests | ✓ | [Studio Bot Tests run](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52381854170). A successful audit/test run does not mean media is produced. |
+| 28.12 | Wan 2.2 + ComfyUI on Kaggle | … | Owner/Astro reported GPU access restored, but the first generation crashed from RAM pressure. No finished Wan MP4 verified. |
+| 29.12 | “Zaķis skaita zvaigznes” Kid script and three-language voice plan | ✓ | Script and four Flow prompts saved in production/kid/zakis-skaita-zvaigznes.md. Video not generated. |
+| 29.12 | 13-song cinematic Music teaser framework | ✓ | Saved in production/music/13-song-teaser-template.md. Track-specific scripts still require the real track inventory/audio. |
+| 29.12 | Music-in-Fun integration rule | ✓ | Saved in production/fun/music-integration-guide.md. This is sound integration into existing series, not a new film. |
+| 29.12 | First Opel Mechanic lifehack brief | ✓ | Saved in production/mechanic/opel-coolant-level-lifehack.md. Script only; video not generated. |
+| 29.12 | Sample Kid/Mechanic MP4 technical inspection | ✓ | Kid sample: 16 s, 720×1280, 30 fps, H.264 + AAC stereo. Mechanic sample: 9 s, 720×1280, 18 fps, H.264 + AAC stereo. Technical metadata only; visual/factual QA remains. |
+| 29.12 | YouTube upload inventory and statistics | BLOCKED | Connected YouTube listing calls returned 403 access errors; statistics calls returned quotaExceeded. Use public/manual channel review when API quota resets; do not infer empty channels from the API error. |
+| 29.12 | Music audio masters inventory in Drive | … | Drive search found no files with audio MIME types. Music folder contains RISE ABOVE Reel v1, Still Standing ZIP (short MP4 + thumbnail) and launch document. Owner reports 13 songs on the channel; titles/masters still need inventory from the channel or owner archive. |
+| 29.12 | Ko-fi €25 Commission offer | … | Owner/Astro reports it is live: https://ko-fi.com/c/eaac879ca9. Repo configuration still says setup_required; public page could not be independently opened here. Verify account and purchase flow. |
+| 29.12 | First cleared customer payment | X | data/revenue.csv has no income rows. No real payment evidence yet. |
+
+## 2. Whole-business workstream status
+
+| Workstream | Status | Next concrete step |
+|---|:---:|---|
+| Four-channel brand and content rules | ✓ | Apply the current owner instructions consistently. |
+| Studio website | … | Verify live URL, four channel links, mobile layout and working contact/offer path. Earlier Vercel READY report alone is insufficient. |
+| Music: 13 songs | … | Inventory all 13 titles and original masters; preserve all pre-2020 videos untouched. |
+| Music: RISE ABOVE | … | Rebuild teaser with the real song excerpt and moving video; prepare the 2 Jan 2027, 18:00 Ireland release package. |
+| Music: 13 cinematic teasers | … | Create one track-specific story for each song after listening to the actual audio. |
+| Fun | … | Verify episode 2/teaser URLs; continue each series daily or every 3 days; integrate Music tracks naturally into existing episodes. |
+| Kid | … | QA the existing Drive drafts; generate “Zaķis skaita zvaigznes” in LV/RU/EN voice versions, no subtitles; publish first approved video. |
+| Mechanic | … | QA existing drafts; create rural-style practical lifehacks, starting Opel, Volkswagen, Ford, Volvo, BMW and Nissan; publish first approved video. |
+| Ko-fi/PayPal | … | Resolve the mismatch between the reported live €25 offer and stale repo config; verify purchase path and payout route without making a real charge. |
+| First customer and revenue | X | Prepare portfolio/offer, conduct legitimate targeted outreach and record only cleared payments. |
+| Telegram Control | ✓/… | Worker deployed; owner confirmed /status and /boti. Test every command end-to-end. |
+| Telegram /atskaite | BLOCKED | Update Cloudflare GITHUB_TOKEN through the secure owner-authorized path with Actions read/write, Contents read and Issues read; then test workflow dispatch and artifact. Never paste token into chat. |
+| Other 12 bot modules | … | Each needs a real function, integration, successful test, evidence and error handling. |
+| Same-chat autonomous controller | BLOCKED | No supported external send/read loop into this exact ChatGPT conversation has been verified. Do not claim 24/7 or per-session autonomy. |
+| Video generation | … | Use Google Flow daily credits if actually available; otherwise Kaggle Wan 2.2 with reduced VRAM settings, or Python/FFmpeg/Blender CPU route. No paid fallback. |
+| Publishing and analytics | … | Verify account identity and permissions; API inventory currently blocked by quota/403. Keep manual approval gates. |
+| Monetization eligibility | … | Check each platform inside its own Studio dashboard; do not claim programme eligibility or earnings until visible. |
+
+## 3. New owner rules to apply
+
+- Budget stays €0 until the first real, verified income.
+- If Astro or ChatGPT hits a limit, immediately switch to an available free alternative or build the missing tool with Python/FFmpeg. Never stop at merely reporting a limit.
+- Fun: humor videos; each series gets a new episode daily or every 3 days.
+- Kid: songs and cartoons organized by age category; “Zaķis skaita zvaigznes” uses separate LV/RU/EN voice tracks and no subtitles.
+- Mechanic: practical, rural-style lifehacks; begin with Opel, Volkswagen, Ford, Volvo, BMW and Nissan.
+- Music: all 13 songs matter, not only RISE ABOVE. Pre-2020 videos are memories and must not be changed.
+- Do not chase advertising buyers on newly opened channels. Build original content and audience first.
+- After every task, check: are we still moving toward the Studio business goal, what remains incomplete in this ledger, and what is the next concrete step. Astro must do the same.
+
+## 4. Today’s execution order
+
+1. Fix /atskaite permissions through the secure Cloudflare secret workflow; no token in chat.
+2. Run visual and audio QA on existing Kid and Mechanic MP4s; choose the best safe first publication candidate for each.
+3. Generate and finish the first Kid three-language video using free Flow credits or a free alternative.
+4. Finish the first Mechanic Opel lifehack video.
+5. Rebuild the RISE ABOVE teaser using the real original song audio.
+6. Verify Ko-fi/PayPal purchase path and start targeted client outreach.
+7. Inventory the 13 Music tracks and prepare individual teaser scripts.
+8. Continue testing the 12 partial bot modules one at a time.
+
+## 5. Evidence and limits
+
+- Repository: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots
+- Canonical status: docs/BUSINESS_STATUS.md
+- Continuation handoff: STUDIO_CONTINUATION.txt
+- Content queue: data/content_queue.json
+- Telegram Worker code: cloudflare/telegram-worker.js
+- The latest Controlled Studio Continuation run 52413142220 completed successfully, but it ran only the Python project audit and unit tests and produced no workflow artifact. It is not proof of new content or a completed controller.
+- YouTube API quota/access failures do not prove that a channel has no uploads.
+- A Drive MP4 is a stored asset, not a published video.

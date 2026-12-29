@@ -340,3 +340,54 @@ Svarīgi: Telegram bots + GitHub audita palaidējs + ikdienas ChatGPT automatiz�
 
 
 19:22 UTC status correction: run 52367638500 has completed dependency installation and is now actively executing `Render 3D vertical short`. The job has not yet uploaded an artifact; MP4 remains unverified. https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52367638500
+
+
+## 17. Pilna biznesa pārbaude un Gata norādījumi — 2026-12-29 04:xx UTC
+
+Pilnā dienu tabula un pierādījumi: [PROGRESS_LEDGER_2026-12-29.md](PROGRESS_LEDGER_2026-12-29.md).
+
+### Jaunākā Drive satura inventarizācija
+- Kid: atrasti Gatisjonaks_Kid_The_Missing_Blue_Enhanced_v1.mp4 un Kids_Animation_The_Missing_Blue.mp4. Pirmais MP4 tehniski pārbaudīts: 16 s, 720×1280, 30 fps, H.264 + AAC stereo. Abi ir Drive faili, nevis publiskas kanāla publikācijas.
+- Mechanic: atrasti Gatisjonaks_Mechanic_Why_Engines_Overheat_3D_v2.mp4, Mechanic_Cooling_System_3D_Test_v1.mp4, Gatisjonaks_Mechanic_Hot_Coolant_Enhanced_v1.mp4 un Auto_Repair_Hot_Coolant_Safety.mp4. Pirmais tehniski pārbaudīts: 9 s, 720×1280, 18 fps, H.264 + AAC stereo. Vizuālā/tehniskā satura QA vēl nav pabeigta.
+- Fun: Drive satur 2 minūšu pilno EP01 failu, īso draftu un citus Fun MP4. Gatis/Astro vēlāk ziņoja par 3:20 YouTube versiju un EP02/teaser publikāciju; šie jaunākie URL jāreģistrē un jāpārbauda atsevišķi.
+- Music: Music Drive mapē atrasts RISE ABOVE Reel v1, Still Standing ZIP (iekšā ir īss MP4 un thumbnail) un Music launch dokuments. Drive audio MIME meklēšana atgrieza 0 failu. Gatis ziņo, ka Music kanālā ir 13 dziesmas; to pilns nosaukumu/master saraksts vēl jāiegūst no kanāla vai īpašnieka arhīva. Pirms 2020. gada video neaiztikt.
+- Google Drive casino_app mape ir vecais atsevišķais projekts, nevis Gatisjonaks Studio satura krātuve; to neizmantot kā Studio aktīvo mapi.
+
+### Jaunākā YouTube/Ko-fi pārbaude
+- Savienoto YouTube kontu metadatos redzami četri kanāli: @gatisjonak, @gatisjonaksfun, @gatisjonakskid, @gatisjonaksmechanic.
+- YouTube video saraksta pieprasījumi atgrieza 403 piekļuves kļūdu; statistikas pieprasījumi atgrieza quotaExceeded. Tas nav pierādījums par tukšu kanālu.
+- Ko-fi €25 Commission lapa ir Astro/Gata ziņota kā publicēta: https://ko-fi.com/c/eaac879ca9. Repozitorija config/monetization.json joprojām rāda setup_required, un neatkarīga lapas pārbaude šajā sesijā neizdevās. Statuss paliek ziņots, līdz pārbaudei.
+- data/revenue.csv nav ienākumu ierakstu. Pirmais reālais maksājums nav pierādīts.
+
+### Telegram un automatizācijas pārbaude
+- Cloudflare arhitektūras pārbaude apstiprina izvietotu Worker gatisjonaks-studio-telegram; tā darbība un konfigurācija ir redzama Cloudflare arhitektūras kartē.
+- Worker kodā /atskaite izsauc weekly-operations.yml dispatch; /turpinat izsauc continue.yml; /status rāda pēdējās astoņas GitHub Actions izpildes; /boti atgriež statisku moduļu sarakstu, nevis dzīvu 13 moduļu veselības testu.
+- /atskaite ziņotā kļūda Resource not accessible by personal access token norāda uz GITHUB_TOKEN tiesību/repouzitorija piekļuves problēmu. Ieteicamās fine-grained PAT tiesības tikai šim repo: Actions read/write, Contents read, Issues read. Tokens jāatjaunina Cloudflare Secret drošā īpašnieka autorizētā ceļā; nekad nelīmēt tokenu sarunā vai GitHub failā.
+- Jaunākais Controlled Studio Continuation run 52413142220 ir success, bet tā job izpildīja tikai Python audit un testus; artefaktu nav. Tas nav pierādījums satura ražošanai vai autonomam ChatGPT controller.
+- Pārējie 12 moduļi paliek partial, līdz katram ir reāla funkcija un veiksmīgs tests.
+- Same-chat per-session controller joprojām BLOCKED: nav atrasts atbalstīts ārējais send/read round-trip šai pašai ChatGPT sarunai.
+
+### Gata jaunie satura noteikumi
+- Fun: humora video; katram seriālam sērija katru dienu vai katru 3. dienu.
+- Kid: dziesmiņas un multenes pēc vecuma kategorijām. Zaķis skaita zvaigznes ir 30 sekunžu scenārijs, 3 valodu audio versijas, bez subtitriem.
+- Mechanic: praktiski lauku/garāžas lifehack; sākumā Opel, Volkswagen, Ford, Volvo, BMW un Nissan.
+- Music: visas 13 dziesmas; katrai atsevišķs filmisks teaser pēc īstā audio. Pirms 2020. gada video ir atmiņas un tos neaiztikt.
+- Reklāmu pārdošana tikko atvērtiem kanāliem nav prioritāte. Pirmais ienākumu ceļš ir reāls tiešais pasūtījums/pakalpojums, nevis reklāmas klientu meklēšana tukšam kanālam.
+
+### Šīs sesijas izveidotie faili un nākamie soļi
+- Kid scenārijs: production/kid/zakis-skaita-zvaigznes.md.
+- Music 13 dziesmu teaser sistēma: production/music/13-song-teaser-template.md.
+- Music integrācija esošajos Fun seriālos: production/fun/music-integration-guide.md.
+- Pirmais Opel lifehack briefs: production/mechanic/opel-coolant-level-lifehack.md.
+- Satura rindā pievienoti attiecīgie jaunie uzdevumi. Visi paliek idea vai script_ready, bez izdomāta MP4/publicēšanas statusa.
+
+### Nākamā precīzā izpilde
+1. Īpašnieks/Astro droši atjaunina Cloudflare GITHUB_TOKEN ar nepieciešamajām repo tiesībām; pēc tam pārbauda /atskaite un reālo artefaktu.
+2. Astro veic vizuālo QA jau esošajiem Kid/Mechanic Drive MP4 un izvēlas pirmo piemēroto kandidātu katram kanālam.
+3. Astro ģenerē Kid trīs valodu versijas un Mechanic Opel lifehack video, izmantojot Flow pieejamos bezmaksas kredītus, Kaggle vai Python/FFmpeg.
+4. Music: apkopo 13 dziesmu nosaukumus un master failus; pārtaisa RISE ABOVE teaser ar īsto audio.
+5. Pārbauda Ko-fi/PayPal pirkuma ceļu, sāk mērķētu klientu uzrunu un ieņēmumus reģistrē tikai pēc saņemta maksājuma pierādījuma.
+6. Turpina 12 moduļus pa vienam ar end-to-end testiem.
+7. Pēc katra uzdevuma atjaunina biznesa ledger un nosauc nākamo konkrēto soli.
+
+Budžets €0. Ja rīkam ir limits vai maksas prasība, nekavējoties pārslēgties uz bezmaksas alternatīvu vai pašu kodu. Bizness neapstājas.

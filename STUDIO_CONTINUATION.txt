@@ -175,3 +175,28 @@ EXPANDED BUSINESS AND INCOME MISSION — OWNER CONFIRMED 2026-12-28
 - Owner-only actions remain reserved to the owner: identity/KYC, tax/legal decisions, account authorisation, accepting contracts/partnership terms, connecting payout/bank/payment accounts, paying fees, and any public publishing or financial commitment that requires explicit consent.
 - The Studio's success metric is not merely views, number of bots, documents or generated plans. Track verified audience growth, qualified leads, actual customer conversations, completed sales, cleared payouts, net revenue, costs and repeatability.
 - This expanded income mission is a permanent part of the primary mission and must be carried into future handoffs, operating rules, plans and status reports. Do not silently drop it or revert to a four-channel-only business scope.
+
+
+SESSION UPDATE — 2026-12-29 04:xx UTC — FULL BUSINESS RECONCILIATION
+- Re-read the canonical business status, continuation handoff, autonomous rules, content queue, Telegram Worker source, production audit implementation and tests.
+- Inspected the current repo head 43a611a86f187a7ec8ca85d7556ba77abc579ba7; latest prior Controlled Studio Continuation run 52413142220 completed successfully. Its only job ran Python project audit and unit tests; it produced no artifact and did not generate or publish content.
+- Drive asset inventory found two Kid MP4s, four Mechanic MP4s, several Fun MP4s and Music teaser assets. Kid sample technical metadata: 16 seconds, 720x1280, 30 fps, H.264 + AAC stereo. Mechanic sample: 9 seconds, 720x1280, 18 fps, H.264 + AAC stereo. Files are stored drafts, not channel publications; visual/content QA remains.
+- Music folder contains Gatisjonak_Music_Rise_Above_Reel_v1.mp4, Gatisjonak_Still_Standing_Assets.zip (short MP4 + thumbnail) and launch document. Drive-wide audio MIME search returned no audio files. Owner reports 13 songs on Music channel; track titles/masters still need inventory. Pre-2020 videos must remain untouched.
+- Four YouTube channel identities are visible in connected account metadata. Video listing returned 403 access errors and statistics returned quotaExceeded; do not infer no uploads from these API errors.
+- Ko-fi €25 Commission offer is reported live at https://ko-fi.com/c/eaac879ca9, but repo monetization config still says setup_required; no independent public-page check or cleared payment was verified. data/revenue.csv is empty.
+- Cloudflare Worker architecture read-only check confirms the deployed Worker and its six-hour schedule. Worker source: /atskaite dispatches weekly-operations.yml; /turpinat dispatches continue.yml; /status returns the last eight GitHub Actions runs; /boti is a static module-status string, not a live health check.
+- /atskaite failure Resource not accessible by personal access token requires a fine-grained GitHub token for this repo with Actions read/write, Contents read, Issues read. Do not expose or rotate the secret in chat. Owner/Astro must update GITHUB_TOKEN via secure Cloudflare Secret controls, then test command and artifact.
+- Twelve modules remain partial. Same-chat per-session controller remains BLOCKED because no supported external send/read path into this exact ChatGPT conversation has been established.
+- Added production briefs for Kid Zaķis skaita zvaigznes (LV/RU/EN voice, no subtitles), Music 13-song teaser framework, Music integration into existing Fun series, and first Opel coolant-level lifehack. Added these items to the content queue. They are briefs only, not finished media.
+- Added full day-by-day progress ledger at docs/PROGRESS_LEDGER_2026-12-29.md.
+- Updated Telegram control documentation with command behavior and minimum token permissions.
+- No secrets, account connections, payout details, public publishing state or pre-2020 Music videos were changed. No paid services used.
+
+NEXT ACTION
+1. Owner/Astro securely updates Cloudflare Worker GITHUB_TOKEN with repository Actions read/write, Contents read, Issues read; then run /atskaite and verify the weekly operations artifact.
+2. Astro visually reviews existing Kid and Mechanic MP4s and chooses a suitable first publication candidate for each. Existing files are not auto-published.
+3. Produce the first Kid LV/RU/EN voice video and first Mechanic Opel lifehack using available free credits/tools or Python/FFmpeg. If any limit appears, switch immediately.
+4. Inventory the 13 Music tracks and original masters; rebuild the RISE ABOVE teaser using real audio.
+5. Verify the reported Ko-fi offer/PayPal path and begin legitimate targeted client outreach. Record income only after a real payment is evidenced.
+6. Continue the 12 partial modules one by one with end-to-end tests.
+7. After every task, re-check the business ledger, remaining incomplete items and exact next action.

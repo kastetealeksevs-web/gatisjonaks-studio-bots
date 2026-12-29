@@ -29,3 +29,25 @@ This Worker is event-driven, not a continuously running process. Telegram calls 
 
 ## Safety
 The Telegram command only starts a workflow_dispatch job. It does not publish to social platforms or spend credits. Publishing remains approval-gated.
+
+## Current command behavior and permission requirements — checked 2026-12-29
+
+- /status: reads the latest eight GitHub Actions workflow runs.
+- /atskaite: dispatches .github/workflows/weekly-operations.yml. A success reply means GitHub accepted the dispatch; the actual run and weekly-operations-brief artifact must still be checked.
+- /turpinat: dispatches .github/workflows/continue.yml, which runs the Python project audit and unit tests. It does not continue this ChatGPT conversation.
+- /boti: currently returns a static text registry. It does not execute live health checks for all 13 modules.
+- /dziesma: dispatches the existing Music campaign workflow.
+- /kanali: returns the channel overview.
+
+## Fine-grained GitHub token permissions
+
+For repository kastetealeksevs-web/gatisjonaks-studio-bots, the Worker calls GitHub endpoints to read workflow runs, read repository files, read issue #1 and dispatch workflows. The GITHUB_TOKEN secret therefore needs repository-scoped permissions:
+- **Actions:** Read and write (read runs and dispatch weekly-operations.yml / continue.yml).
+- **Contents:** Read (read docs/BUSINESS_STATUS.md).
+- **Issues:** Read (read issue #1 for the bounded agent decision).
+
+Do not grant organization-wide access. Do not paste the token into chat or commit it to GitHub. Update the Cloudflare Worker Secret only through the owner's secure account session. After updating, test /atskaite, verify the workflow run, and verify the artifact separately.
+
+## Error handling and truthful status
+
+A Telegram command response is not proof that the downstream workflow completed. A green GitHub audit is not proof that a video was rendered or published. The 13-module registry is not live health monitoring. Record each command, workflow URL, artifact URL and result separately.
