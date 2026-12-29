@@ -85,9 +85,7 @@ cam.location=Vector((3.7,-9.3,2.8))
 cam.rotation_euler=(Vector((0,0,-.05))-cam.location).to_track_quat("-Z","Y").to_euler()
 cam.keyframe_insert(data_path="location",frame=s.frame_end)
 cam.keyframe_insert(data_path="rotation_euler",frame=s.frame_end)
-if cam.animation_data:
- for fc in cam.animation_data.action.fcurves:
-  for kp in fc.keyframe_points: kp.interpolation="BEZIER"
+# Blender's default Bezier interpolation gives the camera move a smooth ease-in/out.
 def area(n,loc,power,color,size,target=(0,0,0)):
  bpy.ops.object.light_add(type="AREA",location=loc);l=bpy.context.object;l.name=n;l.data.energy=power;l.data.color=color;l.data.shape="DISK";l.data.size=size
  l.rotation_euler=(Vector(target)-l.location).to_track_quat("-Z","Y").to_euler()
