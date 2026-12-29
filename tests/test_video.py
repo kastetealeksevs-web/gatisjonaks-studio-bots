@@ -106,5 +106,49 @@ class VideoBotTests(unittest.TestCase):
         self.assertIn("different", result["errors"][0])
 
 
+    def test_rejects_malformed_probe_shapes_without_crashing(self):
+        self.assertFalse(validate_probe(None)["passed"])
+        self.assertFalse(validate_probe({"streams": None})["passed"])
+        self.assertFalse(validate_probe({"streams": ["not-a-stream"]})["passed"])
+
+    def test_requires_h264_aac_and_uses_fallback_frame_rate(self):
+        probe = self.valid_probe()
+        probe["streams"][0]["avg_frame_rate"] = "0/0"
+        probe["streams"][0]["r_frame_rate"] = "30/1"
+        probe["streams"][0]["codec_name"] = "hevc"
+        probe["streams"][1]["codec_name"] = "opus"
+        result = validate_probe(probe)
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["fps"], 30.0)
+        self.assertIn("Video codec must be H.264.", result["errors"])
+        self.assertIn("Audio codec must be AAC.", result["errors"])
+
+    def test_removes_partial_output_when_ffmpeg_fails(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "source.mp4"
+            target = Path(folder) / "failed.mp4"
+            source.write_bytes(b"source")
+            def fake_run(command, **kwargs):
+                target.write_bytes(b"partial")
+                return Mock(returncode=1, stderr="render failed")
+            with patch("studio_bots.video.shutil.which", return_value="/usr/bin/ffmpeg"), \
+                 patch("studio_bots.video.subprocess.run", side_effect=fake_run):
+                result = render_vertical_video(source, target)
+            self.assertFalse(result["passed"])
+            self.assertFalse(target.exists())
+
+    def test_rejects_non_mp4_output_before_running_ffmpeg(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "source.mp4"
+            target = Path(folder) / "vertical.mov"
+            source.write_bytes(b"source")
+            with patch("studio_bots.video.shutil.which", return_value="/usr/bin/ffmpeg"), \
+                 patch("studio_bots.video.subprocess.run") as mocked:
+                result = render_vertical_video(source, target)
+            self.assertFalse(result["passed"])
+            self.assertIn(".mp4", result["errors"][0])
+            mocked.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()
