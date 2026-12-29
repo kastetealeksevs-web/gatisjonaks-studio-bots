@@ -511,3 +511,14 @@ Telegram commands now working without GitHub Actions write permission:
 Telegram Worker Node test workflow #5 passed: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462032061
 
 Competitor remains partial: four provisional reference IDs are configured, but live YouTube RSS returned HTTP 503 for all four sources. Diagnostic health workflow #4 succeeded while recording these external errors: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52461953670
+
+
+## 15. Competitor zero-cost fallback prepared — 2026-12-29 06:15 UTC
+
+The Competitor module now supports two sources:
+1. Official YouTube public RSS, which returned HTTP 503 from the hosted runner.
+2. ScriptHaul latest-upload API as an optional free fallback. The code and mocked API tests are implemented; the GitHub workflow reads SCRIPTHAUL_API_KEY from repository Actions secrets if present.
+
+ScriptHaul documentation states that latest uploads costs 0 credits, has a separate 500 calls/day free allowance, and requires a Bearer API key. The pricing page lists 100 free credits/month at $0; latest uploads and channel resolution are 0-credit operations. No paid credits are required for this use case. API docs: https://api.scripthaul.com/docs/channels ; pricing: https://api.scripthaul.com/pricing
+
+Remaining Competitor blocker: create a free API key at https://api.scripthaul.com/ and add it as GitHub repository secret SCRIPTHAUL_API_KEY at https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/settings/secrets/actions . Do not paste the key into chat. Until the secret exists and live API fetch passes, Competitor remains PARTIAL.
