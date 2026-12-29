@@ -205,3 +205,7 @@ Four provisional reference channel IDs were added to data/market_signals.json (T
 
 ### Telegram Worker final deployment — 2026-12-29 06:10 UTC
 Deployed Worker version 9e303c6368404051a657e720cbb0c9fc. /dziesma now builds and stores a multilingual campaign draft in KV; /atskaite is read-only. /turpinat remains blocked by missing Actions:write. Node Worker CI #5 success. Live Worker health endpoint returned online. https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462032061
+
+
+### Competitor free fallback — 2026-12-29 06:15 UTC
+Direct YouTube RSS returned HTTP 503. Implemented optional ScriptHaul latest-upload API fallback; latest uploads and channel resolution are 0-credit operations, with 500 free calls/day and a Bearer API key. The module and mocked API tests pass, but SCRIPTHAUL_API_KEY is not yet configured as a GitHub Actions secret. No paid credits used or required for latest uploads. Docs: https://api.scripthaul.com/docs/channels and https://api.scripthaul.com/pricing
