@@ -69,3 +69,12 @@ One distinct vertical Short per day. Keep the song recognisable, but change the 
 3. No public release or Shorts publication is authorised by this production brief alone.
 
 **Next exact action:** obtain the actual approved Rise Above master/teaser MP4 through the supported phone upload path, then create and QA the six distinct Shorts. Do not ask for lyrics if the real master already contains the approved recording.
+
+
+## Production evidence — 2026-12-29
+
+- Source MP4 located in the owner's existing Music Drive folder: [Gatisjonak_Music_Rise_Above_Reel_v1.mp4](https://drive.google.com/file/d/1blwb3qwwa9_bAfCk2-oWThVSe1B9idkk/view). It is 30 seconds, 720×1280, H.264/AAC.
+- Created an unpublished 15-second Latvian pre-release teaser from the genuine source, retaining its original audio and adding the RISE ABOVE title plus the exact 2 January 2027, 18:00 Ireland release CTA.
+- Draft saved separately in Drive: [RISE_ABOVE_Prelaunch_Teaser_LV_v1_DRAFT_DO_NOT_PUBLISH.mp4](https://drive.google.com/file/d/1x4ZawXCcPWek7xx557Bt-ZqL8Z8iTq25/view). The original source was not overwritten.
+- Technical QA passed: H.264, 720×1280, 30 fps, AAC stereo, 15.00 seconds, full FFmpeg decode with no errors, mean audio -22.9 dB, peak -6.2 dB.
+- State: READY_FOR_QA. Visual/human playback review remains pending. Do not publish this draft until QA and the required owner publishing approval are complete. Full song remains embargoed until 2027-01-02 18:00 Ireland time.
