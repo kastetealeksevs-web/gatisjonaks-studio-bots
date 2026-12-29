@@ -467,3 +467,9 @@ CLOUD RENDER RUNTIME TUNING — 2026-12-29 19:52 UTC
 - Reduced EEVEE samples from 24 to 16 (commit 9bc4e5b6ddd7dd623367c3aa59c11e84eed48e47) while keeping 720x1280 and 192 frames, to lower daily CPU render time and stay clear of the 45-minute timeout.
 - Follow-up cloud render run 52600355549 is pending; associated test run 52600355502 is in progress. Previous render 52598322653 still reports in_progress and no artifact exists yet. It is not confirmed cancelled; do not claim new output or successful completion.
 - Four-teaser queue tests passed: runs 52600121570 and 52600114741.
+
+
+RENDER STATE RECONCILIATION — 2026-12-29 19:53 UTC
+- Confirmed old 24-sample run 52598322653 is `cancelled` after the runtime tuning commit; no artifact was produced.
+- Follow-up 16-sample run 52600355549 is `in_progress`. At last check it was installing free Blender/FFmpeg/eSpeak tools; render step had not started yet. Test run 52600355502 passed.
+- Do not claim a new Mechanic MP4 until artifact exists and each language file is inspected.
