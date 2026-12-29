@@ -1,3 +1,5 @@
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -71,6 +73,28 @@ class VideoBotTests(unittest.TestCase):
                 self.assertFalse(render_vertical_video(source, target)["passed"])
             with patch("studio_bots.video.shutil.which", return_value="/usr/bin/ffmpeg"):
                 self.assertIn("missing", render_vertical_video(source, target)["errors"][0])
+
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg/ffprobe unavailable")
+    def test_real_ffmpeg_render_round_trip(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "source.mp4"
+            target = Path(folder) / "vertical.mp4"
+            ffmpeg = shutil.which("ffmpeg")
+            command = [
+                ffmpeg, "-hide_banner", "-loglevel", "error", "-y",
+                "-f", "lavfi", "-i", "testsrc=size=640x360:rate=30:duration=1",
+                "-f", "lavfi", "-i", "sine=frequency=1000:sample_rate=44100:duration=1",
+                "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", str(source),
+            ]
+            subprocess.run(command, check=True, capture_output=True, timeout=90)
+            result = render_vertical_video(source, target)
+            self.assertTrue(result["passed"], result.get("errors"))
+            self.assertTrue(target.is_file())
+            self.assertEqual(result["width"], 1080)
+            self.assertEqual(result["height"], 1920)
+            self.assertEqual(result["fps"], 30.0)
 
     def test_rejects_same_input_output_path(self):
         with tempfile.TemporaryDirectory() as folder:
