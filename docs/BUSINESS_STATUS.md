@@ -610,3 +610,21 @@ https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BU
 3. Īpašniekam apstiprināt TikTok profila identitāti un YouTube Brand Account piesaisti.
 4. Īpašniekam droši piešķirt GITHUB_TOKEN Actions:write; tad pārbaudīt Telegram dispatch/recovery.
 5. Pabeigt Ko-fi atbalsta checkout un saņemt pirmo īstu maksājumu, pirms reģistrēt ieņēmumus.
+
+
+## 15. 2026-12-29 19:40 UTC — real Music draft and cloud render evidence
+
+- **Music RISE ABOVE:** found and downloaded the existing approved 30-second source teaser from the owner's existing Music Drive folder. Created a separate 15-second Latvian pre-release teaser draft from the real source, retained the original audio, added the exact 2 January 2027, 18:00 Ireland CTA, and saved it as a new Drive file. Source was not overwritten. Draft link: https://drive.google.com/file/d/1x4ZawXCcPWek7xx557Bt-ZqL8Z8iTq25/view. State: READY_FOR_QA, unpublished.
+- Draft technical QA: 15.00 seconds, H.264, 720×1280, 30 fps, AAC stereo 48 kHz; full FFmpeg decode exit code 0; mean audio -22.9 dB, peak -6.2 dB; no decode errors or clipping detected. Visual/human playback review remains pending. Full song embargo remains in force until 2027-01-02 18:00 Ireland time.
+- The canonical queue now records the Drive draft, technical QA and `publish_approved=false`. Evidence: reports/content_production_evidence_2026-12-29.md.
+- **Mechanic:** scheduled cloud run 52564639623 succeeded and created artifact 18166830927 (4,882,894 bytes) containing LV/RU/EN 8-second 3D turbo MP4s. Technical metadata and audio peaks were checked. Sample visual review found the first render was only a prototype and lacked clear captions; it is not marked final.
+- Improved Mechanic geometry/camera in commit ffd8d0cc9ca0cf4f000ac2844e5dd70a9307a15d and added LV/RU/EN burned-in captions and branded title overlays in f8d8341ff6f15d5dd3c1b332a567f00ac80f5679. Tests passed: run 52598281003 and run 52598322623.
+- Blender 5 error in run 52597128849: `AttributeError: 'Action' object has no attribute 'fcurves'`. Fixed by removing unsupported FCurve access in commit 9818a351dab312c02667990462178fb6deb9599f. New cloud render run 52598322653 was `in_progress` at this update. Do not mark the new output complete until the artifact is downloaded and checked.
+- A separate 1080p teaser render in the temporary sandbox was killed with exit `-9`, leaving a 48-byte partial file. It was removed before a lower-resource 720×1280/15-second/single-thread retry, which succeeded. No external side effect occurred from the failed attempt.
+- GitHub Actions public standard runners remain the selected €0 route; artifact retention/storage limits still apply. Current schedule is configured for 08:15 UTC daily. One scheduled execution was verified on 29 Dec; exact timing is not guaranteed by GitHub.
+
+### Exact next actions
+1. Poll run 52598322653. If successful, download artifact 18166830927's replacement, verify LV/RU/EN MP4s, inspect subtitles/titles and audio, and record artifact ID/expiry.
+2. Complete visual/human playback review of the RISE ABOVE Drive draft; do not publish without QA and the required owner approval.
+3. After the Mechanic render passes, use the same cloud pipeline for the highest-priority Fun EP02 proof and Kid V2 proof, using only approved audio/voices and the existing briefs.
+4. Keep all four channels unpublished until each asset passes full QA and required permissions are verified.
