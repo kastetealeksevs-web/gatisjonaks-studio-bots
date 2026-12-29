@@ -33,27 +33,12 @@
 | 29.12 | Ko-fi €25 Commission offer | … | Owner/Astro reports it is live: https://ko-fi.com/c/eaac879ca9. This is separate from the one-time support page, which remains setup_required in config. Checkout and payout not independently verified; no cleared payment evidenced. |
 | 29.12 | First cleared customer payment | X | data/revenue.csv has no income rows. No real payment evidence yet. |
 
-## 2. Whole-business workstream status
+## 2. Business execution plan (forward-looking)
+The operating table is maintained separately from this historical work log. It defines what the business still needs to achieve, the acceptance criteria, current status, next action and expected business result.
 
-| Workstream | Status | Next concrete step |
-|---|:---:|---|
-| Four-channel brand and content rules | ✓ | Apply the current owner instructions consistently. |
-| Studio website | … | Verify live URL, four channel links, mobile layout and working contact/offer path. Earlier Vercel READY report alone is insufficient. |
-| Music: 13 songs | … | Inventory all 13 titles and original masters; preserve all pre-2020 videos untouched. |
-| Music: RISE ABOVE | … | Rebuild teaser with the real song excerpt and moving video; prepare the 2 Jan 2027, 18:00 Ireland release package. |
-| Music: 13 cinematic teasers | … | Create one track-specific story for each song after listening to the actual audio. |
-| Fun | … | Verify episode 2/teaser URLs; continue each series daily or every 3 days; integrate Music tracks naturally into existing episodes. |
-| Kid | … | QA the existing Drive drafts; generate “Zaķis skaita zvaigznes” in LV/RU/EN voice versions, no subtitles; publish first approved video. |
-| Mechanic | … | QA existing drafts; create rural-style practical lifehacks, starting Opel, Volkswagen, Ford, Volvo, BMW and Nissan; publish first approved video. |
-| Ko-fi/PayPal | … | Resolve the mismatch between the reported live €25 offer and stale repo config; verify purchase path and payout route without making a real charge. |
-| First customer and revenue | X | Prepare portfolio/offer, conduct legitimate targeted outreach and record only cleared payments. |
-| Telegram Control | ✓/… | Worker deployed; owner confirmed /status and /boti. Test every command end-to-end. |
-| Telegram /atskaite | BLOCKED | Update Cloudflare GITHUB_TOKEN through the secure owner-authorized path with Actions read/write, Contents read and Issues read; then test workflow dispatch and artifact. Never paste token into chat. |
-| Other 12 bot modules | … | Each needs a real function, integration, successful test, evidence and error handling. |
-| Same-chat autonomous controller | BLOCKED | No supported external send/read loop into this exact ChatGPT conversation has been verified. Do not claim 24/7 or per-session autonomy. |
-| Video generation | … | Use Google Flow daily credits if actually available; otherwise Kaggle Wan 2.2 with reduced VRAM settings, or Python/FFmpeg/Blender CPU route. No paid fallback. |
-| Publishing and analytics | … | Verify account identity and permissions; API inventory currently blocked by quota/403. Keep manual approval gates. |
-| Monetization eligibility | … | Check each platform inside its own Studio dashboard; do not claim programme eligibility or earnings until visible. |
+**Canonical execution table:** https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BUSINESS_EXECUTION_PLAN.md
+
+Owner release instruction: RISE ABOVE launches 2027-01-02 at 18:00 Ireland time. Until then, create/publish only promotional Reels/Shorts/teasers. Do not publish the full song before the release time. RISE ABOVE is the priority Music growth campaign. No other song is to be published without a separate owner decision.
 
 ## 3. New owner rules to apply
 
