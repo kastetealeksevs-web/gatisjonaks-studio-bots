@@ -142,3 +142,10 @@ Structured inventory: data/drive_asset_inventory.json. It records file IDs, dire
 - Studio Manager and Views modules are verified by CI as working for their implemented scopes.
 - Production readiness audit accepts both new trilingual briefs. This verifies brief structure only; both remain script_ready with no generated media assets.
 - Music inventory remains incomplete: connected YouTube data access hit the daily API quota limit, and the connector's free trial only permits the last 30 days of history. No titles were guessed. Retry after quota reset or obtain the exact 13-title list from the owner/archive.
+
+
+### Next bot in sequence — Growth
+- Added `src/studio_bots/growth.py`: creates a seven-day, zero-cost experiment plan per channel using supplied baseline CSV data. It refuses missing or invalid baselines rather than inventing performance.
+- Added `tests/test_growth.py` for baseline-driven planning and invalid-input handling.
+- Growth remains partial until verified per-channel baseline data is supplied and actual experiment outcomes are tracked. No experiment has been launched or performance lift claimed.
+- Studio Manager and Views remain verified working based on CI run 52456554149.
