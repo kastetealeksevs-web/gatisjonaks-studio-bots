@@ -58,7 +58,7 @@ def audit_competitor_observations(rows: list[dict], today: date | None = None) -
         observed_at = str(row.get("observed_at", "")).strip()
         errors = []
         try:
-            if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", observed_at):
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", observed_at):
                 raise ValueError
             observed_date = date.fromisoformat(observed_at)
         except ValueError:
@@ -191,7 +191,7 @@ def fetch_ytdlp_uploads(sources: list[dict], timeout: int = 20) -> tuple[list[di
             video_id = str(entry.get("id") or "").strip()
             upload_date = str(entry.get("upload_date") or "").strip()
             try:
-                if re.fullmatch(r"\\d{8}", upload_date):
+                if re.fullmatch(r"\d{8}", upload_date):
                     observed = date.fromisoformat(f"{upload_date[:4]}-{upload_date[4:6]}-{upload_date[6:8]}")
                 else:
                     timestamp = entry.get("timestamp")
