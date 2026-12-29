@@ -283,3 +283,11 @@ SESSION ADDENDUM — Competitor bot started
 - Added `tests/test_competitor.py`. Competitor remains partial; automated collection is not connected.
 - Trend tests passed in run 52456696650. Latest Competitor CI is pending.
 NEXT: Verify the latest CI run. Then continue to Content module, preserving all existing bot modules and the €0 budget.
+
+
+SESSION ADDENDUM — Music recovery, Content and Video
+- Recovered MOTIVATION as the second song title from prior Studio conversation context. Only RISE ABOVE and MOTIVATION are named so far; 11 titles and original masters remain unverified. Prior context says an original MOTIVATION audio fragment is in the phone Music folder, but it has not been supplied/processed.
+- Content bot implemented in `src/studio_bots/content.py`; normalizes queue metadata/hashtags and enforces no-publish evidence guard. Full CI passed: 52456826438. It remains partial pending AI generation and platform-specific adaptation.
+- Video bot implemented in `src/studio_bots/video.py`; ffprobe checks vertical 9:16, minimum resolution, 24–60 fps, duration and audio stream. Full CI passed: 52456897248. It remains partial because rendering is not implemented.
+- Current verified working modules: Telegram Control, Studio Manager, Views. Growth/Trend/Competitor/Content/Video are partial with tested functions and explicit integration gaps.
+NEXT: Continue to Voice module, then Publishing. Recover the remaining 11 Music titles and masters from the public channel or owner's phone/archive. Do not spend money.
