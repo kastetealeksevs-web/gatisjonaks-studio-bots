@@ -12,7 +12,7 @@ BOTS = [
     ("Publishing", "Checks publication readiness and approval gates", "partial", "Explicit approval, QA evidence, asset and destination-account gate implemented in publishing.py; platform upload/API integration remains disabled."),
     ("Analytics", "Aggregates and reports performance data", "partial", "Cross-channel CSV summaries, daily views and top-video ranking implemented in analytics.py; live platform ingestion and dashboards remain."),
     ("Monetization", "Tracks revenue and costs", "partial", "Evidence-gated EUR reconciliation in monetization.py counts only cleared payments with evidence_ref; payment-platform feeds remain unconnected."),
-    ("Quality", "Checks assets and workflow rules", "partial", "Queue checks and basic media validation exist; premium visual/audio QA is not automated."),
+    ("Quality", "Checks assets and workflow rules", "partial", "Technical media evidence and channel-specific visual/audio/rights/safety sign-off gate implemented in quality.py; human reviews still required."),
     ("Telegram Control", "Accepts commands and reports workflow status", "working", "Telegram webhook and command menu respond; commands dispatch limited GitHub workflows.")
 ]
 
