@@ -62,6 +62,12 @@ def prepare_content_package(item: dict) -> dict:
     missing = sorted(REQUIRED - set(item))
     if missing:
         raise ValueError("Missing content fields: " + ", ".join(missing))
+    channel = str(item["channel"]).strip()
+    language = str(item["language"]).strip().lower()
+    if channel not in CHANNEL_TAGS:
+        raise ValueError("Unknown Studio channel: " + (channel or "(empty)"))
+    if language not in LANGUAGE_NOTES:
+        raise ValueError("language must be lv, ru or en")
     title = str(item["title"]).strip()
     if not title:
         raise ValueError("Title must not be empty")
@@ -80,9 +86,9 @@ def prepare_content_package(item: dict) -> dict:
         raise ValueError("Published content requires platform evidence")
     return {
         "content_id": item["id"],
-        "channel": item["channel"],
+        "channel": channel,
         "title": title,
-        "language": str(item["language"]).lower(),
+        "language": language,
         "caption": caption,
         "hashtags": hashtags,
         "status": item["status"],
