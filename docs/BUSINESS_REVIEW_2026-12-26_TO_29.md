@@ -90,3 +90,14 @@ Piezīme: Instagram konta perioda views/interactions ir konta līmeņa metrikas.
 ### Render recovery CI update — 2026-12-29 06:43 UTC
 - Workflow timeout/concurrency change passed Studio Bot Tests: [run 52466519007](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52466519007), 95 tests passed, team command reports 13 working / 0 partial.
 - New Cloud Video Factory run [52466518993](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52466518993) is still in progress at “Install free render and voice tools”. Render, voice mux and artifact upload have not started. No final video file is verified yet.
+
+
+## 7. Dienu griezums
+
+| Datums | Reāli paveiktais | Pierādījums / robeža |
+|---|---|---|
+| 26.12 | Music launch package un Still Standing asset ZIP sagatavoti; Drive saglabāts RISE ABOVE video fails. Publicēts RISE ABOVE skaņas izmantošanas TikTok video. | [Music launch package](https://docs.google.com/document/d/1BjelZ3hvLrvBfAPDqIjww3b6QQP_-FggW99jyYKDIzc/edit), [Still Standing ZIP](https://drive.google.com/file/d/1qytMMrh0gtMcR0G4T2ab1SaiJWvj4SxX/view), [TikTok skaņas video](https://www.tiktok.com/@gatisonaks/video/7723741042670865666). Fails nav pierādījums gala publicētam mūzikas klipam. |
+| 27.12 | Drive saglabāti Fun pilnās epizodes/short drafti, Kid un Mechanic MP4 drafti, RISE ABOVE Reel v1. Fun 1. sērija publicēta TikTok un Instagram; īpašnieks apstiprināja Telegram /status un /boti atbildes. | [Fun TikTok](https://www.tiktok.com/@gatisonaks/video/7724008255130832150), [Fun Instagram](https://www.instagram.com/reel/DhdQJv1JXZ8/), [Fun pilnā epizode Drive](https://drive.google.com/file/d/17Eieb2G57Ep4j5mV6QV8xod3kkK-8cSZ/view). Drive draftu esamība nav vizuālās kvalitātes vai publicēšanas pierādījums. |
+| 28.12 | 6 sekunžu Blender/FFmpeg Mechanic prototips veiksmīgi renderēts CI; production audit un testi izgāja. Wan 2.2 + ComfyUI Kaggle GPU mēģinājums avarēja RAM spiediena dēļ. | [Blender/FFmpeg prototype CI](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52367638500). Kaggle mēģinājumam nav verificēta gala MP4. |
+| 29.12 | Sagatavots Kid un Mechanic 3+ min LV/RU/EN scenārijs; salaboti un testēti visi 13 botu moduļi; pārbaudīta Instagram/TikTok auditorija un publikācijas; Competitor live feed savāca 20 novērojumus; Telegram Worker versija 18 izvietota Cloudflare. | [Kid scenārijs](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/production/kid/mazais-makonis-3valodas-3min.md), [Mechanic scenārijs](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/production/mechanic/dzesesanas-skidrums-3valodas-3min.md), [95 testu CI](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52466519007). |
+
