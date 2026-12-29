@@ -215,3 +215,28 @@ Direct YouTube RSS returned HTTP 503. Implemented optional ScriptHaul latest-upl
 Full Studio Bot Tests #255 success: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462615298
 Telegram Worker Node tests #6 success: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462597760
 Cloudflare Worker deployment eeaab7f6e0604f22a466550654ee84f2; health endpoint online; all configured bindings preserved. Current status: 11 working, 2 partial.
+
+## 2026-12-29 06:15 UTC — LIVE BUSINESS CHECK
+
+### Read-only platform evidence
+- TikTok @gatisonaks: 41 followers, 4 public videos; 565 combined views, 4 likes, 0 comments, 3 shares. Exact post URLs and per-post metrics are saved in reports/platform_metrics_snapshot_2026-12-29.md.
+- Instagram @gatisonaks: 237 followers, 18 media items; 492 views and 15 interactions for 26–29 Dec; daily reach values 103/201/19 (sum 323, not unique reach).
+- Four YouTube channel identities are connected: @gatisjonak, @gatisjonaksfun, @gatisjonakskid, @gatisjonaksmechanic. Kid channel stats: 0 subscribers, 1 video, 0 views. Other YouTube list/stat calls were blocked by 403 quota/access errors.
+- Music Drive folder has three items and no original audio MIME files were found in a full Drive search.
+- Revenue ledger remains empty: €0 verified revenue.
+
+### Module verification
+- Studio Bot Tests run #253 passed: 79 tests, including FFmpeg render round-trip, eSpeak LV/RU/EN WAV generation, bot team command, production readiness and report artifact upload. https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462604057
+- Telegram Worker Tests #6 passed: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462597760
+- Registry: 11 working within their documented scope, 2 partial (Telegram Control: GitHub Actions:write missing; Competitor: free ScriptHaul key missing and YouTube RSS 503).
+
+### Current business outcome
+The business goal is not complete. Public posts exist on TikTok and Instagram, but views are modest; no viral outcome is evidenced. The four YouTube identities are connected, but upload/analytics verification is partly blocked. No verified income and no completed 24/7 publishing loop. Existing Kid/Mechanic scripts and tested media code are not finished premium videos.
+
+### Next exact execution
+1. Produce and QA actual premium publishable video assets for each channel using only verified free generation/rendering options.
+2. Owner creates a free ScriptHaul key and adds it to GitHub secret SCRIPTHAUL_API_KEY; never paste it into chat.
+3. Owner updates Cloudflare Worker secret GITHUB_TOKEN with repository Actions: write (plus existing required read permissions); never paste it into chat.
+4. Reconcile all 13 Music titles and original masters; 2 names are known (RISE ABOVE, MOTIVATION), 11 remain unknown.
+5. Verify Ko-fi checkout/payout and activate a real, compliant revenue route; record only cleared payments.
+6. Build a tested schedule/recovery loop and measure uptime before claiming continuous operation.
