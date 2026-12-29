@@ -47,3 +47,15 @@ Do not send passwords, one-time codes, payment details or API tokens in chat or 
 - Do not make a real test purchase or transfer without the owner's explicit approval.
 - Do not record revenue until an actual cleared payment and receipt are available.
 - Keep this Commission offer separate from the optional one-time support page in marketing/KOFI_PAGE_COPY.md.
+
+
+## 7. Review and approve the four RISE ABOVE teaser drafts
+
+These are private, unpublished drafts. Their technical MP4/audio decode checks passed, but human visual/playback review is still required before any public post:
+
+- Latvian hook 1: https://drive.google.com/file/d/1x4ZawXCcPWek7xx557Bt-ZqL8Z8iTq25/view
+- Latvian hook 2: https://drive.google.com/file/d/1jdZZOIoYC1q_1tvp7c0kYa6ogFjHezwV/view
+- English: https://drive.google.com/file/d/1muuRyapto4qWjnksiV3oyV1Bhir5HrQ6/view
+- Russian: https://drive.google.com/file/d/1Hu1SBLio09wZiipJRz3491lyiRuHBmad/view
+
+Check text placement/readability, the original song audio, correct language and release CTA. Confirm which drafts may be published and on which verified Studio accounts. Do not publish the full song before 2027-01-02 at 18:00 Ireland time. This review is a publication gate only; cloud-side production and QA preparation may continue without the owner's phone being online.
