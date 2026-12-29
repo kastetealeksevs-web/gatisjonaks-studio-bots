@@ -522,3 +522,12 @@ The Competitor module now supports two sources:
 ScriptHaul documentation states that latest uploads costs 0 credits, has a separate 500 calls/day free allowance, and requires a Bearer API key. The pricing page lists 100 free credits/month at $0; latest uploads and channel resolution are 0-credit operations. No paid credits are required for this use case. API docs: https://api.scripthaul.com/docs/channels ; pricing: https://api.scripthaul.com/pricing
 
 Remaining Competitor blocker: create a free API key at https://api.scripthaul.com/ and add it as GitHub repository secret SCRIPTHAUL_API_KEY at https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/settings/secrets/actions . Do not paste the key into chat. Until the secret exists and live API fetch passes, Competitor remains PARTIAL.
+
+
+## 16. Latest verified repository and Worker state — 2026-12-29 06:16 UTC
+
+Final full Studio Bot Tests run #255 passed: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462615298
+Telegram Worker Node tests #6 passed: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52462597760
+Latest Cloudflare Worker deployment: eeaab7f6e0604f22a466550654ee84f2. Health endpoint verified online. AI, KV and all four secret bindings remain present.
+
+Current registry remains 11 working / 2 partial. Competitor has a zero-credit ScriptHaul fallback in code and tests, but the free SCRIPTHAUL_API_KEY must be added to GitHub Actions secrets before the live source can be validated. Telegram Control read-only commands work; /turpinat workflow dispatch still needs Actions: write on the Cloudflare GITHUB_TOKEN.
