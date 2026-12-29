@@ -6,6 +6,8 @@ import subprocess
 import wave
 from pathlib import Path
 
+ESPEAK_VOICES = {"lv": "lv", "ru": "ru", "en": "en-us"}
+
 
 def validate_wav(path: Path) -> dict:
     if not path.is_file() or path.stat().st_size == 0:
@@ -69,19 +71,89 @@ def synthesize(text: str, model: str, output: str, timeout: int = 300) -> int:
     return 0
 
 
+def synthesize_espeak(text: str, language: str, output: str, timeout: int = 120) -> int:
+    """Free multilingual eSpeak NG fallback for Latvian, Russian and English."""
+    if not isinstance(text, str) or not text.strip():
+        print("Voice text must not be empty")
+        return 2
+    voice = ESPEAK_VOICES.get(str(language).strip().lower())
+    if not voice:
+        print("language must be lv, ru or en")
+        return 2
+    executable = shutil.which("espeak-ng")
+    if not executable:
+        print("espeak-ng not found; install the free eSpeak NG runtime")
+        return 2
+    out = Path(output).expanduser()
+    if out.suffix.lower() != ".wav":
+        print("Voice output must use the .wav extension")
+        return 2
+    try:
+        voices = subprocess.run([executable, "--voices"], capture_output=True, text=True, check=False, timeout=30)
+        available = {
+            parts[1].lower()
+            for line in voices.stdout.splitlines()
+            if len(parts := line.split()) >= 3 and parts[0].isdigit()
+        }
+        if voice not in available:
+            print(f"eSpeak NG voice '{voice}' is not installed")
+            return 2
+        out.parent.mkdir(parents=True, exist_ok=True)
+        result = subprocess.run(
+            [executable, "-v", voice, "-w", str(out), text],
+            capture_output=True, text=True, check=False, timeout=timeout,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        print("eSpeak NG execution failed: " + str(exc)[:200])
+        return 1
+    if result.returncode:
+        print("eSpeak NG failed: " + (result.stderr or "unknown runtime error")[-500:])
+        return result.returncode
+    report = validate_wav(out)
+    if not report["passed"]:
+        print("; ".join(report["errors"]))
+        return 1
+    print(f"Voice created: {out} ({language}, {report['duration_seconds']} seconds)")
+    return 0
+
+
+def synthesize_multilingual(texts: dict[str, str], output_dir: str) -> dict:
+    root = Path(output_dir).expanduser()
+    results = {}
+    for language in ("lv", "ru", "en"):
+        if not str(texts.get(language, "")).strip():
+            results[language] = {"passed": False, "error": "translation text is missing"}
+            continue
+        target = root / f"{language}.wav"
+        code = synthesize_espeak(texts[language], language, str(target))
+        results[language] = {"passed": code == 0, "output": str(target) if code == 0 else None}
+    return {
+        "passed": all(item["passed"] for item in results.values()),
+        "languages": results,
+        "engine": "eSpeak NG",
+        "note": "Free local text-to-speech. Review pronunciation and pacing before publication.",
+    }
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate a verified WAV narration with a local Piper voice model")
+    parser = argparse.ArgumentParser(description="Generate verified multilingual WAV narration with Piper or free eSpeak NG")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--text")
     source.add_argument("--text-file")
-    parser.add_argument("--model", required=True, help="Path to Piper ONNX model with matching .onnx.json config")
+    parser.add_argument("--engine", choices=("espeak", "piper"), default="espeak")
+    parser.add_argument("--language", choices=("lv", "ru", "en"), default="en")
+    parser.add_argument("--model", help="Piper ONNX model path with matching .onnx.json config")
     parser.add_argument("--output", required=True, help="Destination WAV path")
     args = parser.parse_args()
     try:
         text = args.text if args.text is not None else Path(args.text_file).expanduser().read_text(encoding="utf-8")
     except (OSError, UnicodeError) as exc:
         parser.error(f"Could not read narration text: {exc}")
-    return synthesize(text, args.model, args.output)
+    if args.engine == "piper":
+        if not args.model:
+            parser.error("--model is required when --engine piper")
+        return synthesize(text, args.model, args.output)
+    return synthesize_espeak(text, args.language, args.output)
 
 
 if __name__ == "__main__":
