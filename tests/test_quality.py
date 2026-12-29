@@ -1,3 +1,5 @@
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -65,6 +67,31 @@ class QualityBotTests(unittest.TestCase):
                 result = evaluate_asset_quality(self.base_record(), root)
         self.assertTrue(result["passed"])
         self.assertTrue(result["technical"]["passed"])
+
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg/ffprobe unavailable")
+    def test_real_ffprobe_asset_quality_round_trip(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            asset = root / "assets" / "episode.mp4"
+            asset.parent.mkdir()
+            command = [
+                shutil.which("ffmpeg"), "-hide_banner", "-loglevel", "error", "-y",
+                "-f", "lavfi", "-i", "testsrc=size=640x360:rate=30:duration=1",
+                "-f", "lavfi", "-i", "sine=frequency=1000:sample_rate=44100:duration=1",
+                "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", str(asset),
+            ]
+            subprocess.run(command, check=True, capture_output=True, timeout=90)
+            record = {
+                **self.base_record(),
+                "asset_path": "assets/episode.mp4",
+            }
+            result = evaluate_asset_quality(record, root)
+        self.assertTrue(result["passed"], result["quality"]["errors"])
+        self.assertTrue(result["technical"]["passed"])
+        self.assertEqual(result["technical"]["width"], 640)
+        self.assertEqual(result["technical"]["height"], 360)
 
     def test_blocks_path_traversal(self):
         record = {**self.base_record(), "asset_path": "../outside.mp4"}
