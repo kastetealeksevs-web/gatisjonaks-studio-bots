@@ -461,3 +461,9 @@ NEXT
 1. Check 52598322653; verify the new LV/RU/EN captioned Mechanic outputs and artifact.
 2. Complete visual/human playback review for the four Music drafts; only after approval may they move to publish-ready.
 3. Continue Fun EP02 and Kid V2 proof production using approved existing assets only.
+
+
+CLOUD RENDER RUNTIME TUNING — 2026-12-29 19:52 UTC
+- Reduced EEVEE samples from 24 to 16 (commit 9bc4e5b6ddd7dd623367c3aa59c11e84eed48e47) while keeping 720x1280 and 192 frames, to lower daily CPU render time and stay clear of the 45-minute timeout.
+- Follow-up cloud render run 52600355549 is pending; associated test run 52600355502 is in progress. Previous render 52598322653 still reports in_progress and no artifact exists yet. It is not confirmed cancelled; do not claim new output or successful completion.
+- Four-teaser queue tests passed: runs 52600121570 and 52600114741.
