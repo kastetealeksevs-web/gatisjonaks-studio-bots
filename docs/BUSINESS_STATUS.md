@@ -706,3 +706,6 @@ https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BU
 ## 24. 2026-12-30 19:54 UTC — render started after EGL fix
 
 - Latest status read for Cloud Video Factory run 52827950265: install step completed successfully; `Render 3D vertical short` is now `in_progress`. No new artifact is available yet. Do not mark the output complete until the LV/RU/EN exports are uploaded and inspected.
+
+
+- Schedule timing discrepancy: the workflow file currently declares `15 8 * * *` (08:15 UTC), but scheduled run 52787583155 has GitHub `created_at` 2026-12-30T16:05:23Z. The scheduled trigger did occur, but its recorded time does not match the configured cron. Do not promise exact 08:15 execution; investigate the discrepancy in the next run.
