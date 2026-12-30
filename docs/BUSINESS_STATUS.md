@@ -693,3 +693,11 @@ https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BU
 - Corrected Cloud Video Factory retry 52827950265 was queued at 19:54 UTC. No new video artifact exists from the failed run. Existing prototype remains visual-QA failed, not publishable.
 - Test run 52827794837 had reached the unit-test step and was still in progress at the latest check.
 - Full diagnostic record: `reports/mechanic_trilingual_prototype_qa_2026-12-30.md`.
+
+
+## 23. 2026-12-30 19:54 UTC — tests passed; EGL-corrected render still installing
+
+- Studio Bot Tests run 52827794837 passed. Additional test runs 52827879056 and 52827888685 also passed.
+- Cloud Video Factory run 52827950265 remains `in_progress` in the install step at 19:54:40 UTC; render has not started. The previous missing-EGL error was corrected by restoring libegl1.
+- Live job-log retrieval returned HTTP 404 `BlobNotFound` twice while the job remained in progress. Status endpoint still confirms the job is running. This is recorded as a transient log-availability limitation; no workflow action was repeated.
+- The previous artifact is still not publishable due to duplicate title typography. Corrected renderer must produce a new artifact and pass visual QA.
