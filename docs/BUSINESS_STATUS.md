@@ -701,3 +701,8 @@ https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BU
 - Cloud Video Factory run 52827950265 remains `in_progress` in the install step at 19:54:40 UTC; render has not started. The previous missing-EGL error was corrected by restoring libegl1.
 - Live job-log retrieval returned HTTP 404 `BlobNotFound` twice while the job remained in progress. Status endpoint still confirms the job is running. This is recorded as a transient log-availability limitation; no workflow action was repeated.
 - The previous artifact is still not publishable due to duplicate title typography. Corrected renderer must produce a new artifact and pass visual QA.
+
+
+## 24. 2026-12-30 19:54 UTC — render started after EGL fix
+
+- Latest status read for Cloud Video Factory run 52827950265: install step completed successfully; `Render 3D vertical short` is now `in_progress`. No new artifact is available yet. Do not mark the output complete until the LV/RU/EN exports are uploaded and inspected.
