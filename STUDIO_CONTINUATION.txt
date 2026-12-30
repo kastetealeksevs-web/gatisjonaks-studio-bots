@@ -507,3 +507,7 @@ SESSION UPDATE — 2026-12-30 19:54 UTC — TESTS PASSED / RENDER RETRY INSTALLI
 - Corrected Cloud Video Factory run 52827950265 remains in_progress at the install step; the Blender render has not started. Missing libegl1 was restored in commit acae132184ffce92cbf2755e73bcf417b8024d7f.
 - Live job log download returned HTTP 404 BlobNotFound twice while the job was still running; job status reads succeed. Logged as temporary log availability; no retry of the render was made.
 - Existing artifact visual QA remains failed due to duplicate typography. Corrected output must be downloaded and inspected before acceptance.
+
+
+SESSION UPDATE — 2026-12-30 19:54 UTC — RENDER STEP STARTED
+- Re-checked Cloud Video Factory run 52827950265 after the earlier install status. The install step is now completed successfully and the Blender render step is in_progress. No artifact yet. Keep waiting for the actual render/voice/QA/upload steps before accepting any video.
