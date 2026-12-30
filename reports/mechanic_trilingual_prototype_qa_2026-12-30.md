@@ -72,3 +72,6 @@ Poll run 52827794975 and test run 52827794837. If the render succeeds, download 
 - Studio Bot Tests run 52827794837 completed successfully after the typography and workflow fixes. Additional test runs 52827879056 and 52827888685 also completed successfully. No test failures are recorded in these runs.
 - EGL-corrected Cloud Video Factory run 52827950265 remains `in_progress` in the install step at 19:54:40 UTC. Render step has not started yet.
 - Two attempts to fetch the live job log while the job was still running returned HTTP 404 `BlobNotFound` from the temporary log-download endpoint. Job-status reads still succeed and confirm the install step is in progress. This is a log-availability issue while the job is running; no workflow side effect was replayed.
+
+
+- 2026-12-30 19:54: latest run 52827950265 advanced past the install step; the Blender render step is now `in_progress`. No new artifact has been created yet.
