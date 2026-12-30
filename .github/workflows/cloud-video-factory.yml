@@ -118,7 +118,6 @@ jobs:
           PY
           for lang in lv ru en; do ffmpeg -v error -i "output/turbo-air-power-${lang}.mp4" -f null -; done
           echo "PASS: full FFmpeg decode for LV/RU/EN"
-          PY
       - name: Upload 3D video and voice artifacts
         uses: actions/upload-artifact@v4
         with:
