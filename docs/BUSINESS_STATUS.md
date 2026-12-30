@@ -667,3 +667,20 @@ https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BU
 
 - Added `docs/OWNER_ACTIONS.md` section 7 with direct links to the four private RISE ABOVE teaser drafts and the exact human playback/visual approval checklist. This is a publishing gate only; cloud production continues without the owner's phone.
 - No public post was made. Full song remains embargoed until 2027-01-02 18:00 Ireland time.
+
+
+## 21. 2026-12-30 19:53 UTC — Mechanic trilingual artifact inspected; visual QA failed; retry running
+
+- Downloaded and inspected artifact 18178554999 from Cloud Video Factory run 52600355549. It contains LV/RU/EN MP4s, each 8.00 seconds, H.264 720×1280 at 24 fps with AAC audio. Individual file sizes: LV 1,134,542 bytes; RU 1,126,627 bytes; EN 1,134,541 bytes. Full FFmpeg decode passed in the local inspection.
+- Visual QA failed: the Blender scene had embedded title text while the language finishing stage added a second title/subtitle, causing duplicated/overlapping typography. This is a technical prototype, not approved premium content and not publishable.
+- Scheduled run 52787583155 failed at 2026-12-30 16:18:17 UTC in the install step with exact error `Process completed with exit code 124`. The apt-get install command timed out while downloading Blender dependencies. Render, voice generation and artifact upload were skipped; no artifact was produced by that failed run.
+- Recovery committed: remove embedded Blender typography (`d4abfc96cb2b189657bbe957824b65531d55ca65`); increase apt install timeout to 20 minutes and reduce subtitle size (`f2549b5bc7f1c922e604c4301a3563099f19c89f`); correct shell heredoc boundary (`1da915a45870ff747083a0ba1d3752558ad75427`). Added full FFmpeg decode check for all language outputs.
+- New Cloud Video Factory run 52827794975 was `in_progress` and Studio Bot Tests run 52827794837 was `queued` at 19:53 UTC. Neither result is yet verified.
+- Google Drive connection is active. Found the existing Music, Fun, Kid and Mechanic channel folders; inspected the Mechanic folder and found existing older MP4s. No Drive file was uploaded, overwritten, moved or deleted.
+- Detailed evidence: `reports/mechanic_trilingual_prototype_qa_2026-12-30.md`.
+
+### Exact next actions
+1. Verify run 52827794975 and test run 52827794837 to completion.
+2. Download the new artifact and inspect all three language versions for clean typography, readable captions, audio presence, duration, resolution and full decode.
+3. If visual QA passes, upload separate new MP4s into the existing Mechanic Drive folder without changing older files; record Drive links and file sizes.
+4. Extend only after this prototype passes QA. Kid/Fun full episodes still need their own scene production, not a recycled turbo template. Music teasers remain tied to the real approved source audio and the RISE ABOVE release embargo.
