@@ -38,7 +38,7 @@ jobs:
       - name: Install free render and voice tools
         run: |
           timeout 8m sudo apt-get update -o Acquire::Retries=2 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20
-          timeout 12m sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends blender ffmpeg espeak-ng fonts-dejavu-core libegl1 libgl1 libxkbcommon0 libxrender1
+          timeout 20m sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends blender ffmpeg espeak-ng fonts-dejavu-core
           blender --version
           espeak-ng --version
           ffmpeg -version | head -n 1
@@ -97,7 +97,7 @@ jobs:
               ru) title="ТУРБОКОМПРЕССОР"; subtitle="КАК ВОЗДУХ ДАЁТ МОЩНОСТЬ" ;;
               en) title="TURBOCHARGER"; subtitle="HOW AIR BECOMES POWER" ;;
             esac
-            vf="subtitles=output/captions-${lang}.srt:force_style='FontName=DejaVu Sans,FontSize=27,Outline=2,Shadow=1,Alignment=2,MarginV=230',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='${title}':fontcolor=white:fontsize=44:x=(w-text_w)/2:y=72:shadowcolor=black:shadowx=2:shadowy=2,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='${subtitle}':fontcolor=0x70DFFF:fontsize=23:x=(w-text_w)/2:y=132:shadowcolor=black:shadowx=1:shadowy=1,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='GATISJONAKS MECHANIC':fontcolor=0xF5A35B:fontsize=22:x=(w-text_w)/2:y=h-92:shadowcolor=black:shadowx=1:shadowy=1"
+            vf="subtitles=output/captions-${lang}.srt:force_style='FontName=DejaVu Sans,FontSize=19,Outline=2,Shadow=1,BorderStyle=3,BackColour=&H90000000,Alignment=2,MarginV=150',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='${title}':fontcolor=white:fontsize=44:x=(w-text_w)/2:y=72:shadowcolor=black:shadowx=2:shadowy=2,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='${subtitle}':fontcolor=0x70DFFF:fontsize=23:x=(w-text_w)/2:y=132:shadowcolor=black:shadowx=1:shadowy=1,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='GATISJONAKS MECHANIC':fontcolor=0xF5A35B:fontsize=22:x=(w-text_w)/2:y=h-92:shadowcolor=black:shadowx=1:shadowy=1"
             ffmpeg -hide_banner -loglevel error -y -i output/turbo-air-power.mp4 -i "output/voice-${lang}.wav" \
               -vf "$vf" -map 0:v:0 -map 1:a:0 -af "apad=pad_dur=8,loudnorm=I=-16:LRA=11:TP=-1.5" \
               -t 8 -c:v libx264 -preset veryfast -crf 20 -c:a aac -b:a 192k -movflags +faststart "output/turbo-air-power-${lang}.mp4"
@@ -115,6 +115,9 @@ jobs:
               assert any(x.get("codec_type")=="audio" for x in streams), (lang,streams)
               assert float(q["format"]["duration"]) >= 7.5, (lang,q)
               print("PASS",lang,p.stat().st_size,"bytes",q["format"]["duration"],"seconds")
+          PY
+          for lang in lv ru en; do ffmpeg -v error -i "output/turbo-air-power-${lang}.mp4" -f null -; done
+          echo "PASS: full FFmpeg decode for LV/RU/EN"
           PY
       - name: Upload 3D video and voice artifacts
         uses: actions/upload-artifact@v4
