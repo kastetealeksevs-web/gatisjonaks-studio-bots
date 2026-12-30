@@ -95,18 +95,7 @@ area("Top strip",(0,1,6),1100,(.55,.8,1),3)
 area("Front fill",(1,-6,-1),700,(.2,.45,1),4)
 
 # camera-facing typography
-def text_obj(body,loc,size,mat,name):
- cu=bpy.data.curves.new(name,"FONT");cu.body=body;cu.align_x="CENTER";cu.align_y="CENTER";cu.extrude=.002;cu.bevel_depth=.001
- ob=bpy.data.objects.new(name,cu);s.collection.objects.link(ob);ob.location=loc
- ob.rotation_euler=cam.rotation_euler;ob.data.size=size;ob.data.materials.append(mat);return ob
-# Text positioned in camera view using camera local basis
-q=cam.rotation_euler.to_quaternion(); right=q@Vector((1,0,0)); up=q@Vector((0,1,0)); forward=q@Vector((0,0,-1))
-center=Vector((0,0,0))
-def screenpos(x,y,dist=4.2):return cam.location+forward*dist+right*x+up*y
-text_obj("TURBOCHARGER",(screenpos(0,2.25)),.31,white,"Headline")
-text_obj("HOW AIR BECOMES POWER",(screenpos(0,1.88)),.115,cyan,"Subtitle")
-text_obj("INTAKE  →  COMPRESS  →  BOOST",(screenpos(0,-2.15)),.13,white,"Process")
-text_obj("GATISJONAKS MECHANIC",(screenpos(0,-2.48)),.105,copper,"Brand")
+# Typography is rendered once in the FFmpeg language-specific finishing stage.
 # Animated turbine spin
 for ob in [o for o in s.objects if "blade" in o.name.lower()]:
  ob.keyframe_insert(data_path="rotation_euler",frame=1)
