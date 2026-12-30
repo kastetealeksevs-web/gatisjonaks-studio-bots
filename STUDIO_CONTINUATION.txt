@@ -500,3 +500,10 @@ SESSION UPDATE — 2026-12-30 19:54 UTC — EGL DEPENDENCY RECOVERED
 
 NEXT ACTION
 Poll run 52827950265 and the test suite. If the render succeeds, inspect the new MP4s and captions. Do not upload or publish until visual and audio QA pass.
+
+
+SESSION UPDATE — 2026-12-30 19:54 UTC — TESTS PASSED / RENDER RETRY INSTALLING
+- Studio Bot Tests run 52827794837 passed. Runs 52827879056 and 52827888685 also passed.
+- Corrected Cloud Video Factory run 52827950265 remains in_progress at the install step; the Blender render has not started. Missing libegl1 was restored in commit acae132184ffce92cbf2755e73bcf417b8024d7f.
+- Live job log download returned HTTP 404 BlobNotFound twice while the job was still running; job status reads succeed. Logged as temporary log availability; no retry of the render was made.
+- Existing artifact visual QA remains failed due to duplicate typography. Corrected output must be downloaded and inspected before acceptance.
