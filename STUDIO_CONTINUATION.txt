@@ -478,3 +478,15 @@ RENDER STATE RECONCILIATION — 2026-12-29 19:53 UTC
 OWNER REVIEW HANDOFF — 2026-12-29 19:54 UTC
 - Added section 7 to docs/OWNER_ACTIONS.md with direct links to the four private RISE ABOVE teaser drafts and a concise visual/audio review + account approval checklist. This is only required before public posting; cloud-side work continues without owner availability.
 - No public posts or full-song release were made.
+
+
+SESSION UPDATE — 2026-12-30 19:53 UTC — MECHANIC ARTIFACT INSPECTED / TYPOGRAPHY FIX RETRY
+- Read current handoff, autonomous rules, business status, README, content queue, owner actions, monetization docs/config, current briefs, render workflow and recent run evidence.
+- Downloaded artifact 18178554999 from successful run 52600355549. LV/RU/EN MP4s each 8 seconds, H.264 720x1280 at 24fps, AAC audio. Full FFmpeg decode passed. Visual inspection failed because embedded Blender text and FFmpeg title overlays duplicated/overlapped. Not publishable.
+- Scheduled run 52787583155 failed at 16:18:17 UTC with exit code 124 during apt-get install. Render/voice/upload skipped; no artifact. Exact failure and recovery logged in reports/mechanic_trilingual_prototype_qa_2026-12-30.md.
+- Removed embedded Blender typography, reduced subtitle size, extended apt install timeout 12m→20m, removed unneeded EGL/GL package requests, added full decode checks and fixed heredoc boundary. Commits: d4abfc96cb2b189657bbe957824b65531d55ca65, f2549b5bc7f1c922e604c4301a3563099f19c89f, 1da915a45870ff747083a0ba1d3752558ad75427.
+- Google Drive connection active; located four channel folders and inspected Mechanic folder. No files uploaded or overwritten.
+- Retry Cloud Video Factory run 52827794975 was in_progress and Studio Bot Tests 52827794837 queued at handoff time. Await actual completion and artifact inspection.
+
+NEXT ACTION
+Poll render run 52827794975 and test run 52827794837. If the render succeeds, inspect the new artifact and verify the typography fix before any Drive upload. If the install times out again, record exact logs and switch to a smaller, prebuilt Blender runtime rather than repeating the same apt install. No publishing.
