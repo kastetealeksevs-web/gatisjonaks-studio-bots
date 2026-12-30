@@ -56,3 +56,12 @@ The Mechanic folder currently contains older MP4s and a launch document. No file
 ## Exact next action
 
 Poll run 52827794975 and test run 52827794837. If the render succeeds, download its new artifact, inspect LV/RU/EN title and caption frames, verify all audio streams and full FFmpeg decode, then save the approved prototype to the existing Mechanic Drive folder. Keep it unpublished until a full factual and visual review passes.
+
+
+## Additional render retry failure — 2026-12-30 19:53 UTC
+
+- After the install timeout was fixed, run 52827794975 installed Blender/FFmpeg/eSpeak successfully but Blender aborted before rendering.
+- Exact log: `Couldn't open libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory`; shell then reported `Aborted (core dumped)` and `Process completed with exit code 134`.
+- Cause: the prior install simplification removed the runtime package `libegl1`. This was a real missing runtime dependency, not a render-script defect.
+- Recovery: restored `libegl1` to the apt install list in commit `acae132184ffce92cbf2755e73bcf417b8024d7f`. No partial video or artifact was produced by run 52827794975.
+- Corrected retry: Cloud Video Factory run 52827950265 was queued at 19:54 UTC. It must complete and its output must be inspected before any claim of success.
