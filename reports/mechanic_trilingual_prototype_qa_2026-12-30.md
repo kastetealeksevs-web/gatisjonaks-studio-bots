@@ -75,3 +75,6 @@ Poll run 52827794975 and test run 52827794837. If the render succeeds, download 
 
 
 - 2026-12-30 19:54: latest run 52827950265 advanced past the install step; the Blender render step is now `in_progress`. No new artifact has been created yet.
+
+
+- Schedule timing discrepancy: the workflow file currently declares `15 8 * * *` (08:15 UTC), but scheduled run 52787583155 has GitHub `created_at` 2026-12-30T16:05:23Z. The scheduled trigger did occur, but its recorded time does not match the configured cron. Do not promise exact 08:15 execution; investigate the discrepancy in the next run.
