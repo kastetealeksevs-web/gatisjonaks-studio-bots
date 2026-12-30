@@ -65,3 +65,10 @@ Poll run 52827794975 and test run 52827794837. If the render succeeds, download 
 - Cause: the prior install simplification removed the runtime package `libegl1`. This was a real missing runtime dependency, not a render-script defect.
 - Recovery: restored `libegl1` to the apt install list in commit `acae132184ffce92cbf2755e73bcf417b8024d7f`. No partial video or artifact was produced by run 52827794975.
 - Corrected retry: Cloud Video Factory run 52827950265 was queued at 19:54 UTC. It must complete and its output must be inspected before any claim of success.
+
+
+## Verification update — 2026-12-30 19:54 UTC
+
+- Studio Bot Tests run 52827794837 completed successfully after the typography and workflow fixes. Additional test runs 52827879056 and 52827888685 also completed successfully. No test failures are recorded in these runs.
+- EGL-corrected Cloud Video Factory run 52827950265 remains `in_progress` in the install step at 19:54:40 UTC. Render step has not started yet.
+- Two attempts to fetch the live job log while the job was still running returned HTTP 404 `BlobNotFound` from the temporary log-download endpoint. Job-status reads still succeed and confirm the install step is in progress. This is a log-availability issue while the job is running; no workflow side effect was replayed.
