@@ -684,3 +684,12 @@ https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BU
 2. Download the new artifact and inspect all three language versions for clean typography, readable captions, audio presence, duration, resolution and full decode.
 3. If visual QA passes, upload separate new MP4s into the existing Mechanic Drive folder without changing older files; record Drive links and file sizes.
 4. Extend only after this prototype passes QA. Kid/Fun full episodes still need their own scene production, not a recycled turbo template. Music teasers remain tied to the real approved source audio and the RISE ABOVE release embargo.
+
+
+## 22. 2026-12-30 19:54 UTC — Blender EGL dependency restored
+
+- Render run 52827794975 passed the extended package install but Blender aborted before rendering with exact log `Couldn't open libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory`, then `Aborted (core dumped)` and exit code 134.
+- Root cause was the previous package-list reduction removing `libegl1`. Restored `libegl1` in commit `acae132184ffce92cbf2755e73bcf417b8024d7f`.
+- Corrected Cloud Video Factory retry 52827950265 was queued at 19:54 UTC. No new video artifact exists from the failed run. Existing prototype remains visual-QA failed, not publishable.
+- Test run 52827794837 had reached the unit-test step and was still in progress at the latest check.
+- Full diagnostic record: `reports/mechanic_trilingual_prototype_qa_2026-12-30.md`.
