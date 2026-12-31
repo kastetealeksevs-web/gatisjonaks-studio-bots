@@ -181,10 +181,12 @@
           "fps": 30,
           "video_codec": "H.264 High",
           "audio_codec": "AAC stereo 48 kHz",
-          "technical_qa": "Full FFmpeg decode passed after revision; original audio preserved; H.264 High, 30fps, 720x1280, AAC stereo 48kHz.",
+          "technical_qa": "Full FFmpeg decode passed; 15.00s, 720x1280, 30fps, H.264 High, AAC stereo 48kHz. Mean audio -22.9 dB; peak -6.3 dB.",
           "visual_review": "PASS on sampled frames: localized three-line hook fits mobile width without clipping; contrast panel is clear; release end card remains visible. Full human playback approval pending.",
           "publish_approved": false,
-          "unpublished": true
+          "unpublished": true,
+          "mean_audio_db": -22.9,
+          "peak_audio_db": -6.3
         },
         {
           "language": "lv",
@@ -198,10 +200,12 @@
           "fps": 30,
           "video_codec": "H.264 High",
           "audio_codec": "AAC stereo 48 kHz",
-          "technical_qa": "Full FFmpeg decode passed after revision; original audio preserved; H.264 High, 30fps, 720x1280, AAC stereo 48kHz.",
+          "technical_qa": "Full FFmpeg decode passed; 15.00s, 720x1280, 30fps, H.264 High, AAC stereo 48kHz. Mean audio -22.2 dB; peak -6.7 dB.",
           "visual_review": "PASS on sampled frames: localized three-line hook fits mobile width without clipping; contrast panel is clear; release end card remains visible. Full human playback approval pending.",
           "publish_approved": false,
-          "unpublished": true
+          "unpublished": true,
+          "mean_audio_db": -22.2,
+          "peak_audio_db": -6.7
         },
         {
           "language": "en",
@@ -215,10 +219,12 @@
           "fps": 30,
           "video_codec": "H.264 High",
           "audio_codec": "AAC stereo 48 kHz",
-          "technical_qa": "Full FFmpeg decode passed after revision; original audio preserved; H.264 High, 30fps, 720x1280, AAC stereo 48kHz.",
+          "technical_qa": "Full FFmpeg decode passed; 15.00s, 720x1280, 30fps, H.264 High, AAC stereo 48kHz. Mean audio -22.9 dB; peak -6.3 dB.",
           "visual_review": "PASS on sampled frames: localized three-line hook fits mobile width without clipping; contrast panel is clear; release end card remains visible. Full human playback approval pending.",
           "publish_approved": false,
-          "unpublished": true
+          "unpublished": true,
+          "mean_audio_db": -22.9,
+          "peak_audio_db": -6.3
         },
         {
           "language": "ru",
@@ -232,10 +238,12 @@
           "fps": 30,
           "video_codec": "H.264 High",
           "audio_codec": "AAC stereo 48 kHz",
-          "technical_qa": "Full FFmpeg decode passed after revision; original audio preserved; H.264 High, 30fps, 720x1280, AAC stereo 48kHz.",
+          "technical_qa": "Full FFmpeg decode passed; 15.00s, 720x1280, 30fps, H.264 High, AAC stereo 48kHz. Mean audio -22.9 dB; peak -6.3 dB.",
           "visual_review": "PASS on sampled frames: localized three-line hook fits mobile width without clipping; contrast panel is clear; release end card remains visible. Full human playback approval pending.",
           "publish_approved": false,
-          "unpublished": true
+          "unpublished": true,
+          "mean_audio_db": -22.9,
+          "peak_audio_db": -6.3
         }
       ]
     },
