@@ -82,12 +82,11 @@ test("/dziesma creates and stores a local multilingual campaign without GitHub d
   assert.equal(calls.length, 0);
 });
 
-test("/boti reports the current 11 working and 2 partial modules", async () => {
+test("/boti reports one active controller and twelve partial modules", async () => {
   const reply = await handleCommand("/boti", {});
-  assert.match(reply, /Working \(13\)/);
-  assert.match(reply, /Partial \(0\)/);
+  assert.match(reply, /Telegram Control: darbojas/);
+  assert.match(reply, /12 moduļi daļēji/);
   assert.match(reply, /Voice/);
-  assert.match(reply, /Telegram Control/);
 });
 
 test("Worker rejects requests without the Telegram webhook secret", async () => {
