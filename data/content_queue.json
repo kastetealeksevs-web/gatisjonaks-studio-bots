@@ -107,8 +107,8 @@
           "video_codec": "H.264",
           "audio_codec": "AAC stereo",
           "source_drive_file_id": "1blwb3qwwa9_bAfCk2-oWThVSe1B9idkk",
-          "technical_qa": "Full FFmpeg decode passed; no decode errors; mean audio -22.9 dB, peak -6.2 dB.",
-          "visual_review": "PENDING",
+          "technical_qa": "Full FFmpeg decode passed. 15.00s, 720x1280, H.264, 30fps, AAC stereo 48kHz. Mean audio between -22.1 and -22.9 dB; peak between -6.2 and -6.8 dB.",
+          "visual_review": "NEEDS_REVISION: sampled frames show small body text and limited scene variation; end-card release CTA is visible. Full human playback approval still pending.",
           "unpublished": true,
           "publish_approved": false
         },
@@ -123,8 +123,8 @@
           "video_codec": "H.264",
           "audio_codec": "AAC stereo",
           "source_drive_file_id": "1blwb3qwwa9_bAfCk2-oWThVSe1B9idkk",
-          "technical_qa": "Full FFmpeg decode passed; no decode errors; mean audio -22.1 dB, peak -6.8 dB.",
-          "visual_review": "PENDING",
+          "technical_qa": "Full FFmpeg decode passed. 15.00s, 720x1280, H.264, 30fps, AAC stereo 48kHz. Mean audio between -22.1 and -22.9 dB; peak between -6.2 and -6.8 dB.",
+          "visual_review": "NEEDS_REVISION: sampled frames show small body text and limited scene variation; end-card release CTA is visible. Full human playback approval still pending.",
           "unpublished": true,
           "publish_approved": false
         },
@@ -142,8 +142,8 @@
           "video_codec": "H.264",
           "audio_codec": "AAC stereo 48 kHz",
           "source_drive_file_id": "1blwb3qwwa9_bAfCk2-oWThVSe1B9idkk",
-          "technical_qa": "Full FFmpeg decode passed; no errors; audio mean -22.9 dB, peak -6.2 dB.",
-          "visual_review": "PENDING",
+          "technical_qa": "Full FFmpeg decode passed. 15.00s, 720x1280, H.264, 30fps, AAC stereo 48kHz. Mean audio between -22.1 and -22.9 dB; peak between -6.2 and -6.8 dB.",
+          "visual_review": "NEEDS_REVISION: sampled frames show small body text and limited scene variation; end-card release CTA is visible. Full human playback approval still pending.",
           "unpublished": true,
           "publish_approved": false
         },
@@ -161,13 +161,13 @@
           "video_codec": "H.264",
           "audio_codec": "AAC stereo 48 kHz",
           "source_drive_file_id": "1blwb3qwwa9_bAfCk2-oWThVSe1B9idkk",
-          "technical_qa": "Full FFmpeg decode passed; no errors; audio mean -22.9 dB, peak -6.2 dB.",
-          "visual_review": "PENDING",
+          "technical_qa": "Full FFmpeg decode passed. 15.00s, 720x1280, H.264, 30fps, AAC stereo 48kHz. Mean audio between -22.1 and -22.9 dB; peak between -6.2 and -6.8 dB.",
+          "visual_review": "NEEDS_REVISION: sampled frames show small body text and limited scene variation; end-card release CTA is visible. Full human playback approval still pending.",
           "unpublished": true,
           "publish_approved": false
         }
       ],
-      "production_note": "Four distinct unpublished 15-second teaser drafts now exist: two Latvian hooks plus EN and RU localized versions, all from the genuine approved source MP4 with original audio. Technical QA passed on all; full visual/human playback review remains pending. Do not publish before owner approval or publish the full song before 2027-01-02 18:00 Ireland time."
+      "production_note": "Four unpublished 15-second teaser drafts have passed full technical decode and stream/audio metadata checks. Sampled-frame review found body text too small and limited visual variation; improve typography/motion and complete full human playback before owner publishing approval. Full-song embargo remains until 2027-01-02 18:00 Ireland time."
     },
     {
       "id": "kid-bunny-counts-stars",
