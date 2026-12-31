@@ -63,16 +63,16 @@ async function verifyLatest(env, runs) {
 async function dispatchMechanic(env, manual = false) {
   if (!env.GITHUB_TOKEN) throw new Error("GITHUB_TOKEN secret is required.");
   if (!env.STUDIO_STATE || typeof env.STUDIO_STATE.get !== "function" || typeof env.STUDIO_STATE.put !== "function") throw new Error("STUDIO_STATE KV binding is required.");
-  const data = await github(env, \`/repos/\${OWNER}/\${REPO}/actions/runs?per_page=20\`);
+  const data = await github(env, `/repos/${OWNER}/${REPO}/actions/runs?per_page=20`);
   const runs = data.workflow_runs || [];
   const active = runs.find(x => (x.path || "").includes("cloud-video-factory.yml") && ["queued", "in_progress"].includes(x.status));
-  if (active) return \`Mechanic renderis jau darbojas (#\${active.run_number}). Dublikātu neveidoju.\\n\${active.html_url}\`;
+  if (active) return `Mechanic renderis jau darbojas (#${active.run_number}). Dublikātu neveidoju.\n${active.html_url}`;
   const last = Number(await env.STUDIO_STATE.get("last-mechanic-dispatch") || "0");
   const cooldown = manual ? 10 * 60 * 1000 : 6 * 60 * 60 * 1000;
   if (Date.now() - last < cooldown) return "Mechanic renderis nesen palaists. Drošības pauze novērš dubultu izpildi.";
-  await github(env, \`/repos/\${OWNER}/\${REPO}/actions/workflows/cloud-video-factory.yml/dispatches\`, "POST", { ref: "main", inputs: { channel: "mechanic", render_frames: "192" } });
+  await github(env, `/repos/${OWNER}/${REPO}/actions/workflows/cloud-video-factory.yml/dispatches`, "POST", { ref: "main", inputs: { channel: "mechanic", render_frames: "192" } });
   await env.STUDIO_STATE.put("last-mechanic-dispatch", String(Date.now()), { expirationTtl: 172800 });
-  return "Mechanic mākoņa renderis palaists. Tas vēl nav gatavs: pēc izpildes jāpārbauda MP4, audio, subtitri un kadri.\\nhttps://github.com/" + OWNER + "/" + REPO + "/actions/workflows/cloud-video-factory.yml";
+  return "Mechanic mākoņa renderis palaists. Tas vēl nav gatavs: pēc izpildes jāpārbauda MP4, audio, subtitri un kadri.\nhttps://github.com/" + OWNER + "/" + REPO + "/actions/workflows/cloud-video-factory.yml";
 }
 
 async function runAgent(env, scheduled = false) {
