@@ -543,3 +543,11 @@ SESSION UPDATE — 2026-12-31 19:20 UTC — CORRECTIVE RENDER RETRY
 - Local FFmpeg filter proof passed for new top-caption placement and AAC 48 kHz stereo conversion. Dark background remains unverified until the new Blender artifact is inspected.
 - QA report updated: reports/mechanic_cloud_render_qa_2026-12-31.md.
 NEXT: inspect run 53024073702 to completion; download artifact; inspect nine frames; verify stereo audio; assess voice quality. Do not mark as premium or publish if any quality gate fails.
+
+
+SESSION UPDATE — 2026-12-31 19:21 UTC — NEURAL VOICE LICENSE RESEARCH
+- Reviewed official Piper installation and commercial-use guidance.
+- Potential no-cost neural TTS candidates: en_US-joe-medium and ru_RU-denis-medium are listed CC0; lv_LV-aivars-medium is not cleared because the full training base is undocumented; ru_RU-ruslan-medium is CC BY-NC-SA and excluded.
+- No model downloaded or integrated; no claim of improved narration. Official source: https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md
+- QA report now records this licensing research.
+NEXT: after the current Mechanic render run, test the exact CC0 EN/RU Piper voices in a separate no-cost cloud sample, inspect the audio, and keep Latvian narration blocked until a commercially cleared voice is found.
