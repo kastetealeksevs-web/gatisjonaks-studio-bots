@@ -9,7 +9,11 @@ s.render.engine="BLENDER_EEVEE"; s.eevee.taa_render_samples=16  # quality/perfor
 s.render.resolution_x=720; s.render.resolution_y=1280; s.render.resolution_percentage=100
 s.render.fps=24; s.frame_start=1; s.frame_end=max(48,min(240,int(os.environ.get("RENDER_FRAMES","192"))))
 s.render.image_settings.file_format="PNG"; s.render.image_settings.color_mode="RGBA"
-s.world.color=(0.006,0.012,0.024)
+s.world.use_nodes=True
+world_bg=s.world.node_tree.nodes.get("Background")
+world_bg.inputs["Color"].default_value=(0.002,0.008,0.022,1)
+world_bg.inputs["Strength"].default_value=0.22
+s.world.color=(0.002,0.008,0.022)
 s.view_settings.view_transform="AgX"
 
 def material(n,c,metal=0,rough=.35,emission=None):
