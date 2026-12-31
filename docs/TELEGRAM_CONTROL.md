@@ -51,3 +51,12 @@ Do not grant organization-wide access. Do not paste the token into chat or commi
 ## Error handling and truthful status
 
 A Telegram command response is not proof that the downstream workflow completed. A green GitHub audit is not proof that a video was rendered or published. The 13-module registry is not live health monitoring. Record each command, workflow URL, artifact URL and result separately.
+
+
+## Studio Operator upgrade — 2026-12-31
+
+- /operator and /agent invoke the bounded AI operator. It reads business status, content queue and recent GitHub runs, and may dispatch only the existing Mechanic cloud render workflow.
+- /produce mechanic starts that render with duplicate-run and cooldown guards. /queue reports per-channel queue counts.
+- Fun, Kid and Music rendering are explicitly reported as not yet wired; no false ready status.
+- The operator never publishes, spends money, changes account permissions or touches owner-only actions.
+- Scheduled cadence remains every six hours; it is not a continuous background process.
