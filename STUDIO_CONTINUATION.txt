@@ -641,3 +641,9 @@ SESSION UPDATE — 2026-12-31 20:07 UTC — REVISED MUSIC DRAFTS DELIVERED
   RU: https://drive.google.com/file/d/1USc6b0GwY54mI9v5eHdWe7mhC2HBM-s8/view
 - data/content_queue.json and docs/OWNER_ACTIONS.md now point to the revised drafts and record the remaining owner playback/caption/privacy approval. All four remain unpublished.
 - No new public posts were created. Full-song release embargo remains until 2027-01-02 18:00 Ireland time.
+
+
+MUSIC FINAL AUDIO / DRIVE VERIFICATION — 2026-12-31 20:10 UTC
+- Rechecked all four revised exports with FFmpeg volumedetect: LV1 -22.9 dB mean / -6.3 dB peak; LV2 -22.2 dB / -6.7 dB; EN -22.9 dB / -6.3 dB; RU -22.9 dB / -6.3 dB. All exactly 15.00 seconds.
+- Re-read Drive metadata for all four uploaded files. All four parent arrays point to the existing Music folder ID 1wCgIiPs98arGqHZDAl8YvXtgT0-4FWx2; uploads are verified in the correct folder, not Drive root.
+- Updated data/content_queue.json with exact audio measurements. Full human playback and public-post approval remain pending.
