@@ -91,16 +91,22 @@ jobs:
           00:00:03,600 --> 00:00:07,700
           Compressed air helps create more power.
           EOF
+          printf "%s" "Turbokompresors palīdz motoram." > output/caption-lv-1.txt
+          printf "%s" "Gaiss tiek saspiests un palīdz radīt jaudu." > output/caption-lv-2.txt
+          printf "%s" "Турбокомпрессор помогает двигателю." > output/caption-ru-1.txt
+          printf "%s" "Воздух сжимается и помогает увеличить мощность." > output/caption-ru-2.txt
+          printf "%s" "A turbocharger helps the engine." > output/caption-en-1.txt
+          printf "%s" "Compressed air helps create more power." > output/caption-en-2.txt
           for lang in lv ru en; do
             case "$lang" in
               lv) title="TURBOKOMPRESORS"; subtitle="KĀ GAISS KĻŪST PAR JAUDU" ;;
               ru) title="ТУРБОКОМПРЕССОР"; subtitle="КАК ВОЗДУХ ДАЁТ МОЩНОСТЬ" ;;
               en) title="TURBOCHARGER"; subtitle="HOW AIR BECOMES POWER" ;;
             esac
-            vf="subtitles=output/captions-${lang}.srt:force_style='FontName=DejaVu Sans,FontSize=19,Outline=2,Shadow=1,BorderStyle=3,BackColour=&H90000000,Alignment=2,MarginV=150',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='${title}':fontcolor=white:fontsize=44:x=(w-text_w)/2:y=72:shadowcolor=black:shadowx=2:shadowy=2,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='${subtitle}':fontcolor=0x70DFFF:fontsize=23:x=(w-text_w)/2:y=132:shadowcolor=black:shadowx=1:shadowy=1,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='GATISJONAKS MECHANIC':fontcolor=0xF5A35B:fontsize=22:x=(w-text_w)/2:y=h-92:shadowcolor=black:shadowx=1:shadowy=1"
+            vf="drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='\${title}':fontcolor=white:fontsize=44:x=(w-text_w)/2:y=72:shadowcolor=black:shadowx=2:shadowy=2,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='\${subtitle}':fontcolor=0x70DFFF:fontsize=23:x=(w-text_w)/2:y=132:shadowcolor=black:shadowx=1:shadowy=1,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:textfile=output/caption-\${lang}-1.txt:fontcolor=white:fontsize=22:box=1:boxcolor=0x07121F@0.78:boxborderw=12:x=(w-text_w)/2:y=205:enable='between(t,0.3,3.6)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:textfile=output/caption-\${lang}-2.txt:fontcolor=white:fontsize=22:box=1:boxcolor=0x07121F@0.78:boxborderw=12:x=(w-text_w)/2:y=205:enable='between(t,3.6,7.7)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='GATISJONAKS MECHANIC':fontcolor=0xF5A35B:fontsize=22:x=(w-text_w)/2:y=h-92:shadowcolor=black:shadowx=1:shadowy=1"
             ffmpeg -hide_banner -loglevel error -y -i output/turbo-air-power.mp4 -i "output/voice-${lang}.wav" \
               -vf "$vf" -map 0:v:0 -map 1:a:0 -af "apad=pad_dur=8,loudnorm=I=-16:LRA=11:TP=-1.5" \
-              -t 8 -c:v libx264 -preset veryfast -crf 20 -c:a aac -b:a 192k -movflags +faststart "output/turbo-air-power-${lang}.mp4"
+              -t 8 -c:v libx264 -preset veryfast -crf 20 -c:a aac -ar 48000 -ac 2 -b:a 192k -movflags +faststart "output/turbo-air-power-${lang}.mp4"
             test -s "output/captions-${lang}.srt"
             ffprobe -v error -show_entries stream=codec_type,width,height,avg_frame_rate -show_entries format=duration,size -of json "output/turbo-air-power-${lang}.mp4" > "output/qa-${lang}.json"
           done
@@ -112,12 +118,17 @@ jobs:
               streams=q["streams"]
               assert p.exists() and p.stat().st_size > 50000, lang
               assert any(x.get("codec_type")=="video" and x.get("width")==720 and x.get("height")==1280 for x in streams), (lang,streams)
-              assert any(x.get("codec_type")=="audio" for x in streams), (lang,streams)
+              audio=[x for x in streams if x.get("codec_type")=="audio"]
+              assert audio, (lang,streams)
+              assert audio[0].get("sample_rate")=="48000" and audio[0].get("channels")==2, (lang,audio)
               assert float(q["format"]["duration"]) >= 7.5, (lang,q)
               print("PASS",lang,p.stat().st_size,"bytes",q["format"]["duration"],"seconds")
           PY
           for lang in lv ru en; do ffmpeg -v error -i "output/turbo-air-power-${lang}.mp4" -f null -; done
           echo "PASS: full FFmpeg decode for LV/RU/EN"
+          for lang in lv ru en; do
+            for mark in 1 4 7; do ffmpeg -hide_banner -loglevel error -y -ss "$mark" -i "output/turbo-air-power-${lang}.mp4" -frames:v 1 "output/frame-${lang}-${mark}s.png"; done
+          done
       - name: Upload 3D video and voice artifacts
         uses: actions/upload-artifact@v4
         with:
