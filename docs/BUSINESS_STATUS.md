@@ -740,3 +740,16 @@ Next action: poll both runs, download and inspect the new artifact, review all n
 - X Russian ru_RU-ruslan-medium is CC BY-NC-SA 4.0 and is not suitable for Studio commercial use.
 - No Piper voice has been integrated or used in published content. eSpeak remains a technical prototype only.
 - Next: run a private no-cost EN/RU Piper sample test with the exact CC0 models, verify the downloaded model cards and output, then decide whether to integrate. For LV, use captions/visual storytelling or another commercially cleared voice; do not assume Aivars is cleared.
+
+
+## 5. Owner delivery check — 2026-12-31 19:38 UTC
+
+The owner reported that no new content had reached the channels despite the morning instruction. This is correct for today's requested delivery: no new final deliverable has been verified as delivered or published.
+
+- Google Drive contains four pre-existing channel folders, not today's completed deliveries. Their files are dated 2026-12-26 through 2026-12-29. Music has four RISE ABOVE teaser drafts and the source Reel; Fun has older episode files; Kid and Mechanic have older MP4s. Folder existence must not be confused with new production or public-channel publication.
+- Cloud Video Factory run [53024073702](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/53024073702) remained in progress at the Blender render step at 19:36 UTC and had no artifact. Prior run [52827950265](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/52827950265) produced a 4,052,195-byte artifact, but only an 8-second prototype, not a premium finished episode. Its existence does not prove delivery to Drive or a social channel.
+- Latest tests run [53024405816](https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/53024405816) succeeded, but produced only a 1,208-byte production-readiness audit artifact, not video.
+- No new Fun/Kid/Music final episode is verified today. RISE ABOVE teasers remain unpublished with visual QA pending. Full song embargo remains until 2027-01-02 18:00 Ireland time.
+- No public posting was performed; owner approval and account permission gates remain unchanged.
+
+**Next action:** verify the active Mechanic render's real artifact and QA; only deliver a QA-labelled draft to the correct Drive folder if it passes. Then resume the highest-priority full-length content item. Never mark a folder or workflow as a delivered channel asset without checking the actual file and link.
