@@ -731,3 +731,12 @@ Next action: poll both runs, download and inspect the new artifact, review all n
 - Two live job-log reads returned GitHub temporary log storage error `BlobNotFound` while the render was active. Status API confirms the job is still running. No further log retry until terminal state.
 - The local FFmpeg filter proof confirms caption repositioning and AAC 48 kHz stereo conversion work. The dark background is not verified until the replacement artifact is inspected.
 - Evidence: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/53024073702
+
+
+### 15.2 Voice model licensing check — 2026-12-31
+- ✓ Official Piper commercial-use documentation reviewed.
+- ✓ Candidate neural voices with permissive dataset chains: English en_US-joe-medium (CC0) and Russian ru_RU-denis-medium (CC0).
+- X Latvian lv_LV-aivars-medium is not cleared for commercial use yet: although its dataset is marked CC0, Piper's commercial-use guide excludes it because its training base is undocumented.
+- X Russian ru_RU-ruslan-medium is CC BY-NC-SA 4.0 and is not suitable for Studio commercial use.
+- No Piper voice has been integrated or used in published content. eSpeak remains a technical prototype only.
+- Next: run a private no-cost EN/RU Piper sample test with the exact CC0 models, verify the downloaded model cards and output, then decide whether to integrate. For LV, use captions/visual storytelling or another commercially cleared voice; do not assume Aivars is cleared.
