@@ -167,7 +167,77 @@
           "publish_approved": false
         }
       ],
-      "production_note": "Four unpublished 15-second teaser drafts have passed full technical decode and stream/audio metadata checks. Sampled-frame review found body text too small and limited visual variation; improve typography/motion and complete full human playback before owner publishing approval. Full-song embargo remains until 2027-01-02 18:00 Ireland time."
+      "production_note": "Four revised unpublished drafts uploaded to the Music Drive folder. All four passed full FFmpeg decode; stream metadata is 15s, 720x1280, 30fps H.264 High, AAC stereo 48kHz. Sampled-frame visual QA passed after mobile-width localized hooks were added without clipping and the release end card remained visible. Full human playback approval, final caption/privacy confirmation and owner publication gate remain pending. Full-song embargo remains until 2027-01-02 18:00 Ireland time.",
+      "revised_draft_assets": [
+        {
+          "language": "lv",
+          "revision": 4,
+          "filename": "RISE_ABOVE_Prelaunch_Teaser_LV_v1_REV4_DRAFT.mp4",
+          "drive_file_id": "1jDj-wVkEF_B2dofpW_3zF1fElmm0ZMCS",
+          "drive_url": "https://drive.google.com/file/d/1jDj-wVkEF_B2dofpW_3zF1fElmm0ZMCS/view",
+          "size_bytes": 2740739,
+          "duration_seconds": 15,
+          "resolution": "720x1280",
+          "fps": 30,
+          "video_codec": "H.264 High",
+          "audio_codec": "AAC stereo 48 kHz",
+          "technical_qa": "Full FFmpeg decode passed after revision; original audio preserved; H.264 High, 30fps, 720x1280, AAC stereo 48kHz.",
+          "visual_review": "PASS on sampled frames: localized three-line hook fits mobile width without clipping; contrast panel is clear; release end card remains visible. Full human playback approval pending.",
+          "publish_approved": false,
+          "unpublished": true
+        },
+        {
+          "language": "lv",
+          "revision": 4,
+          "filename": "RISE_ABOVE_Prelaunch_Teaser_LV_v2_REV4_DRAFT.mp4",
+          "drive_file_id": "10sZrl9v4iiJxkJg4LeP-BlJWi2lGzx9O",
+          "drive_url": "https://drive.google.com/file/d/10sZrl9v4iiJxKjJg4LeP-BlJWi2lGzx9O/view",
+          "size_bytes": 2955004,
+          "duration_seconds": 15,
+          "resolution": "720x1280",
+          "fps": 30,
+          "video_codec": "H.264 High",
+          "audio_codec": "AAC stereo 48 kHz",
+          "technical_qa": "Full FFmpeg decode passed after revision; original audio preserved; H.264 High, 30fps, 720x1280, AAC stereo 48kHz.",
+          "visual_review": "PASS on sampled frames: localized three-line hook fits mobile width without clipping; contrast panel is clear; release end card remains visible. Full human playback approval pending.",
+          "publish_approved": false,
+          "unpublished": true
+        },
+        {
+          "language": "en",
+          "revision": 3,
+          "filename": "RISE_ABOVE_Prelaunch_Teaser_EN_v1_REV3_DRAFT.mp4",
+          "drive_file_id": "1I1xTBZf55jXGsKtKnPHoa7Y3_j84YBul",
+          "drive_url": "https://drive.google.com/file/d/1I1xTBZf55jXGsKtKnPHoa7Y3_j84YBul/view",
+          "size_bytes": 2745492,
+          "duration_seconds": 15,
+          "resolution": "720x1280",
+          "fps": 30,
+          "video_codec": "H.264 High",
+          "audio_codec": "AAC stereo 48 kHz",
+          "technical_qa": "Full FFmpeg decode passed after revision; original audio preserved; H.264 High, 30fps, 720x1280, AAC stereo 48kHz.",
+          "visual_review": "PASS on sampled frames: localized three-line hook fits mobile width without clipping; contrast panel is clear; release end card remains visible. Full human playback approval pending.",
+          "publish_approved": false,
+          "unpublished": true
+        },
+        {
+          "language": "ru",
+          "revision": 3,
+          "filename": "RISE_ABOVE_Prelaunch_Teaser_RU_v1_REV3_DRAFT.mp4",
+          "drive_file_id": "1USc6b0GwY54mI9v5eHdWe7mhC2HBM-s8",
+          "drive_url": "https://drive.google.com/file/d/1USc6b0GwY54mI9v5eHdWe7mhC2HBM-s8/view",
+          "size_bytes": 2727946,
+          "duration_seconds": 15,
+          "resolution": "720x1280",
+          "fps": 30,
+          "video_codec": "H.264 High",
+          "audio_codec": "AAC stereo 48 kHz",
+          "technical_qa": "Full FFmpeg decode passed after revision; original audio preserved; H.264 High, 30fps, 720x1280, AAC stereo 48kHz.",
+          "visual_review": "PASS on sampled frames: localized three-line hook fits mobile width without clipping; contrast panel is clear; release end card remains visible. Full human playback approval pending.",
+          "publish_approved": false,
+          "unpublished": true
+        }
+      ]
     },
     {
       "id": "kid-bunny-counts-stars",
