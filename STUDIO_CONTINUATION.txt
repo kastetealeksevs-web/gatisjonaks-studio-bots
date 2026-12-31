@@ -620,3 +620,11 @@ NEXT ACTIONS
 2. Revise Music teaser typography and visual movement; re-run the quick four-file QA before publication.
 3. Build dedicated Fun and Kid 3D production workflows, then render and QA complete episodes.
 4. Obtain final caption/privacy choices and verify exact posting account mapping before any public upload.
+
+
+LIVE CAPABILITY CHECK — 2026-12-31 20:01 UTC
+- Runway connection is authenticated, but the live workspace reports availableVideoModels=[], availableVideoGenerationModels=[], and no available video-edit models. Credits show 480 plan credits, 0 purchased, but there is no currently available video model. No paid upgrade or generation attempt was made.
+- Current content queue has 17 items: 7 marked published (6 Music campaign posts and 1 Fun EP01), 8 script_ready, 2 idea. These are historical queue statuses, not new posts made today.
+- New finished video assets verified in this session: 0. New public posts today: 0. Current Mechanic corrected render remains in progress before Blender rendering.
+- The 4 Music teaser drafts passed full technical decode but are marked NEEDS_REVISION for small body text and limited sampled-frame visual variation.
+- Fun and Kid full video production is blocked by the absence of their dedicated renderers and the lack of an available free Runway video model. Canva alternate engine remains unapproved; do not silently switch to a paid/alternate generation service.
