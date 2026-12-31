@@ -628,3 +628,16 @@ LIVE CAPABILITY CHECK — 2026-12-31 20:01 UTC
 - New finished video assets verified in this session: 0. New public posts today: 0. Current Mechanic corrected render remains in progress before Blender rendering.
 - The 4 Music teaser drafts passed full technical decode but are marked NEEDS_REVISION for small body text and limited sampled-frame visual variation.
 - Fun and Kid full video production is blocked by the absence of their dedicated renderers and the lack of an available free Runway video model. Canva alternate engine remains unapproved; do not silently switch to a paid/alternate generation service.
+
+
+SESSION UPDATE — 2026-12-31 20:07 UTC — REVISED MUSIC DRAFTS DELIVERED
+- Reworked all four Music teaser drafts with a subtle camera move, mild contrast/brightness lift, and large localized mobile-safe hook text. Corrected Latvian diacritics in both LV versions. Original song audio was preserved.
+- Full FFmpeg decode passed on all four revised MP4s. Each is 15 seconds, 720x1280, 30fps, H.264 High, AAC stereo 48 kHz.
+- Sampled-frame visual QA passed for all four: hook text fits without clipping, contrast panel is clear, and release end card remains visible. This is a sampled visual check, not full human playback/listening approval.
+- Uploaded four new private drafts into the existing Music Drive folder; original drafts were left unchanged:
+  LV v1: https://drive.google.com/file/d/1jDj-wVkEF_B2dofpW_3zF1fElmm0ZMCS/view
+  LV v2: https://drive.google.com/file/d/10sZrl9v4iiJxkJg4LeP-BlJWi2lGzx9O/view
+  EN: https://drive.google.com/file/d/1I1xTBZf55jXGsKtKnPHoa7Y3_j84YBul/view
+  RU: https://drive.google.com/file/d/1USc6b0GwY54mI9v5eHdWe7mhC2HBM-s8/view
+- data/content_queue.json and docs/OWNER_ACTIONS.md now point to the revised drafts and record the remaining owner playback/caption/privacy approval. All four remain unpublished.
+- No new public posts were created. Full-song release embargo remains until 2027-01-02 18:00 Ireland time.
