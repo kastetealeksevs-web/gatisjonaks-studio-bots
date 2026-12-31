@@ -722,3 +722,12 @@ https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BU
 - Evidence report: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/reports/mechanic_cloud_render_qa_2026-12-31.md
 
 Next action: poll both runs, download and inspect the new artifact, review all nine frames and audio, then decide whether this 8-second prototype meets any QA gate. The full 60–75-second Mechanic deliverable, Fun EP02, Kid episodes and Music Shorts remain unfinished. Do not publish without full factual, visual, audio and permission checks.
+
+
+### 15.1 Retry update — 2026-12-31 19:20 UTC
+- Initial corrective run 53024050655 was cancelled by a newer push in the shared concurrency group before Blender started; no media side effect or artifact was produced.
+- Replacement Cloud Video Factory run 53024073702 passed dependency installation and is currently in the Blender render step.
+- Studio Bot Tests 53024050689, 53024116230, 53024135735 and 53024141102 all passed.
+- Two live job-log reads returned GitHub temporary log storage error `BlobNotFound` while the render was active. Status API confirms the job is still running. No further log retry until terminal state.
+- The local FFmpeg filter proof confirms caption repositioning and AAC 48 kHz stereo conversion work. The dark background is not verified until the replacement artifact is inspected.
+- Evidence: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/53024073702
