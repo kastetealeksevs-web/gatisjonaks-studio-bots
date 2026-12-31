@@ -42,12 +42,12 @@ async function claimAiBudget(env) {
   await env.STUDIO_STATE.put(key, String(used + 1), { expirationTtl: 172800 });
   return true;
 }
-async function readFile(env, path) {
+async function readFile(env, path, maxLength = 9000) {
   try {
     const f = await github(env, `/repos/${OWNER}/${REPO}/contents/${path}?ref=main`);
     if (!f?.content) return "";
     const bytes = Uint8Array.from(atob(f.content.replace(/\s/g, "")), c => c.charCodeAt(0));
-    return new TextDecoder().decode(bytes).slice(0, 9000);
+    return new TextDecoder().decode(bytes).slice(0, maxLength);
   } catch { return ""; }
 }
 async function verifyLatest(env, runs) {
@@ -94,7 +94,7 @@ async function runAgent(env, scheduled = false) {
   }
   const [businessStatus, queue, issue] = await Promise.all([
     readFile(env, "docs/BUSINESS_STATUS.md"),
-    readFile(env, "data/content_queue.json"),
+    readFile(env, "data/content_queue.json", 20000),
     github(env, `/repos/${OWNER}/${REPO}/issues/1`).catch(() => null)
   ]);
   const runSummary = runs.slice(0, 8).map(x => ({
@@ -161,7 +161,7 @@ export async function handleCommand(text, env) {
     return "Lieto: /produce mechanic | fun | kid | music";
   }
   if (command === "/queue") {
-    const raw = await readFile(env, "data/content_queue.json"); let items = [];
+    const raw = await readFile(env, "data/content_queue.json", 20000); let items = [];
     try { items = JSON.parse(raw).items || []; } catch {}
     const lines = ["Satura rinda:"];
     for (const channel of ["Gatisjonak Music","Gatisjonaks Fun","Gatisjonaks Kid","Gatisjonaks Mechanic"]) {
