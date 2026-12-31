@@ -778,3 +778,31 @@ NEXT ACTIONS
 2. Build separate cloud 3D render workflows for Fun and Kid; do not reuse the Mechanic turbo scene as if it were either episode.
 3. Complete Music teaser visual/playback QA and retain the release embargo and owner publishing gate.
 4. Verify a real Telegram /operator or /produce mechanic round-trip before claiming end-to-end Telegram control is proven.
+
+
+SESSION UPDATE — 2026-12-31 20:00 UTC — MUSIC QA + WORKER DEPLOY
+
+MUSIC QA RESULT
+- Downloaded all four real Drive teaser MP4s and ran full FFmpeg decode successfully on each.
+- All four are 15.00 seconds, 720x1280, H.264, 30 fps, AAC stereo 48 kHz.
+- Audio measurements: LV v1 mean -22.9 dB / peak -6.2 dB; LV v2 mean -22.1 dB / peak -6.8 dB; EN mean -22.9 dB / peak -6.2 dB; RU mean -22.9 dB / peak -6.2 dB.
+- Sampled frames show a clear RISE ABOVE title and release end card, but the body text is too small for mobile-first reading and the visual scene variation is limited. Visual status: NEEDS_REVISION, not publish-ready. data/content_queue.json now records the technical QA and revision findings for all four drafts. All remain unpublished.
+- Publishing connectors are active, but the final caption/privacy settings and exact channel-to-account mapping must be confirmed before any public-impact upload. No post was created.
+
+WORKER RESULT
+- Deployed the updated Telegram Studio Operator again at 2026-12-31 19:58:46 UTC, including full queue reading for /queue. Latest Cloudflare deployment version: 1a67a81a-f875-4546-b956-67f2c764edfa.
+- Re-read Cloudflare settings after deployment. AI, KV and all four existing secret bindings remain intact. Six-hour cron remains configured.
+- Telegram Worker Tests run 53029420208 passed: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/53029420208
+- Studio Bot Tests run 53029420161 passed: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/53029420161
+- A live Telegram command round-trip has not yet been performed. The deployed bot is not claimed to have proven end-to-end dispatch until that is tested.
+
+MECHANIC / FUN / KID
+- Mechanic corrected render run 53028557298 remained in progress at the last status check, still at tool installation before the Blender render. It is not complete yet: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/53028557298
+- Fun EP02 and Kid Moon remain scripts/briefs only. No full exported MP4s exist from this session. Dedicated renderers remain the next production build.
+- No new public posts, revenue or verified finished Fun/Kid episodes are claimed.
+
+NEXT ACTIONS
+1. Let the active Mechanic workflow finish; inspect the actual export, audio streams, decode and sampled frames once, then record pass/fail.
+2. Revise Music teaser typography and visual movement; re-run the quick four-file QA before publication.
+3. Build dedicated Fun and Kid 3D production workflows, then render and QA complete episodes.
+4. Obtain final caption/privacy choices and verify exact posting account mapping before any public upload.
