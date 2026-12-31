@@ -31,14 +31,19 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Checkout Studio
         uses: actions/checkout@v4
       - name: Install free render and voice tools
         run: |
           timeout 8m sudo apt-get update -o Acquire::Retries=2 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20
-          timeout 20m sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends blender ffmpeg espeak-ng fonts-dejavu-core libegl1
+          if ! command -v blender >/dev/null 2>&1; then
+            timeout 32m sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends blender ffmpeg espeak-ng fonts-dejavu-core libegl1
+          else
+            echo "Blender already available; skipping package installation"
+            sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg espeak-ng fonts-dejavu-core libegl1
+          fi
           blender --version
           espeak-ng --version
           ffmpeg -version | head -n 1
