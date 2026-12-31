@@ -753,3 +753,28 @@ The owner reported that no new content had reached the channels despite the morn
 - No public posting was performed; owner approval and account permission gates remain unchanged.
 
 **Next action:** verify the active Mechanic render's real artifact and QA; only deliver a QA-labelled draft to the correct Drive folder if it passes. Then resume the highest-priority full-length content item. Never mark a folder or workflow as a delivered channel asset without checking the actual file and link.
+
+
+SESSION UPDATE — 2026-12-31 19:58 UTC — STUDIO OPERATOR + CHANNEL QA
+
+VERIFIED
+- Previous Mechanic artifact from run 52999177308 was downloaded and inspected. It contains three 8-second 720x1280 H.264 videos. The sampled frames show the subtitles placed across the centre of the turbocharger, obscuring the hero object. The audio streams are mono 96 kHz, not the intended 48 kHz stereo. This artifact is NOT publishable and is not marked complete.
+- Failed render run 53024073702 was diagnosed from its actual job log: escaped shell variables made FFmpeg search for a literal caption-${lang}-1.txt path. The workflow shell interpolation was corrected in commit 604967bd6761a68bb98ec112a8370e6e90717d2d.
+- Mechanic captions were moved below the main object and the audio filter now explicitly resamples to 48 kHz stereo in commit 533bce5b5e5d889a56793f9f4b8bfc5fd1983fbe.
+- New Mechanic render run 53028557298 was in progress at the last check; it has not yet been verified complete. Workflow link: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/53028557298
+- Studio Bot Tests run 53028557320 passed: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/53028557320
+- Telegram Worker source was expanded with /operator, /produce mechanic and /queue. AI may dispatch only the existing Mechanic cloud render, with active-run and cooldown guards. Fun, Kid and Music render commands explicitly report that those renderers are not wired; no false ready status.
+- Telegram Worker test run 53029053434 passed: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/actions/runs/53029053434
+- Updated Worker code was deployed through the content-only endpoint. Cloudflare settings were re-read: AI binding, STUDIO_STATE KV namespace, and all four existing secret bindings (ALLOWED_CHAT_ID, GITHUB_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET) remain present. Existing six-hour cron remains configured. This verifies deployment and binding preservation, not a live Telegram command round-trip.
+- Google Drive metadata for four RISE ABOVE teaser drafts confirms each is a 15-second 720x1280 MP4. Thumbnail first-pass is very dark; full playback and visual/audio review remain pending. No teaser was published.
+
+NOT VERIFIED / BLOCKED
+- Fun EP02 and Kid Moon are production briefs only; no full exported video assets were created in this session.
+- Music teaser full playback QA is incomplete; the four drafts remain unpublished and owner approval remains required.
+- No new public posts or revenue were created or claimed.
+
+NEXT ACTIONS
+1. Check the active Mechanic render run once it reaches completion; inspect actual MP4s, captions, audio metadata, full decode and sample frames. If it fails, fix the observed error once and rerun.
+2. Build separate cloud 3D render workflows for Fun and Kid; do not reuse the Mechanic turbo scene as if it were either episode.
+3. Complete Music teaser visual/playback QA and retain the release embargo and owner publishing gate.
+4. Verify a real Telegram /operator or /produce mechanic round-trip before claiming end-to-end Telegram control is proven.
