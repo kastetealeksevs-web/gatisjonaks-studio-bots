@@ -49,13 +49,13 @@ Do not send passwords, one-time codes, payment details or API tokens in chat or 
 - Keep this Commission offer separate from the optional one-time support page in marketing/KOFI_PAGE_COPY.md.
 
 
-## 7. Review and approve the four RISE ABOVE teaser drafts
+## 7. Review and approve the four revised RISE ABOVE teaser drafts
 
-These are private, unpublished drafts. Their technical MP4/audio decode checks passed, but human visual/playback review is still required before any public post:
+Four revised, private MP4 drafts were uploaded to the Music Drive folder on 2026-12-31. Full FFmpeg decode and stream checks passed; sampled-frame visual QA confirms the localized hook text fits the mobile frame without clipping and the release end card remains visible. Full human playback/listening review and explicit publishing choices are still required.
 
-- Latvian hook 1: https://drive.google.com/file/d/1x4ZawXCcPWek7xx557Bt-ZqL8Z8iTq25/view
-- Latvian hook 2: https://drive.google.com/file/d/1jdZZOIoYC1q_1tvp7c0kYa6ogFjHezwV/view
-- English: https://drive.google.com/file/d/1muuRyapto4qWjnksiV3oyV1Bhir5HrQ6/view
-- Russian: https://drive.google.com/file/d/1Hu1SBLio09wZiipJRz3491lyiRuHBmad/view
+- Latvian hook 1 (REV4): https://drive.google.com/file/d/1jDj-wVkEF_B2dofpW_3zF1fElmm0ZMCS/view
+- Latvian hook 2 (REV4): https://drive.google.com/file/d/10sZrl9v4iiJxkJg4LeP-BlJWi2lGzx9O/view
+- English (REV3): https://drive.google.com/file/d/1I1xTBZf55jXGsKtKnPHoa7Y3_j84YBul/view
+- Russian (REV3): https://drive.google.com/file/d/1USc6b0GwY54mI9v5eHdWe7mhC2HBM-s8/view
 
-Check text placement/readability, the original song audio, correct language and release CTA. Confirm which drafts may be published and on which verified Studio accounts. Do not publish the full song before 2027-01-02 at 18:00 Ireland time. This review is a publication gate only; cloud-side production and QA preparation may continue without the owner's phone being online.
+The original four drafts remain in Drive unchanged. Review the revised versions' complete playback/audio, approve the final caption and privacy level, and confirm the exact posting account/channel mapping. Do not publish the full song before 2027-01-02 at 18:00 Ireland time. These remain unpublished drafts until the owner approves the exact post.
