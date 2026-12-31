@@ -57,3 +57,16 @@ Poll both runs. If render succeeds, download its artifact, inspect all nine samp
 - Local FFmpeg filter proof using the previous base render confirmed the new timed top-caption overlay parses and renders without errors, and explicit audio conversion produces AAC 48 kHz stereo. The background correction can only be verified from the new Blender artifact.
 
 Next action: wait for run 53024073702 to finish, then inspect its artifact and nine frame samples. Do not claim corrected output before that.
+
+
+## Free neural narration research — 2026-12-31
+
+Piper is an offline neural TTS engine installable with `pip install piper-tts`; it can run on a standard CPU runner. Official documentation: https://github.com/OHF-Voice/piper1-gpl
+
+Commercial-use review of the upstream voice catalogue:
+- English `en_US-joe-medium`: CC0, listed by the Piper project's commercial-use guide.
+- Russian `ru_RU-denis-medium`: CC0, listed by the same guide.
+- Latvian `lv_LV-aivars-medium`: its model card says CC0 for the dataset, but the commercial-use guide explicitly excludes it because its training base is not documented. Do not use it in commercial Studio output until the full chain is clarified.
+- Russian `ru_RU-ruslan-medium` is CC BY-NC-SA 4.0, so it is not suitable for this commercial project.
+
+This provides a legitimate no-cost candidate for improved EN/RU voice samples, but no Piper audio has yet been generated or approved. Exact official reference: https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md
