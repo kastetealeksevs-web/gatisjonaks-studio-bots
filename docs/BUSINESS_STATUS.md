@@ -38,7 +38,7 @@ Svarīgi: dokumenta esamība, plāns vai sekmīgs tests pats par sevi nenozīmē
 | Gatisjonaks Fun — 2. sērija | Izveidots pilns 9:16 premium 3D ražošanas briefs ar ainu plānu, humoru, skaņu un publicēšanas vārtiem. | IN_PROGRESS | Jāizveido reāls 3D video fails, skaņa, subtitri, QA; tikai tad publicēšana. |
 | Gatisjonak Music — “Nakts signāls” | Izveidots 45–60 sekunžu 9:16 3D teaser briefs. | BLOCKED | Nepieciešams apstiprināts oriģinālais audio master/stems un tiesību apstiprinājums; tad renderēt un pārbaudīt. |
 | Gatisjonaks Kid — “Kāpēc mēness seko mums?” | Izveidots 50–65 sekunžu 9:16 izglītojošs 3D briefs, ar perspektīvas skaidrojumu un faktu atrunām. | IN_PROGRESS | Izveidot reālu video, veikt pieaugušā satura/vecumam atbilstošuma pārbaudi un Made-for-Kids iestatījumu pārbaudi. |
-| Gatisjonaks Mechanic — “Turbo: kā gaiss nonāk motorā” | Izveidots 60–75 sekunžu 9:16 tehnisks 3D briefs ar gaisa plūsmas shēmu un drošības/faktu vārtiem. | IN_PROGRESS | Izveidot reālu 3D renderu, tehniski pārbaudīt detaļu izvietojumu un stāstījumu. |
+| Gatisjonaks Mechanic — “Turbo: kā gaiss nonāk motorā” | 2026-12-31 GitHub mākonī izveidoti LV/RU/EN 8 sekunžu MP4 prototipi; neatkarīgā QA atklāja centrā pārklājošus subtitrus, plakanu fonu un mono 96 kHz balsi. | IN_PROGRESS | Jaunais renderis ar pārbīdītiem titriem, tumšu fonu un 48 kHz stereo vēl jāpārbauda; pēc tam vajadzīgs pilns 60–75 sekunžu tehniski precīzs video. |
 | Premium video ražošana | Ir ražošanas briefi, satura rindas un QA pārbaudes rīks. | BLOCKED | Pašreizējā GitHub/Python sistēma pati nerenderē premium 3D video. Nepieciešams reāli pieejams bezmaksas renderēšanas/generēšanas ceļš. |
 | Publicēšana | TikTok publicēta 1 Fun epizode pēc lietotāja apstiprinājuma. Publicēšanas vārti Python sistēmā ir manuāli. | IN_PROGRESS | Oficiālo API piekļuves, atsevišķu kanālu kontu un publicēšanas atļauju pārbaude; automātiska publicēšana paliek izslēgta. |
 
@@ -709,3 +709,16 @@ https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BU
 
 
 - Schedule timing discrepancy: the workflow file currently declares `15 8 * * *` (08:15 UTC), but scheduled run 52787583155 has GitHub `created_at` 2026-12-30T16:05:23Z. The scheduled trigger did occur, but its recorded time does not match the configured cron. Do not promise exact 08:15 execution; investigate the discrepancy in the next run.
+
+
+## 15. Cloud render QA and recovery — 2026-12-31 19:19 UTC
+
+- ✓ Verified scheduled Cloud Video Factory run 52999177308 completed successfully at 2026-12-31 16:53:03 UTC. Artifact 18346265404 (4,052,194 bytes) downloaded and ZIP inspected.
+- ✓ Independently decoded all four MP4s using FFmpeg. All are 8 seconds, 720x1280, H.264, 24 fps. The three language exports contain AAC 96 kHz mono; the visual-only base contains AAC 48 kHz stereo.
+- X Visual QA failed: sampled LV frame shows the subtitle block crossing and obscuring the central turbine. Background is flat grey, not the intended dark studio look. eSpeak NG voice is a low-quality prototype and not approved as premium narration.
+- ✓ No public post was made; no Drive files were overwritten; queue state remains script_ready and no asset is claimed as verified/publishable.
+- ✓ Corrective code committed: Blender world uses a dark navy node background; subtitles moved to a compact timed top caption area beneath the title; voice exports explicitly target 48 kHz stereo; QA asserts stereo/sample rate and extracts nine review frames.
+- … Corrected Cloud Video Factory run 53024050655 and Studio Bot Tests run 53024050689 were in progress at 19:18 UTC. No corrected output is yet approved.
+- Evidence report: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/reports/mechanic_cloud_render_qa_2026-12-31.md
+
+Next action: poll both runs, download and inspect the new artifact, review all nine frames and audio, then decide whether this 8-second prototype meets any QA gate. The full 60–75-second Mechanic deliverable, Fun EP02, Kid episodes and Music Shorts remain unfinished. Do not publish without full factual, visual, audio and permission checks.
