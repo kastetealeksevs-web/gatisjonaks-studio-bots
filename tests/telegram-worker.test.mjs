@@ -147,6 +147,9 @@ test("/agent runs a bounded read-only AI decision and never dispatches workflows
     if (url.includes("/contents/docs/BUSINESS_STATUS.md")) {
       return new Response(JSON.stringify({ content: Buffer.from("verified status").toString("base64") }), { status: 200 });
     }
+    if (url.includes("/contents/data/content_queue.json")) {
+      return new Response(JSON.stringify({ content: Buffer.from("{\"items\":[]}").toString("base64") }), { status: 200 });
+    }
     if (url.includes("/issues/1")) {
       return new Response(JSON.stringify({ title: "Next task", body: "Run tests", state: "open" }), { status: 200 });
     }
@@ -185,4 +188,40 @@ test("/agent stops safely when its required AI or state binding is missing", asy
     () => handleCommand("/agent", { GITHUB_TOKEN: "read-only-token" }),
     /STUDIO_STATE/,
   );
+});
+
+test("/produce mechanic dispatches one safe cloud render when none is active", async () => {
+  const calls = [];
+  globalThis.fetch = async (input, init = {}) => {
+    const url = String(input); const method = init.method || "GET"; calls.push({url,method,body:init.body});
+    if (url.includes("/actions/runs?per_page=20")) return new Response(JSON.stringify({workflow_runs:[]}),{status:200});
+    if (url.includes("/dispatches")) return new Response(null,{status:204});
+    throw new Error("Unexpected request: "+url);
+  };
+  const writes=[];
+  const reply=await handleCommand("/produce mechanic",{
+    GITHUB_TOKEN:"token",
+    STUDIO_STATE:{async get(){return "0";},async put(k,v,o){writes.push({k,v,o});}}
+  });
+  assert.match(reply,/renderis palaists/);
+  const post=calls.find(x=>x.method==="POST");
+  assert.ok(post);
+  assert.match(post.url,/cloud-video-factory\.yml\/dispatches/);
+  assert.deepEqual(JSON.parse(post.body).inputs,{channel:"mechanic",render_frames:"192"});
+  assert.equal(writes.length,1);
+});
+
+test("/produce mechanic does not duplicate an active cloud render", async () => {
+  let dispatches=0;
+  globalThis.fetch=async (input,init={})=>{
+    const url=String(input); const method=init.method||"GET";
+    if(url.includes("/actions/runs?per_page=20")) return new Response(JSON.stringify({workflow_runs:[{path:".github/workflows/cloud-video-factory.yml",status:"in_progress",run_number:77,html_url:"https://github.com/run/77"}]}),{status:200});
+    if(url.includes("/dispatches")) dispatches++;
+    throw new Error("Unexpected request: "+url);
+  };
+  const reply=await handleCommand("/produce mechanic",{
+    GITHUB_TOKEN:"token",STUDIO_STATE:{async get(){return "0";},async put(){}}
+  });
+  assert.match(reply,/jau darbojas/);
+  assert.equal(dispatches,0);
 });
