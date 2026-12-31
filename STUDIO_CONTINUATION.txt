@@ -647,3 +647,9 @@ MUSIC FINAL AUDIO / DRIVE VERIFICATION — 2026-12-31 20:10 UTC
 - Rechecked all four revised exports with FFmpeg volumedetect: LV1 -22.9 dB mean / -6.3 dB peak; LV2 -22.2 dB / -6.7 dB; EN -22.9 dB / -6.3 dB; RU -22.9 dB / -6.3 dB. All exactly 15.00 seconds.
 - Re-read Drive metadata for all four uploaded files. All four parent arrays point to the existing Music folder ID 1wCgIiPs98arGqHZDAl8YvXtgT0-4FWx2; uploads are verified in the correct folder, not Drive root.
 - Updated data/content_queue.json with exact audio measurements. Full human playback and public-post approval remain pending.
+
+
+STATUS CORRECTION — 2026-12-31 20:14 UTC
+- The 20:01 UTC note saying “New finished video assets verified in this session: 0” predates the later Music revision work and is superseded for draft inventory only.
+- Current verified output: 4 revised 15-second Music teaser drafts created, full-decode checked, sampled-frame visual QA passed, uploaded and parent-verified in the Music Drive folder. They are owner-review drafts, not publicly approved/published videos.
+- Current new public posts today: 0. Mechanic final render: still in progress at the install step; no new Mechanic artifact verified. Fun full video: 0. Kid full video: 0.
