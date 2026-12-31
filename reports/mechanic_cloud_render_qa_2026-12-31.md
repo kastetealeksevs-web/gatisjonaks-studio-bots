@@ -46,3 +46,14 @@ Commits:
 ## Exact next action
 
 Poll both runs. If render succeeds, download its artifact, inspect all nine sample frames, confirm all three MP4s are H.264 720x1280 24 fps with 48 kHz stereo AAC, full-decode them, and assess whether the eSpeak narration is acceptable. Keep the queue item script_ready until factual, visual, audio and premium-quality checks all pass. Do not publish.
+
+
+## Retry execution update — 2026-12-31 19:20 UTC
+
+- Run 53024050655 was cancelled at 19:18:47 UTC when a newer push-triggered run entered the same concurrency group. It had completed dependency installation but had not begun the render step; no output artifact was produced. This is a safe cancellation with no partial media output.
+- The active replacement is Cloud Video Factory run 53024073702, created 19:18:31 UTC from workflow commit 4afab3de8c122881cb84c94fcfdc2ffee94c767c. Dependency installation passed; Blender render step is in progress.
+- Studio Bot Tests run 53024050689 passed. Follow-up test runs 53024116230, 53024135735 and 53024141102 also completed successfully after the evidence/status/handoff commits.
+- Attempted to read the live render job log twice. Both reads returned exact GitHub log-storage error `BlobNotFound` while the job was still active. Job-status reads continue to work and confirm the render step is in progress. This is a log-availability limitation, not a confirmed render failure. Do not retry log retrieval again until the run reaches a terminal state.
+- Local FFmpeg filter proof using the previous base render confirmed the new timed top-caption overlay parses and renders without errors, and explicit audio conversion produces AAC 48 kHz stereo. The background correction can only be verified from the new Blender artifact.
+
+Next action: wait for run 53024073702 to finish, then inspect its artifact and nine frame samples. Do not claim corrected output before that.
