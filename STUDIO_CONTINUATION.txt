@@ -653,3 +653,12 @@ STATUS CORRECTION — 2026-12-31 20:14 UTC
 - The 20:01 UTC note saying “New finished video assets verified in this session: 0” predates the later Music revision work and is superseded for draft inventory only.
 - Current verified output: 4 revised 15-second Music teaser drafts created, full-decode checked, sampled-frame visual QA passed, uploaded and parent-verified in the Music Drive folder. They are owner-review drafts, not publicly approved/published videos.
 - Current new public posts today: 0. Mechanic final render: still in progress at the install step; no new Mechanic artifact verified. Fun full video: 0. Kid full video: 0.
+
+
+
+SESSION UPDATE — 2026-12-31 20:36 UTC
+- Mechanic run 53028557298 failed at Blender install timeout (exit 124), before render. Workflow amended: use preinstalled Blender if available, 32-minute install ceiling, 60-minute job ceiling. Replacement run 53034403113 passed install and is rendering now; artifact and QA still pending.
+- Canva H3 Max 15-second Kid mini-episode attempt was blocked by Canva `quota_exceeded`; no alternatives offered; monthly AI limit reset message says 20 Jan UTC. No generation occurred, no payment was made. Do not retry or upgrade.
+- Fun EP02 approved brief is 4–5 minutes and requires established EP01 character designs; Kid briefs are 30–65 seconds. H3 Max's 15-second cap cannot produce the complete episodes. Both remain blocked until a usable zero-cost render route and required references are available.
+- Counts: 4 revised Music drafts ready for owner playback review; 0 new public posts; 1 Mechanic render in progress; 0 new completed Fun videos; 0 new completed Kid videos; €0 spent.
+- Next exact action: inspect run 53034403113, download its artifact only if it completes, verify all three language exports and frame/audio QA; then test another free rendering path for Fun/Kid without paid credits or false completion claims.
