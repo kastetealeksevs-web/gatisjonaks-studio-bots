@@ -224,3 +224,22 @@ test("/produce mechanic does not duplicate an active cloud render", async () => 
   assert.match(reply,/jau darbojas/);
   assert.equal(dispatches,0);
 });
+
+test("/queue reads the full queue and reports all four channels", async () => {
+  const payload={items:[
+    {channel:"Gatisjonak Music",status:"script_ready"},
+    {channel:"Gatisjonaks Fun",status:"published"},
+    {channel:"Gatisjonaks Kid",status:"script_ready"},
+    {channel:"Gatisjonaks Mechanic",status:"script_ready"}
+  ]};
+  globalThis.fetch=async input=>{
+    const url=String(input);
+    if(url.includes("/contents/data/content_queue.json")) return new Response(JSON.stringify({content:Buffer.from(JSON.stringify(payload)).toString("base64")}),{status:200});
+    throw new Error("Unexpected request: "+url);
+  };
+  const reply=await handleCommand("/queue",{GITHUB_TOKEN:"token"});
+  assert.match(reply,/Gatisjonak Music: 1 vienumi/);
+  assert.match(reply,/Gatisjonaks Fun: 1 vienumi/);
+  assert.match(reply,/Gatisjonaks Kid: 1 vienumi/);
+  assert.match(reply,/Gatisjonaks Mechanic: 1 vienumi/);
+});
