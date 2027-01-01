@@ -139,3 +139,25 @@ Rabbit and Bird search for a missing blue flower. They discover that a clue is n
 - No approved Rabbit/Bird model sheets were found in the repository or the searched Kid Drive folder.
 - No approved Music audio master was found in the searched Music folder. The “Rising Above” files found are teaser/reel MP4s, and the Music launch package says that track has already been used on Instagram; do not reuse it as a new release.
 - Full render, audio completion and publication remain blocked until the character reference and original music decisions are verified.
+
+
+## Scene plan
+
+The 18-shot story moves through six beats: discover the missing flower; find a blue feather; mistake a puddle reflection for the flower; search the garden; reveal the flower beneath a leaf; recap the clues and invite the viewer to look for blue. Runtime 4:00.
+
+## Visual direction
+
+Premium, gentle 3D children's animation with warm morning light, tactile garden detail, rounded friendly characters and clear silhouettes. Use slow motivated camera movement, readable close-ups and calm transitions. No flashing lights, rapid cuts or visual clutter.
+
+## Caption draft
+
+Rabbit and Bird search the garden for a missing blue flower. A gentle story about curiosity, careful observation and teamwork.
+
+## Publication gate
+
+- Complete 4:00 16:9 English master exists and plays end to end.
+- Rabbit and Bird designs are approved and consistent in every shot.
+- English narration and captions are accurate, readable and correctly timed.
+- Music is an approved original gentle instrumental; otherwise omit it and keep the draft private.
+- Adult review confirms age suitability for ages 5–8 and the correct Made for Kids setting.
+- Gatis approves the exact platform, channel, caption and publication before release.
