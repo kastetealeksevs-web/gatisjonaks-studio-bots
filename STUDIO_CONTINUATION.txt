@@ -721,3 +721,12 @@ Next: poll Mechanic run 53186883421; after completion inspect the artifact and u
 - Canonical Fun Production Bible v0.1 gives the EP01 pilot screenplay a target runtime of 6:05 and the series target of 5–7 minutes.
 - The available file labelled ANGELI_BIJA_AIZNEMTI_EP01_FULL_2MIN.mp4 is only 2:00.12. The EP02 canon-aligned script is currently 5:30 to match the production bible, not the shorter available MP4.
 - Owner must confirm whether the 2-minute EP01 file is an abridged public cut or the actual final series runtime before the EP02 runtime is locked. Do not silently change the production-bible target or assume the short file is a full 6-minute episode.
+
+
+SESSION UPDATE — 2027-01-01 19:32 UTC
+- Located Drive candidate Rising Above.mp4: 4:18.01, 824x1464/10fps, H.264 High, AAC stereo 48kHz/194kbps; full FFmpeg decode passed.
+- Normalized cross-correlation confirms all four revised teaser audio streams match the candidate recording (LV1/EN/RU 0.99434 at 5s; LV2 0.99411 at 15s). This proves same recording, not ownership or original-master status. No standalone WAV/MP3 master or rights document found.
+- RISE ABOVE pre-release Reels pack says teaser-only before 2027-01-02 18:00 Ireland; full song is embargoed until then. The older Music launch package says RISE ABOVE was already used on Instagram and should not be reposted. This may refer to a prior teaser; owner confirmation is still required before full release.
+- Fun EP02 was rewritten to canon (Rūdis, Buksis, Lucis) and script-audit tests passed. Model sheets/turnarounds remain absent; EP01 MP4 is only reference. Runtime needs owner confirmation: production bible says 6:05 pilot, available EP01 full file is 2:00.12.
+- Mechanic run 53186883421 remains in progress at Blender render; no artifact yet.
+- Next: poll Mechanic run; inspect final artifact after success. No publishing or paid tools.
