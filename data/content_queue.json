@@ -613,7 +613,11 @@
       "published_url": "https://www.youtube.com/shorts/5uJ71VuzgTo",
       "published_at": "2027-01-01",
       "duration_seconds": 15,
-      "production_note": "Public channel listing verified 2027-01-01; uploader/channel is Gatisjonak. This is a Short promoting the existing Svoij Putj full video, not a new original song."
+      "production_note": "Public channel listing verified 2027-01-01; uploader/channel is Gatisjonak. This is a Short promoting the existing Svoij Putj full video, not a new original song.",
+      "published_platforms": [
+        "youtube"
+      ],
+      "verification_note": "Public YouTube Shorts listing verified 2027-01-01 on the Gatisjonak channel; direct URL https://www.youtube.com/shorts/5uJ71VuzgTo; title and 15-second duration confirmed."
     }
   ]
 }
