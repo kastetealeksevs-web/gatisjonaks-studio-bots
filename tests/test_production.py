@@ -47,6 +47,37 @@ class ProductionAuditTests(unittest.TestCase):
             }, root)
             self.assertTrue(any("not found" in issue for issue in result["issues"]))
 
+    def test_landscape_long_form_brief_is_valid(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            brief = root / "landscape.md"
+            brief.write_text(
+                "## Scene plan\n## Visual direction\n## Caption draft\n"
+                "## Publication gate\n16:9 landscape master\n",
+                encoding="utf-8",
+            )
+            result = inspect_item({
+                "id": "landscape", "status": "script_ready",
+                "production_brief": "landscape.md", "asset_path": "",
+            }, root)
+            self.assertTrue(result["brief_ok"], result["issues"])
+
+    def test_brief_without_aspect_ratio_is_blocked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            brief = root / "missing-ratio.md"
+            brief.write_text(
+                "## Scene plan\n## Visual direction\n## Caption draft\n"
+                "## Publication gate\n",
+                encoding="utf-8",
+            )
+            result = inspect_item({
+                "id": "missing-ratio", "status": "script_ready",
+                "production_brief": "missing-ratio.md", "asset_path": "",
+            }, root)
+            self.assertFalse(result["brief_ok"])
+            self.assertTrue(any("aspect ratio" in issue for issue in result["issues"]))
+
     def test_asset_ready_requires_a_real_asset(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
