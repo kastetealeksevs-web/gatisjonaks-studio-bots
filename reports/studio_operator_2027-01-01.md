@@ -186,3 +186,5 @@ The production bible's EP01 cliffhanger has Lucis requesting two personal assist
 - ReelSDK claims 2 free no-sign-up shorts/day, 30–60s, but the free generator is English/Spanish slideshow-style content, not premium 3D; the API requires Google sign-in and prepaid credit. No authorized connector exists and browser automation is unavailable at the current wallet balance. Not callable in this run.
 - IMA Studio advertises free/no-card generation, but its terms do not guarantee commercial suitability, permit anonymized content use for service improvement and give the platform promotional rights over publicly shared outputs. Not approved for Studio business content.
 - No new authorized zero-cost route for full Fun/Kid episodes found. Full details in docs/VIDEO_RENDERING_ZERO_GPU.md. €0 budget unchanged.
+
+- Second read-only log fetch at 2027-01-01 19:42:29 UTC also returned `404 BlobNotFound` while run 53186883421 remained in progress. No further retry or cancellation; continue polling the same run.
