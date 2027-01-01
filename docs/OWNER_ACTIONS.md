@@ -51,7 +51,7 @@ Do not send passwords, one-time codes, payment details or API tokens in chat or 
 
 ## 7. Review and approve the four revised RISE ABOVE teaser drafts
 
-Four revised, private MP4 drafts were uploaded to the Music Drive folder on 2026-12-31. Full FFmpeg decode and stream checks passed; sampled-frame visual QA confirms the localized hook text fits the mobile frame without clipping and the release end card remains visible. Full human playback/listening review and explicit publishing choices are still required.
+Four revised, private MP4 drafts were uploaded to the Music Drive folder on 2026-12-31. Independent full FFmpeg decode on 2027-01-01 passed for all four: 15.00s, 720x1280, H.264 High, 30fps, AAC stereo 48kHz. Sampled-frame review: LV2 shows the strongest scene progression and passes sampled layout; LV1, EN and RU repeat the same central image with limited scene variation and small lyric/body text, so those three need visual revision. Full human playback/listening review and explicit publishing choices are still required. All four remain private and unpublished.
 
 - Latvian hook 1 (REV4): https://drive.google.com/file/d/1jDj-wVkEF_B2dofpW_3zF1fElmm0ZMCS/view
 - Latvian hook 2 (REV4): https://drive.google.com/file/d/10sZrl9v4iiJxkJg4LeP-BlJWi2lGzx9O/view
@@ -59,3 +59,14 @@ Four revised, private MP4 drafts were uploaded to the Music Drive folder on 2026
 - Russian (REV3): https://drive.google.com/file/d/1USc6b0GwY54mI9v5eHdWe7mhC2HBM-s8/view
 
 The original four drafts remain in Drive unchanged. Review the revised versions' complete playback/audio, approve the final caption and privacy level, and confirm the exact posting account/channel mapping. Do not publish the full song before 2027-01-02 at 18:00 Ireland time. These remain unpublished drafts until the owner approves the exact post.
+
+
+## 8. Independent RISE ABOVE teaser QA — 2027-01-01
+
+- LV1 (REV4): full decode and audio stream pass; visual sample needs revision because the central image repeats through the middle and lyric/body text is small.
+- LV2 (REV4): full decode and audio stream pass; sampled frames show a title-to-hero-image-to-lightning end-card progression. Some body text is small; full playback still pending.
+- EN (REV3): full decode and audio stream pass; visual sample needs revision because the central image repeats and lyric/body text is small.
+- RU (REV3): full decode and audio stream pass; visual sample needs revision because the central image repeats and lyric/body text is small.
+- All four: 15.00s, 720x1280, H.264 High, 30fps, AAC stereo 48kHz. PCM extraction confirmed audio stream; peaks ranged -6.3 to -6.7 dB and RMS -22.2 to -22.9 dB.
+- No files were overwritten or published. Keep full song embargoed until 2027-01-02 18:00 Ireland time.
+- Detailed report: [studio_operator_2027-01-01.md](../reports/studio_operator_2027-01-01.md)
