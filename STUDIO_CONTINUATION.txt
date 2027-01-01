@@ -779,3 +779,9 @@ SESSION UPDATE — 2027-01-01 19:34 UTC
 ## Mechanic run log visibility — 2027-01-01 19:40 UTC
 - Replacement run 53186883421 remains in the Blender render step after dependency installation succeeded. A read-only attempt to fetch its live job log returned `404 BlobNotFound` at 19:40:25 UTC; GitHub has not exposed the log blob while the job is still running.
 - No retry, cancellation or duplicate render was started. Next action is to poll the same run and fetch logs/artifacts only after it reaches a terminal state.
+
+
+## Fun channel destination confirmation — 2027-01-01 19:41 UTC
+- Public Gatisjonaks Fun channel @gatisjonaksFun currently exposes 4 videos and 6 Shorts; sampled titles are Russian-language New Year/short-form content. No Latvian Eņģeļi bija aizņemti EP01 is visible.
+- This may be a language/brand mismatch or a different channel than the intended Latvian Fun destination. Do not publish the Latvian EP02 to this channel until the owner confirms the correct channel/account and language strategy.
+- The private EP01 Drive file remains a draft reference; no public publication URL has been verified.
