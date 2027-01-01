@@ -14,7 +14,9 @@ Use the established character designs from EP01. Do not introduce replacement na
 ## Episode premise
 Gabriels gives Lucifer one simple shift: keep the studio calm while the others prepare a new episode. Lucifer insists he is perfectly qualified. Within minutes, he turns a simple checklist into a dramatic command centre, accidentally schedules a meeting with himself, and declares the coffee machine a hostile witness. Artis quietly fixes the actual problem by plugging in the loose cable Lucifer has been arguing with.
 
-## Scene 1 — The shift begins (0:00–0:35)
+## Scene plan
+
+### Scene 1 — The shift begins (0:00–0:35)
 **Visual/action:** Wide shot of the studio. Gabriels hands Lucifer a clipboard labelled “VIENA MIERĪGA MAIŅA”. Lucifer accepts it with a theatrical bow. Metatrons points to three simple tasks: keep the room tidy, check the render queue, do not touch the red button.
 **Dialogue:**
 - Gabriels: “Šodien tev ir viena mierīga maiņa.”
@@ -23,7 +25,7 @@ Gabriels gives Lucifer one simple shift: keep the studio calm while the others p
 - Lucifer: “Tieši tā sākas katastrofas.”
 **Camera:** Smooth dolly-in to the red button as Lucifer glances at it.
 
-## Scene 2 — The checklist grows teeth (0:35–1:15)
+### Scene 2 — The checklist grows teeth (0:35–1:15)
 **Visual/action:** Lucifer adds increasingly absurd checklist items: “pārbaudīt klusuma kvalitāti”, “uzraudzīt uzraudzītāju”, “neuzticēties printerim”. Metatrons silently crosses out each item. Lucifer adds them back in different handwriting.
 **Dialogue:**
 - Metatrons: “Šis nav prasību dokuments. Šis ir saraksts.”
@@ -32,7 +34,7 @@ Gabriels gives Lucifer one simple shift: keep the studio calm while the others p
 - Lucifer: “Es pārbaudu arī rendera raksturu.”
 **Action beat:** The printer feeds out a single blank page. Lucifer holds it up like classified evidence.
 
-## Scene 3 — The red button incident (1:15–2:00)
+### Scene 3 — The red button incident (1:15–2:00)
 **Visual/action:** Lucifer circles the red button with warning tape, then builds a tiny desk barricade around it. He never presses it. The button's light blinks because the studio is running a normal process.
 **Dialogue:**
 - Lucifer: “Tas mirgo. Tas zina, ka esmu te.”
@@ -42,7 +44,7 @@ Gabriels gives Lucifer one simple shift: keep the studio calm while the others p
 - Lucifer: “Es neesmu amatieris.”
 **Camera:** Slow dramatic push-in on Lucifer's finger hovering safely above the button, then snap back to reveal the button is labelled “POWER”.
 
-## Scene 4 — The coffee machine interrogation (2:00–2:45)
+### Scene 4 — The coffee machine interrogation (2:00–2:45)
 **Visual/action:** Lucifer questions the coffee machine as if it were a suspect. He places a desk lamp beside it and slides a blank sheet across the counter. Metatrons checks the plug and sees it is disconnected.
 **Dialogue:**
 - Lucifer: “Kur tu biji laikā no deviņiem līdz deviņiem un piecām?”
@@ -51,7 +53,7 @@ Gabriels gives Lucifer one simple shift: keep the studio calm while the others p
 - Artis (from off-screen): “Rozete.”
 **Action beat:** Lucifer slowly turns toward the wall socket, offended by the simplicity.
 
-## Scene 5 — The actual problem (2:45–3:35)
+### Scene 5 — The actual problem (2:45–3:35)
 **Visual/action:** Artis plugs the coffee machine in. It starts normally. At the same moment, the render monitor displays “QUEUE: COMPLETE”. Gabriels looks at the screen, then at Lucifer's enormous checklist.
 **Dialogue:**
 - Gabriels: “Renderis gatavs. Kafija arī.”
@@ -60,7 +62,7 @@ Gabriels gives Lucifer one simple shift: keep the studio calm while the others p
 - Lucifer: “Vadība ir māksla panākt, lai viss notiek tavā klātbūtnē.”
 **Camera:** Small orbit around Lucifer as he tries to look dignified beside the now-working coffee machine.
 
-## Scene 6 — The handover (3:35–4:25)
+### Scene 6 — The handover (3:35–4:25)
 **Visual/action:** Gabriels asks for the shift report. Lucifer presents a 14-page report titled “Par nekārtību, kas tika novērsta, pirms tā notika”. Metatrons holds up the original three-item checklist. Artis places a mug beside it.
 **Dialogue:**
 - Gabriels: “Nākamreiz vienkārši seko trim punktiem.”
@@ -69,7 +71,7 @@ Gabriels gives Lucifer one simple shift: keep the studio calm while the others p
 - Lucifer: “Šis jautājums vēl nav slēgts.”
 **Final visual punchline:** The coffee machine makes one normal drip. Everyone looks at Lucifer. Lucifer slowly backs away.
 
-## Scene 7 — Button and next-episode hook (4:25–4:45)
+### Scene 7 — Button and next-episode hook (4:25–4:45)
 **Visual/action:** Lucifer adds “uzraudzīt kafijas pilienus” to the checklist. Metatrons closes the clipboard. Hard cut to black.
 **End card:** “GATISJONAKS FUN — EP02” / “Turpinājums sekos”.
 **Caption:** “Luciferam uzticēja vienu mierīgu maiņu. Kļūda. 😈 #GatisjonaksFun #EP02 #Animācija”
@@ -99,3 +101,22 @@ Gabriels gives Lucifer one simple shift: keep the studio calm while the others p
 - [ ] Render a short proof scene and inspect it before rendering the full episode.
 - [ ] Final export passes full playback and QA.
 - [ ] Gatis approves publication separately.
+
+
+## Visual direction
+Premium stylised 3D animation with expressive facial and body acting, readable silhouettes and physical comedy. Preserve the exact EP01 character models, proportions, clothing, colours and voices. Keep the studio location and lighting coherent between scenes. Use smooth camera moves, deliberate pauses before punchlines and clear staging so the red button and coffee-machine jokes read immediately. Avoid still-image slideshows or generic replacement characters.
+
+Format recommendation: 16:9 master to match the verified 2:00.12 EP01 full master (1280x720, 24fps). A separate 9:16 cut-down may be made only after the full master is approved; do not crop the full episode blindly.
+
+## Caption draft
+Luciferam uzticēja vienu mierīgu maiņu. Kļūda. 😈 #GatisjonaksFun #EP02 #Animācija
+
+## Publication gate
+- [ ] EP01 character designs are matched and visually checked before the full render.
+- [ ] Final aspect ratio, resolution, frame rate and runtime are locked before rendering.
+- [ ] Every scene has actual character/camera movement; no still-image slideshow.
+- [ ] Dialogue timing, Latvian pronunciation, lip sync, visual continuity and complete MP4 playback pass.
+- [ ] Music and sound effects use only Gatisjonak Music assets whose master and use rights are verified; otherwise omit them.
+- [ ] No unlicensed music, stock sound, platform sounds or unauthorised voice imitation.
+- [ ] Final file metadata, file size, duration, codec and audio sources are recorded.
+- [ ] Full video and any cut-down remain private until Gatis approves the exact publication.
