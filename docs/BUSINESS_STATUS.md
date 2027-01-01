@@ -927,3 +927,9 @@ STATUS CORRECTION — 2026-12-31 20:14 UTC
 - The private Drive MP4 (2:00.12, 1280x720, 24fps, H.264 High, AAC stereo 48kHz) full-decodes successfully. It is not publication evidence.
 - To comply with the no-unverified-publication rule, queue item fun-angel-ep01 was changed from published to script_ready, publication_status=UNVERIFIED, and a canon-derived EP01 brief was added. Existing MP4 remains a private draft reference.
 - Owner action: if EP01 was posted on Instagram/TikTok or another channel, provide the public URL and platform; only then restore published status. Queue now 19 items: 7 published, 10 script_ready, 2 idea.
+
+
+## Fun channel destination confirmation — 2027-01-01 19:41 UTC
+- Public Gatisjonaks Fun channel @gatisjonaksFun currently exposes 4 videos and 6 Shorts; sampled titles are Russian-language New Year/short-form content. No Latvian Eņģeļi bija aizņemti EP01 is visible.
+- This may be a language/brand mismatch or a different channel than the intended Latvian Fun destination. Do not publish the Latvian EP02 to this channel until the owner confirms the correct channel/account and language strategy.
+- The private EP01 Drive file remains a draft reference; no public publication URL has been verified.
