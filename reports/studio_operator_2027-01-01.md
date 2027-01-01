@@ -108,3 +108,9 @@ It defines only three principal characters for the current arc:
 - Lucis — calm Devil, tallest, burgundy/charcoal coat, restrained movement.
 
 The production bible's EP01 cliffhanger has Lucis requesting two personal assistants; Rūdis and Buksis are pulled through the portal. The first EP02 draft in the repository used Gabriels, Metatrons, Lucifer and Artis and a disconnected studio-shift premise. That was a continuity error. It has been replaced with a canon-aligned 5:30 episode, “Divi palīgi, viena kafejnīca”, which starts immediately after the portal cliffhanger and advances the series arc. The queue item remains script_ready, not asset_ready. The canonical character model sheets/turnarounds are not available in the repository; the EP01 full MP4 is the only current visual reference, so exact model continuity remains a render blocker.
+
+
+## Test recovery — 2027-01-01 19:30 UTC
+- Studio Bot Tests run 53187715911 failed at 19:26:52 UTC after the new Fun EP02 queue item was added. Exact assertion: `AssertionError: 10 != 11` in `test_existing_queue_briefs_are_complete_but_assets_are_not_claimed`; production audit also reported the new EP02 brief missing the exact required sections (storyboard, visual direction, caption, publication gate).
+- Inspection showed the old EP02 draft had scene headings but no explicit `## Scene plan`, `## Visual direction`, `## Caption draft` or `## Publication gate`. Added those sections, then discovered the deeper canon mismatch against the canonical Fun Production Bible and rewrote the episode to use Rūdis, Buksis and Lucis, continue the EP01 portal cliffhanger and target 5–7 minutes.
+- Script correction commit 5a5593dbbd35246a305765e043db14277b78d139 passed Studio Bot Tests run 53188045385. Queue note commit 4010c7d56be7dee120d33881d618cae966db881c passed run 53188066438. The brief now passes the production-audit section checks; it remains script_ready, not rendered.
