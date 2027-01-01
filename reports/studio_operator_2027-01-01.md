@@ -116,3 +116,9 @@ The production bible's EP01 cliffhanger has Lucis requesting two personal assist
 - Script correction commit 5a5593dbbd35246a305765e043db14277b78d139 passed Studio Bot Tests run 53188045385. Queue note commit 4010c7d56be7dee120d33881d618cae966db881c passed run 53188066438. The brief now passes the production-audit section checks; it remains script_ready, not rendered.
 
 - Additional Drive check on 2027-01-01: exact-name searches for files containing “Rūdis”, “Buksis” or “Lucis” returned no model-sheet or asset files. The only canonical source found is the Production Bible document and the EP01 MP4 reference.
+
+
+## Fun EP01 runtime confirmation — 2027-01-01 19:31 UTC
+- Canonical Fun Production Bible v0.1 gives the EP01 pilot screenplay a target runtime of 6:05 and the series target of 5–7 minutes.
+- The available file labelled ANGELI_BIJA_AIZNEMTI_EP01_FULL_2MIN.mp4 is only 2:00.12. The EP02 canon-aligned script is currently 5:30 to match the production bible, not the shorter available MP4.
+- Owner must confirm whether the 2-minute EP01 file is an abridged public cut or the actual final series runtime before the EP02 runtime is locked. Do not silently change the production-bible target or assume the short file is a full 6-minute episode.
