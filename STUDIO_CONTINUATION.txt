@@ -676,3 +676,12 @@ SESSION UPDATE — 2027-01-01 19:20 UTC
 - Fun EP02 and Kid episodes remain BLOCKED for actual video generation; scripts are not media. No paid service or budget was used.
 - Evidence report: reports/studio_operator_2027-01-01.md
 - Next exact action: poll run 53186883421; after success download its artifact and inspect all 9 frames plus full FFmpeg decode/metadata/audio. Keep the 8-second proof separate from the complete 60–75-second Mechanic episode. Then resume the highest-priority unblocked production task without paid services, account changes, or unapproved publishing.
+
+
+SESSION UPDATE — 2027-01-01 19:24 UTC
+- Independent read-only Drive QA completed for all four revised RISE ABOVE teaser drafts. All four passed full FFmpeg decode and stream checks: 15.00s, 720x1280, H.264 High, 30fps, AAC stereo 48kHz. Peak -6.3 to -6.7 dBFS, RMS -22.2 to -22.9 dBFS.
+- Visual sample review: LV2 shows title-to-hero-image-to-lightning end-card progression and passes sampled layout (some small body text remains). LV1, EN and RU repeat the same central image with limited variation and small lyric/body text; mark NEEDS_REVISION. Full owner listening/playback review and publishing approval still pending. All four remain private/unpublished; no Drive file overwritten.
+- Recovery notes: remote workbench initially lacked ffprobe; installed free imageio-ffmpeg. OpenCV import failed because libGL.so.1 was missing; recovered with FFmpeg + Pillow. A temporary S3-to-local transfer failed with `curl: (6) Could not resolve host: backend.composio.dev`; no local file was created, and analysis completed in remote sandbox. No paid tool used.
+- Queue and OWNER_ACTIONS.md updated; evidence is in reports/studio_operator_2027-01-01.md.
+- Mechanic run 53186883421 remains IN_PROGRESS at render step; no artifact yet.
+- Next: poll run 53186883421. If success, download artifact and inspect all 9 frames plus full decode/audio metadata. Do not mark the 8-second proof as the complete 60–75s episode.
