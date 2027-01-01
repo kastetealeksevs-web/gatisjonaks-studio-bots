@@ -785,3 +785,9 @@ SESSION UPDATE — 2027-01-01 19:34 UTC
 - Public Gatisjonaks Fun channel @gatisjonaksFun currently exposes 4 videos and 6 Shorts; sampled titles are Russian-language New Year/short-form content. No Latvian Eņģeļi bija aizņemti EP01 is visible.
 - This may be a language/brand mismatch or a different channel than the intended Latvian Fun destination. Do not publish the Latvian EP02 to this channel until the owner confirms the correct channel/account and language strategy.
 - The private EP01 Drive file remains a draft reference; no public publication URL has been verified.
+
+
+## Zero-cost video route check — 2027-01-01 19:42 UTC
+- ReelSDK claims 2 free no-sign-up shorts/day, 30–60s, but the free generator is English/Spanish slideshow-style content, not premium 3D; the API requires Google sign-in and prepaid credit. No authorized connector exists and browser automation is unavailable at the current wallet balance. Not callable in this run.
+- IMA Studio advertises free/no-card generation, but its terms do not guarantee commercial suitability, permit anonymized content use for service improvement and give the platform promotional rights over publicly shared outputs. Not approved for Studio business content.
+- No new authorized zero-cost route for full Fun/Kid episodes found. Full details in docs/VIDEO_RENDERING_ZERO_GPU.md. €0 budget unchanged.
