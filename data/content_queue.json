@@ -580,6 +580,27 @@
       "publish_approved": false,
       "production_brief": "production/fun/engeli-ep02.md",
       "production_note": "Canon-aligned EP02 continuation of EP01's portal cliffhanger. Use only Rūdis, Buksis and Lucis per the 2026-12-27 production bible; 5–7 min, target 5:30, 16:9 master. Runtime needs owner confirmation: production bible pilot target is 6:05, while the available EP01 full MP4 is 2:00.12. Exact model sheets/turnarounds are not available; EP01 MP4 is the only visual reference. No render yet; free cloud generation route unavailable."
+    },
+    {
+      "id": "music-svoij-putj-short-2027-01-01",
+      "channel": "Gatisjonak Music",
+      "title": "Svoij Putj (Свой путь) 🎧 #shorts",
+      "language": "ru",
+      "status": "published",
+      "caption": "🎧 Полная песня: https://youtu.be/GyrFc2Kmw9U",
+      "hashtags": [
+        "СвойПуть",
+        "русскаямузыка",
+        "музыка",
+        "новаямузыка",
+        "shorts",
+        "Gatisjonak"
+      ],
+      "asset_path": "",
+      "published_url": "https://www.youtube.com/shorts/5uJ71VuzgTo",
+      "published_at": "2027-01-01",
+      "duration_seconds": 15,
+      "production_note": "Public channel listing verified 2027-01-01; uploader/channel is Gatisjonak. This is a Short promoting the existing Svoij Putj full video, not a new original song."
     }
   ]
 }
