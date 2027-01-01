@@ -115,3 +115,9 @@ The original four drafts remain in Drive unchanged. Review the revised versions'
 - The queue item was changed from published to script_ready with publication_status=UNVERIFIED. This is not a claim that the owner never published it; it means no public evidence is available in the connected sources.
 - If the episode was posted on Instagram, TikTok or another channel, provide the exact public URL/platform before changing the status back to published.
 - The existing 2:00.12 MP4 is only a private draft reference; production bible target is 6:05. Owner must confirm whether it is an abridged cut or final runtime.
+
+
+## Fun channel destination confirmation — 2027-01-01 19:41 UTC
+- Public Gatisjonaks Fun channel @gatisjonaksFun currently exposes 4 videos and 6 Shorts; sampled titles are Russian-language New Year/short-form content. No Latvian Eņģeļi bija aizņemti EP01 is visible.
+- This may be a language/brand mismatch or a different channel than the intended Latvian Fun destination. Do not publish the Latvian EP02 to this channel until the owner confirms the correct channel/account and language strategy.
+- The private EP01 Drive file remains a draft reference; no public publication URL has been verified.
