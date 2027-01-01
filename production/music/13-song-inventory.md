@@ -9,9 +9,9 @@
 
 | Slot | Exact title | Evidence | Original master | Rights/credits | Teaser status |
 |---:|---|---|---|---|---|
-| 01 | RISE ABOVE | Current Studio release campaign and Drive video asset | Master audio not independently located | Owner confirmation required | … rebuild teaser with actual master audio |
-| 02 | MOTIVATION | Recovered from prior owner conversation; owner previously reported an original audio fragment in the phone's Music folder | Master not supplied or independently located | Not checked | X |
-| 05 | Awaiting source | Not yet verified | Not located | Not checked | X |
+| 01 | RISE ABOVE | Studio release campaign; public pre-release Shorts; Drive candidate MP4 | Standalone master not verified; candidate MP4 audio matches teasers | Owner confirmation required | … teaser drafts private; 3 need visual revision |
+| 02 | MOTIVATION | Public video: https://www.youtube.com/watch?v=DPd8R_zH1z8 — “Gatisjonak Music – Motivation (Official Music Video)” (146s) | Not supplied or independently located | Not checked | X |
+| 03 | Svoij Putj (Свой путь) | Public video: https://www.youtube.com/watch?v=GyrFc2Kmw9U (138s) and Short: https://www.youtube.com/shorts/5uJ71VuzgTo | Not supplied or independently located | Not checked | X |
 | 04 | Awaiting source | Not yet verified | Not located | Not checked | X |
 | 05 | Awaiting source | Not yet verified | Not located | Not checked | X |
 | 06 | Awaiting source | Not yet verified | Not located | Not checked | X |
@@ -30,7 +30,7 @@
 - Drive search on 29 Dec 2026 returned no audio-MIME files. This is a limitation of the searched Drive inventory, not proof that masters do not exist elsewhere.
 
 ## Required source recovery
-1. Open the correct [Gatisjonak Music YouTube channel](https://www.youtube.com/@gatisjonak) and capture the exact titles and URLs of all 13 owner-confirmed tracks. Do not infer the catalogue from another artist with a similar name.
+1. Confirm whether the 10 unverified owner-reported songs are private/unlisted, distributed to YouTube Music under another listing, or stored in an external archive. The public Videos/Shorts listing has already been checked; do not infer missing titles from playlists or similarly named artists.
 2. For each title, record whether it is an original song, instrumental, remix or video-only upload.
 3. Locate the corresponding original WAV/MP3/master in the owner's archive or authorised distributor. A YouTube playback/download is not a substitute for the original master or proof of rights.
 4. Record writer, composer, performer, producer and sample/licence status where relevant. Leave unknown fields blank until confirmed.
@@ -46,4 +46,4 @@
 - Publish only after owner approval for the destination account.
 
 ## Current conclusion
-The 13-slot catalogue framework is recorded, but the 13-title inventory is **not complete**. Two names are known (RISE ABOVE and MOTIVATION); 11 titles and their original masters still require source verification. RISE ABOVE has a 4:18 MP4 candidate in Drive and the four current teaser audio streams match it, but the file is not confirmed as the original master or rights-cleared. The next required source is owner confirmation of this candidate and the actual Music channel's Videos/Shorts list or original track archive.
+The 13-slot catalogue framework is recorded, but the 13-title inventory is **not complete**. Three named tracks are verified (RISE ABOVE, MOTIVATION and Svoij Putj); 10 titles and their original masters still require source verification. RISE ABOVE has a 4:18 MP4 candidate in Drive and the four current teaser audio streams match it, but the file is not confirmed as the original master or rights-cleared. The next required source is owner confirmation of this candidate and the actual Music channel's Videos/Shorts list or original track archive.
