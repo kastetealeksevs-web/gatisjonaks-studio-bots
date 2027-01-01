@@ -107,3 +107,11 @@ The original four drafts remain in Drive unchanged. Review the revised versions'
   - RISE ABOVE — Something is coming | Full release January 2: https://www.youtube.com/shorts/Oj4NXJpv4zs
 - The two public playlists (“Favorites” and “sss”) contain mostly third-party music videos; they are not evidence of Gatisjonak-owned tracks and must not be counted in the catalogue.
 - Owner must confirm whether the remaining 10 of the reported 13 songs are private/unlisted, distributed to YouTube Music under another listing, or stored in an external archive. Provide exact titles and original masters through the supported source path; do not infer titles from playlists.
+
+
+## 12. Verify Eņģeļi bija aizņemti EP01 publication status
+
+- The private Drive MP4 exists and full-decodes, but no public EP01 URL was found on the accessible Gatisjonaks Fun YouTube channel or in exact-title public search.
+- The queue item was changed from published to script_ready with publication_status=UNVERIFIED. This is not a claim that the owner never published it; it means no public evidence is available in the connected sources.
+- If the episode was posted on Instagram, TikTok or another channel, provide the exact public URL/platform before changing the status back to published.
+- The existing 2:00.12 MP4 is only a private draft reference; production bible target is 6:05. Owner must confirm whether it is an abridged cut or final runtime.
