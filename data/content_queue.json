@@ -6,7 +6,7 @@
       "series": "Eņģeļi bija aizņemti",
       "title": "Eņģeļi bija aizņemti | 1. sērija",
       "language": "lv",
-      "status": "published",
+      "status": "script_ready",
       "caption": "Rūdis, Buksis un Lucis. Trīs tēli, viens piedzīvojums un pamatīgs haoss.",
       "hashtags": [
         "EņģeļiBijaAizņemti",
@@ -24,6 +24,19 @@
       "platform_urls": {
         "TikTok": "https://www.tiktok.com/@gatisonaks/video/7724008255130832150",
         "Instagram": "https://www.instagram.com/reel/DhdQJv1JXZ8/"
+      },
+      "production_brief": "production/fun/engeli-ep01.md",
+      "production_note": "Existing private Drive MP4 is 2:00.12 and full-decodes, but no public platform URL has been verified. Production Bible target is 6:05; owner must confirm whether the 2-minute file is an abridged cut or final runtime. Treat as private draft until public publication evidence is supplied.",
+      "publication_status": "UNVERIFIED",
+      "existing_draft_asset": {
+        "drive_file_id": "17Eieb2G57Ep4j5mV6QV8xod3kkK-8cSZ",
+        "url": "https://drive.google.com/file/d/17Eieb2G57Ep4j5mV6QV8xod3kkK-8cSZ/view",
+        "duration_seconds": 120.12,
+        "resolution": "1280x720",
+        "fps": 24,
+        "codec": "H.264 High",
+        "audio": "AAC stereo 48kHz",
+        "full_decode": "PASS"
       }
     },
     {
