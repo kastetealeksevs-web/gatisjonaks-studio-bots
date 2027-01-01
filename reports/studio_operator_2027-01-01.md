@@ -149,3 +149,10 @@ The production bible's EP01 cliffhanger has Lucis requesting two personal assist
 - Public Playlists tab: “Favorites” (19 entries) and “sss” (17 entries), both mostly third-party music; do not count these as original Gatisjonak tracks.
 - Therefore only two public full music videos and one additional named original track (Svoij Putj) are verified from the channel listing. The owner's reported 13-song catalogue may include private/unlisted/off-platform tracks; the other 10 titles are not verified. Do not fabricate or infer them.
 - Direct public links: https://www.youtube.com/watch?v=DPd8R_zH1z8 ; https://www.youtube.com/watch?v=GyrFc2Kmw9U ; https://www.youtube.com/shorts/5uJ71VuzgTo ; https://www.youtube.com/shorts/GkkcdFNaUyE ; https://www.youtube.com/shorts/Oj4NXJpv4zs
+
+
+## 2027-01-01 19:35 UTC — Public Svoij Putj Short reconciled
+- Public channel metadata confirms the Svoij Putj Short was uploaded 2027-01-01, is 15 seconds, and links to the existing full song. It was missing from the queue.
+- Added queue item music-svoij-putj-short-2027-01-01 with status published and direct URL https://www.youtube.com/shorts/5uJ71VuzgTo. No new post was created by this run.
+- Queue now: 19 items total — 8 published, 9 script_ready, 2 idea.
+- This Short promotes an existing track; it is not counted as a fourth original song.
