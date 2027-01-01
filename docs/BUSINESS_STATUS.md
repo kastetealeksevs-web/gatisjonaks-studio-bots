@@ -872,3 +872,11 @@ STATUS CORRECTION — 2026-12-31 20:14 UTC
 - Mechanic launch package prioritises “Never Open a Hot Coolant Cap”; the current Turbo render is a separate queued task.
 - Queue now has 18 items: 7 published, 9 script_ready, 2 idea. No new public posts or revenue.
 - Evidence: [studio_operator_2027-01-01.md](../reports/studio_operator_2027-01-01.md).
+
+
+## 2027-01-01 19:29 UTC — Fun canon correction
+- Canonical Fun Production Bible v0.1 confirms the main cast is Rūdis, Buksis and Lucis, and EP02 must continue the EP01 portal cliffhanger. The first EP02 draft used non-canonical names and a disconnected studio-shift story. It was replaced with “Divi palīgi, viena kafejnīca”, a 5:30 continuation within the 5–7 minute production target.
+- Exact model sheets/turnarounds are not present in the repository; EP01 MP4 is only a visual reference. Fun render remains blocked until source models or an approved free model-creation route are available.
+- No Fun or Kid new render exists. Kid full-episode target remains “Mazais mākonis, kas pazaudēja lietu” (3:20–3:40, ages 3–5, 9:16 soft 3D, three language exports).
+- Queue remains 18 items: 7 published, 9 script_ready, 2 idea.
+- Evidence: [studio_operator_2027-01-01.md](../reports/studio_operator_2027-01-01.md).
