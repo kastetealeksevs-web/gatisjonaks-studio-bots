@@ -618,6 +618,25 @@
         "youtube"
       ],
       "verification_note": "Public YouTube Shorts listing verified 2027-01-01 on the Gatisjonak channel; direct URL https://www.youtube.com/shorts/5uJ71VuzgTo; title and 15-second duration confirmed."
+    },
+    {
+      "id": "kid-missing-blue",
+      "channel": "Gatisjonaks Kid",
+      "series": "The Missing Blue",
+      "title": "The Missing Blue Flower | A Gentle Garden Adventure",
+      "language": "en",
+      "status": "script_ready",
+      "caption": "Rabbit and Bird search the garden for a missing blue flower. A gentle story about curiosity, careful observation and teamwork.",
+      "hashtags": [
+        "KidsAnimation",
+        "TheMissingBlue",
+        "LearningThroughStories",
+        "GatisjonaksKid"
+      ],
+      "asset_path": "",
+      "publish_approved": false,
+      "production_brief": "production/kid/missing-blue.md",
+      "production_note": "Priority pilot from the 2026-12-27 Kid Launch Package. 4:00, ages 5–8, English master, 16:9. Existing Drive drafts are 15.999s portrait MP4s, not the 10s landscape described in the launch doc; inspect before reuse. No approved Rabbit/Bird model sheets or Music master verified. Keep private pending reference/rights review, full render and QC."
     }
   ]
 }
