@@ -863,3 +863,12 @@ STATUS CORRECTION — 2026-12-31 20:14 UTC
 - Sampled visual review: LV2 has the best scene progression and passes sampled layout; LV1/EN/RU need revision due to repeated central image and small lyric/body text. Full owner playback/listening and exact posting approval remain pending. No file was overwritten or published.
 - Mechanic replacement run 53186883421 is still rendering after dependency installation; no artifact or final QA yet.
 - Evidence: [studio_operator_2027-01-01.md](../reports/studio_operator_2027-01-01.md). Queue and owner checklist now include the independent QA results.
+
+
+## 2027-01-01 19:25 UTC — launch packages and reference assets
+- Read all four connected Drive launch packages. Fun EP01 full reference exists and decodes successfully: 2:00.12, 1280x720, 24fps, H.264 High, AAC stereo 48kHz. Added missing Fun EP02 queue item (script_ready, not rendered).
+- Kid's strongest full-episode candidate is “Mazais mākonis, kas pazaudēja lietu” (ages 3–5, 3:20–3:40, 9:16 soft 3D, separate LV/RU/EN audio). “Zaķis skaita zvaigznes” (30s) and “Kāpēc mēness seko mums?” (50–65s) are short-form companions. Existing “The Missing Blue” is a 16s flat graphic draft, not a premium 3D reference.
+- Music release conflict: the 2026-12-26 Music launch package says RISE ABOVE was already used on Instagram and should not be reposted, while the current plan schedules a full-song release for 2027-01-02 18:00 Ireland. Drive search found no original RISE ABOVE audio master or rights document. Owner confirmation is required before any release action.
+- Mechanic launch package prioritises “Never Open a Hot Coolant Cap”; the current Turbo render is a separate queued task.
+- Queue now has 18 items: 7 published, 9 script_ready, 2 idea. No new public posts or revenue.
+- Evidence: [studio_operator_2027-01-01.md](../reports/studio_operator_2027-01-01.md).
