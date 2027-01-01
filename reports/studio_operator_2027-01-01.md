@@ -42,3 +42,27 @@
 2. If the run fails, inspect the exact step log and correct only the demonstrated cause; do not blindly rerun.
 3. For Fun EP02 and Kid episodes, keep production BLOCKED until a zero-cost cloud generation/render route is actually callable through authorized tools. Google Vids is a time-limited no-cost candidate but currently has no connected create action; do not spend TinyFish wallet or use paid Gemini/Runway/Canva upgrades.
 4. Do not publish any new material without full playback/visual/audio/rights QA and the required owner publishing approval.
+
+
+## RISE ABOVE teaser independent media QA — 2027-01-01 19:22 UTC
+
+Connected Google Drive was used to download the four private revised drafts to an isolated analysis sandbox. All source Drive files were left unchanged.
+
+| Variant | Size | Duration | Video | Audio | Sampled visual result |
+|---|---:|---:|---|---|---|
+| LV1 REV4 | 2,740,739 B | 15.00 s | H.264 High, 720x1280, 30fps | AAC stereo, 48kHz, 191 kb/s | NEEDS_REVISION: central image repeats through middle; lyric/body text small |
+| LV2 REV4 | 2,955,004 B | 15.00 s | H.264 High, 720x1280, 30fps | AAC stereo, 48kHz, 192 kb/s | PASS on sampled frames: title, hero image and lightning end-card progression; some body text small |
+| EN REV3 | 2,745,492 B | 15.00 s | H.264 High, 720x1280, 30fps | AAC stereo, 48kHz, 191 kb/s | NEEDS_REVISION: same central image repeats; lyric/body text small |
+| RU REV3 | 2,727,946 B | 15.00 s | H.264 High, 720x1280, 30fps | AAC stereo, 48kHz, 191 kb/s | NEEDS_REVISION: same central image repeats; lyric/body text small |
+
+All four files passed a full FFmpeg decode with return code 0 and no decode errors. Audio was extracted to 48kHz stereo PCM for stream and level checks. Peak/RMS:
+- LV1: peak 0.4859 (-6.3 dBFS), RMS 0.07134 (-22.9 dBFS)
+- LV2: peak 0.4610 (-6.7 dBFS), RMS 0.07780 (-22.2 dBFS)
+- EN/RU: peak 0.4859 (-6.3 dBFS), RMS 0.07134 (-22.9 dBFS)
+
+Visual samples were extracted at 0/3/6/9/12/14s for LV1 and 0/7/14s for LV2/EN/RU. The current review is sampled-frame only, not a complete human listening/playback approval. No files were overwritten or published. LV1/EN/RU remain in NEEDS_REVISION; LV2 remains private and awaits full playback and owner approval.
+
+### Tool recovery notes
+- Remote workbench initially returned `FileNotFoundError: [Errno 2] No such file or directory: 'ffprobe'`; installed the free `imageio-ffmpeg` package and used its bundled FFmpeg binary.
+- OpenCV import then failed with `libGL.so.1: cannot open shared object file`; recovered by using FFmpeg frame extraction and Pillow only.
+- Attempted to transfer the temporary analysis copy to the local container; `curl: (6) Could not resolve host: backend.composio.dev`. No local file was created; all media QA was completed in the remote sandbox instead. Drive originals were not changed.
