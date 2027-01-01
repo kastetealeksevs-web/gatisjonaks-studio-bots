@@ -685,3 +685,14 @@ SESSION UPDATE — 2027-01-01 19:24 UTC
 - Queue and OWNER_ACTIONS.md updated; evidence is in reports/studio_operator_2027-01-01.md.
 - Mechanic run 53186883421 remains IN_PROGRESS at render step; no artifact yet.
 - Next: poll run 53186883421. If success, download artifact and inspect all 9 frames plus full decode/audio metadata. Do not mark the 8-second proof as the complete 60–75s episode.
+
+
+SESSION UPDATE — 2027-01-01 19:25 UTC
+- Read-only Drive launch-package review completed for Music, Fun, Kid and Mechanic. Full evidence is in reports/studio_operator_2027-01-01.md and docs/OWNER_ACTIONS.md.
+- Important Music release conflict: 2026-12-26 Music launch package says RISE ABOVE was already used on Instagram and should not be reposted, with STILL STANDING named as next release concept. Current execution plan schedules RISE ABOVE full-song release 2027-01-02 18:00 Ireland. Drive search found no RISE ABOVE audio master (no audio/mpeg or audio/wav) and no named rights document. Do not publish full song; owner confirmation of track, prior use, master location, rights and distributor is required.
+- Fun EP01 full reference verified by full FFmpeg decode: 2:00.12, 1280x720, 24fps, H.264 High, AAC stereo 48kHz. Fun EP01 short also decodes. Added missing fun-angel-ep02 queue item (script_ready, not rendered); 16:9 recommended to match EP01.
+- Kid launch package age bands reviewed. Full Kid candidate is Mazais mākonis, kas pazaudēja lietu, ages 3–5, 3:20–3:40 per language, 9:16 soft 3D, separate LV/RU/EN tracks. Bunny 30s and Moon 50–65s are short-form companions. Existing Missing Blue 16s draft is flat 2D, not a premium 3D model reference.
+- Mechanic launch package prioritises “Never Open a Hot Coolant Cap”; current Turbo air-path render is a separate queue task.
+- Queue now 18 items (7 published, 9 script_ready, 2 idea). No new posts/revenue.
+- Mechanic run 53186883421 remains in progress at the Blender render step; no artifact or final QA yet.
+- Next: poll run 53186883421; after completion inspect the artifact and update its exact status. Keep all new assets private until QA and owner publication approval.
