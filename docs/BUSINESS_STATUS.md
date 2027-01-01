@@ -3,7 +3,7 @@
 >
 > **Īpašnieka Music lēmums:** RISE ABOVE iznāk 2027-01-02 plkst. 18:00 pēc Īrijas laika. Līdz tam publicēt tikai reklāmas Reels/Shorts/teaser saturu; pilno dziesmu nepublicēt. RISE ABOVE ir galvenā Music izaugsmes kampaņa. Citas dziesmas nepublicēt bez atsevišķa īpašnieka lēmuma.
 >
-Pēdējais pārskats: 2026-12-29 06:40 UTC
+Pēdējais pārskats: 2027-01-01 19:20 UTC
 Pilnais 26.–29.12.2026 pārskats: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BUSINESS_REVIEW_2026-12-26_TO_29.md
 Budžets: €0
 Avoti: projekta sarunu konteksts līdz 2026-12-28, GitHub repozitorijs, satura rinda, ražošanas briefi, monetizācijas dokumenti, savienoto kontu analītikas momentuzņēmums un pārbaudītie GitHub Actions rezultāti.
@@ -38,8 +38,8 @@ Svarīgi: dokumenta esamība, plāns vai sekmīgs tests pats par sevi nenozīmē
 | Gatisjonaks Fun — 2. sērija | Izveidots pilns 9:16 premium 3D ražošanas briefs ar ainu plānu, humoru, skaņu un publicēšanas vārtiem. | IN_PROGRESS | Jāizveido reāls 3D video fails, skaņa, subtitri, QA; tikai tad publicēšana. |
 | Gatisjonak Music — “Nakts signāls” | Izveidots 45–60 sekunžu 9:16 3D teaser briefs. | BLOCKED | Nepieciešams apstiprināts oriģinālais audio master/stems un tiesību apstiprinājums; tad renderēt un pārbaudīt. |
 | Gatisjonaks Kid — “Kāpēc mēness seko mums?” | Izveidots 50–65 sekunžu 9:16 izglītojošs 3D briefs, ar perspektīvas skaidrojumu un faktu atrunām. | IN_PROGRESS | Izveidot reālu video, veikt pieaugušā satura/vecumam atbilstošuma pārbaudi un Made-for-Kids iestatījumu pārbaudi. |
-| Gatisjonaks Mechanic — “Turbo: kā gaiss nonāk motorā” | 2026-12-31 GitHub mākonī izveidoti LV/RU/EN 8 sekunžu MP4 prototipi; neatkarīgā QA atklāja centrā pārklājošus subtitrus, plakanu fonu un mono 96 kHz balsi. | IN_PROGRESS | Jaunais renderis ar pārbīdītiem titriem, tumšu fonu un 48 kHz stereo vēl jāpārbauda; pēc tam vajadzīgs pilns 60–75 sekunžu tehniski precīzs video. |
-| Premium video ražošana | Ir ražošanas briefi, satura rindas un QA pārbaudes rīks. | BLOCKED | Pašreizējā GitHub/Python sistēma pati nerenderē premium 3D video. Nepieciešams reāli pieejams bezmaksas renderēšanas/generēšanas ceļš. |
+| Gatisjonaks Mechanic — “Turbo: kā gaiss nonāk motorā” | 2027-01-01 Cloud Video Factory run 53167643878 pabeidza Blender 8 sekunžu 3D renderi (1,024,976 B, 8.00 s), bet audio QA apstājās, jo FFprobe vaicājumā netika iekļauti sample_rate/channels. Labojums commit 0398de2; jaunais run 53186883421 renderē. | IN_PROGRESS | Pārbaudīt jaunā run artefaktu, visas 9 kadrus un LV/RU/EN 48 kHz stereo audio. Tas joprojām ir 8 sekunžu proof, nevis pilnā 60–75 sekunžu epizode. |
+| Premium video ražošana | Blender GitHub Actions prototips renderē 8 sekunžu 3D klipu; 2027-01-01 atrasts un izlabots FFprobe audio QA vaicājums. | IN_PROGRESS | Pabeigt Mechanic artefakta pārbaudi. Fun/Kid ģenerēšana BLOCKED: Canva kvota izsmelta līdz 2027-01-20; Runway video modeļi nav pieejami Free plānā; Google Vids nav savienota izveides darbība; metered browser wallet ir negatīvs; Gemini API maksā. |
 | Publicēšana | TikTok publicēta 1 Fun epizode pēc lietotāja apstiprinājuma. Publicēšanas vārti Python sistēmā ir manuāli. | IN_PROGRESS | Oficiālo API piekļuves, atsevišķu kanālu kontu un publicēšanas atļauju pārbaude; automātiska publicēšana paliek izslēgta. |
 
 ## 3. Tehniskā infrastruktūra un automatizācija
@@ -847,3 +847,12 @@ STATUS CORRECTION — 2026-12-31 20:14 UTC
 - Fun and Kid full episodes remain unrendered. H3 Max is limited to 15 seconds per generation, below the approved Fun EP02 (4–5 min) and Kid briefs (30–65 sec); even a short-form attempt is currently blocked by Canva's AI limit.
 - Current deliverables: 4 revised Music teaser drafts remain private and technically QA-passed; 0 new public posts; Mechanic render in progress; 0 new finished Fun/Kid videos. €0 spent.
 - Next: verify Mechanic run 53034403113 artifact and perform fast technical/frame/audio QA. Then continue with a genuinely free rendering path for Fun/Kid; do not claim a full episode from a 15-second clip.
+
+
+## 2027-01-01 19:20 UTC — operatora izpildes atjauninājums
+- Mechanic run 53167643878: Blender 3D renderis izdevās (8.00 s, 1,024,976 B), bet LV/RU/EN audio QA skripts izgāzās ar `AssertionError: ('lv', [{'codec_type': 'audio', 'avg_frame_rate': '0/0'}])` 17:05:37 UTC. FFprobe selektorā trūka `sample_rate,channels`; upload tika izlaists, nekas netika publicēts.
+- Labojums commit 0398de23638368e00cd4ca3aa91d09a07729a4c7; aizstājējrun 53186883421 darbojas. Studio Bot Tests 53186883374 ir success.
+- Canva H3 Max kvota izsmelta līdz 2027-01-20; Runway Free kontā nav pieejamu video modeļu; Gemini API ir maksas; Google Vids 25 bezmaksas ģenerāciju piedāvājums līdz 2027-01-31 ir tikai UI ceļš bez savienotas izveides darbības; TinyFish wallet -$2.288 un netiek izmantots. Fun/Kid pilnās epizodes nav ģenerētas.
+- Satura rinda: 17 ieraksti, 7 published, 8 script_ready, 2 idea. Šajā sesijā nav jaunu publicējumu vai ieņēmumu.
+- Pilna pierādījumu atskaite: [reports/studio_operator_2027-01-01.md](../reports/studio_operator_2027-01-01.md).
+- Nākamā darbība: pārbaudīt run 53186883421 un lejupielādēt artefaktu tikai pēc success; izpildīt pilnu FFmpeg un 9 kadru vizuālo QA. 8 sekunžu proof nedrīkst uzdot par pilnu Mechanic epizodi.
