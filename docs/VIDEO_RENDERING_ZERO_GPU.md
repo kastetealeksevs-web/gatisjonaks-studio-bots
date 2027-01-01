@@ -93,3 +93,17 @@ Conclusion: no currently authorized, callable, zero-cost cloud route for full Fu
 
 ### Conclusion
 No new authorized zero-cost route for full Fun/Kid episodes was found. ReelSDK is limited to short 30–60s English/Spanish slideshow-style videos and is not callable without browser interaction; IMA Studio's terms are too ambiguous for commercial Studio use. Keep the existing €0 constraint. Continue the GitHub Actions Blender proof pipeline for Mechanic, and do not claim a full episode from a short proof.
+
+
+## Procedural Blender render route — 2027-01-01
+
+A separate €0 procedural 3D route is now available through the existing public GitHub repository's standard `ubuntu-latest` Actions runner. GitHub's current official billing documentation says standard GitHub-hosted runners in public repositories are free and unlimited; larger runners are billable and are not used here. Sources: https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job and https://docs.github.com/en/billing/concepts/product-billing/github-actions
+
+- Mechanic proof: run 53186883421 completed and exported three 8-second Blender 5.0.1 MP4s (LV/RU/EN). Technical metadata and full decode passed. Editorial QA did not pass: the 8-second close-up is not the complete 60–75 second airflow explanation. Detailed report: [mechanic_cloud_render_qa_2027-01-01.md](../reports/mechanic_cloud_render_qa_2027-01-01.md).
+- Kid proof pipeline: `.github/workflows/kid-video-factory.yml` + `production/render/kid_bunny_stars.py`. Current run 53190788388 is rendering a 30-second vertical 3D bunny short, then it will create separate LV/RU/EN voice exports and run codec/duration/decode checks. No completed artifact or editorial approval is claimed until the run and media inspection finish.
+- The Blender route is procedural scene rendering, not text-to-video AI. It can produce short original 3D prototypes without paid credits. It does not magically supply approved series models, natural dialogue, cleared music or long-form story continuity.
+- Fun EP02 has been rewritten to follow the canonical Rūdis/Buksis/Lucis Production Bible and the EP01 cliffhanger. Full render remains blocked until approved character models/turnarounds are available and the original Music master is verified.
+- Kid's priority pilot “The Missing Blue Flower” has a canonical 4-minute script. Existing Drive drafts are 15.999-second portrait MP4s, while the launch document describes a 10-second landscape draft; inspect the actual visuals/source assets before reuse. No approved Rabbit/Bird model sheets or Music master have been verified.
+- Keep all generated assets private. Full playback, visual continuity, dialogue/music rights and adult/owner review remain required before publication. €0 spent.
+
+This route supersedes only the claim that no callable free 3D render path exists for short proofs. It does not supersede the conclusion that no free, authorized generative AI route for complete premium Fun/Kid episodes has been found.
