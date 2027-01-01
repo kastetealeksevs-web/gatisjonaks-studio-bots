@@ -48,8 +48,8 @@ def inspect_item(item: dict, root: Path = ROOT) -> dict:
             label for label, alternatives in REQUIRED_BRIEF_GROUPS.items()
             if not any(heading in content for heading in alternatives)
         ]
-        if "9:16" not in content:
-            missing.append("vertical 9:16 format")
+        if not any(ratio in content for ratio in ("9:16", "16:9")):
+            missing.append("aspect ratio (9:16 or 16:9)")
         if missing:
             issues.append("brief missing: " + ", ".join(missing))
         else:
