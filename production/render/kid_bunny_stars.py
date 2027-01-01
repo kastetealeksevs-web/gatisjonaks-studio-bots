@@ -175,7 +175,7 @@ cam.data.ortho_scale=8.45; cam.data.keyframe_insert(data_path="ortho_scale",fram
 cam.data.ortho_scale=8.8; cam.data.keyframe_insert(data_path="ortho_scale",frame=720)
 
 scene=bpy.context.scene
-scene.render.engine="BLENDER_EEVEE_NEXT"
+scene.render.engine="BLENDER_EEVEE"
 scene.eevee.taa_render_samples=16
 scene.render.resolution_x=720
 scene.render.resolution_y=1280
