@@ -135,7 +135,7 @@ Rabbit and Bird search for a missing blue flower. They discover that a clue is n
 
 ## Current blockers
 
-- The existing two “The Missing Blue” Drive drafts are 15.999 seconds, 720×1280 and 739,475 B / 617,209 B. The launch package describes the original draft as 10 seconds landscape. Their visual contents and source model assets have not yet been independently reviewed.
+- The existing two “The Missing Blue” Drive drafts are 15.999 seconds, 720×1280 portrait and 739,475 B / 617,209 B. Five sampled frames from each show a simple flat graphic layout with on-screen titles and shapes; no Rabbit or Bird characters are visible. They are not reusable Rabbit/Bird model references. This also conflicts with the launch package's description of a 10-second landscape draft.
 - No approved Rabbit/Bird model sheets were found in the repository or the searched Kid Drive folder.
 - No approved Music audio master was found in the searched Music folder. The “Rising Above” files found are teaser/reel MP4s, and the Music launch package says that track has already been used on Instagram; do not reuse it as a new release.
 - Full render, audio completion and publication remain blocked until the character reference and original music decisions are verified.
