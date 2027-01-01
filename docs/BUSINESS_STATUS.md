@@ -886,3 +886,9 @@ STATUS CORRECTION — 2026-12-31 20:14 UTC
 - Studio Bot Tests run 53187715911 failed at 19:26:52 UTC after the new Fun EP02 queue item was added. Exact assertion: `AssertionError: 10 != 11` in `test_existing_queue_briefs_are_complete_but_assets_are_not_claimed`; production audit also reported the new EP02 brief missing the exact required sections (storyboard, visual direction, caption, publication gate).
 - Inspection showed the old EP02 draft had scene headings but no explicit `## Scene plan`, `## Visual direction`, `## Caption draft` or `## Publication gate`. Added those sections, then discovered the deeper canon mismatch against the canonical Fun Production Bible and rewrote the episode to use Rūdis, Buksis and Lucis, continue the EP01 portal cliffhanger and target 5–7 minutes.
 - Script correction commit 5a5593dbbd35246a305765e043db14277b78d139 passed Studio Bot Tests run 53188045385. Queue note commit 4010c7d56be7dee120d33881d618cae966db881c passed run 53188066438. The brief now passes the production-audit section checks; it remains script_ready, not rendered.
+
+
+## Fun EP01 runtime confirmation — 2027-01-01 19:31 UTC
+- Canonical Fun Production Bible v0.1 gives the EP01 pilot screenplay a target runtime of 6:05 and the series target of 5–7 minutes.
+- The available file labelled ANGELI_BIJA_AIZNEMTI_EP01_FULL_2MIN.mp4 is only 2:00.12. The EP02 canon-aligned script is currently 5:30 to match the production bible, not the shorter available MP4.
+- Owner must confirm whether the 2-minute EP01 file is an abridged public cut or the actual final series runtime before the EP02 runtime is locked. Do not silently change the production-bible target or assume the short file is a full 6-minute episode.
