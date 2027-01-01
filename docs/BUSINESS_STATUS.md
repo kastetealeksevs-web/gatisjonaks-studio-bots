@@ -3,7 +3,7 @@
 >
 > **Īpašnieka Music lēmums:** RISE ABOVE iznāk 2027-01-02 plkst. 18:00 pēc Īrijas laika. Līdz tam publicēt tikai reklāmas Reels/Shorts/teaser saturu; pilno dziesmu nepublicēt. RISE ABOVE ir galvenā Music izaugsmes kampaņa. Citas dziesmas nepublicēt bez atsevišķa īpašnieka lēmuma.
 >
-Pēdējais pārskats: 2027-01-01 19:20 UTC
+Pēdējais pārskats: 2027-01-01 19:56 UTC
 Pilnais 26.–29.12.2026 pārskats: https://github.com/kastetealeksevs-web/gatisjonaks-studio-bots/blob/main/docs/BUSINESS_REVIEW_2026-12-26_TO_29.md
 Budžets: €0
 Avoti: projekta sarunu konteksts līdz 2026-12-28, GitHub repozitorijs, satura rinda, ražošanas briefi, monetizācijas dokumenti, savienoto kontu analītikas momentuzņēmums un pārbaudītie GitHub Actions rezultāti.
@@ -38,8 +38,8 @@ Svarīgi: dokumenta esamība, plāns vai sekmīgs tests pats par sevi nenozīmē
 | Gatisjonaks Fun — 2. sērija | Izveidots pilns 9:16 premium 3D ražošanas briefs ar ainu plānu, humoru, skaņu un publicēšanas vārtiem. | IN_PROGRESS | Jāizveido reāls 3D video fails, skaņa, subtitri, QA; tikai tad publicēšana. |
 | Gatisjonak Music — “Nakts signāls” | Izveidots 45–60 sekunžu 9:16 3D teaser briefs. | BLOCKED | Nepieciešams apstiprināts oriģinālais audio master/stems un tiesību apstiprinājums; tad renderēt un pārbaudīt. |
 | Gatisjonaks Kid — “Kāpēc mēness seko mums?” | Izveidots 50–65 sekunžu 9:16 izglītojošs 3D briefs, ar perspektīvas skaidrojumu un faktu atrunām. | IN_PROGRESS | Izveidot reālu video, veikt pieaugušā satura/vecumam atbilstošuma pārbaudi un Made-for-Kids iestatījumu pārbaudi. |
-| Gatisjonaks Mechanic — “Turbo: kā gaiss nonāk motorā” | 2027-01-01 Cloud Video Factory run 53167643878 pabeidza Blender 8 sekunžu 3D renderi (1,024,976 B, 8.00 s), bet audio QA apstājās, jo FFprobe vaicājumā netika iekļauti sample_rate/channels. Labojums commit 0398de2; jaunais run 53186883421 renderē. | IN_PROGRESS | Pārbaudīt jaunā run artefaktu, visas 9 kadrus un LV/RU/EN 48 kHz stereo audio. Tas joprojām ir 8 sekunžu proof, nevis pilnā 60–75 sekunžu epizode. |
-| Premium video ražošana | Blender GitHub Actions prototips renderē 8 sekunžu 3D klipu; 2027-01-01 atrasts un izlabots FFprobe audio QA vaicājums. | IN_PROGRESS | Pabeigt Mechanic artefakta pārbaudi. Fun/Kid ģenerēšana BLOCKED: Canva kvota izsmelta līdz 2027-01-20; Runway video modeļi nav pieejami Free plānā; Google Vids nav savienota izveides darbība; metered browser wallet ir negatīvs; Gemini API maksā. |
+| Gatisjonaks Mechanic — “Turbo: kā gaiss nonāk motorā” | Run 53186883421 exported three 8.00 s Blender 5.0.1 MP4s (LV/RU/EN), 720×1280, 24fps, AAC stereo 48kHz; full decode passed. Editorial QA failed because the render is only a close-up rotor proof, not the 60–75 s airflow explanation. Detailed report: reports/mechanic_cloud_render_qa_2027-01-01.md. | IN_PROGRESS | Build the complete airflow sequence and replace synthetic short narration with approved full narration; keep private. |
+| Premium video ražošana | €0 procedural Blender route now active on public GitHub Actions. Mechanic 8 s technical proof verified; Kid 30 s 3D bunny render run 53190788388 is in progress after install passed. | IN_PROGRESS | Inspect Kid artifact after render; then continue the 4-minute Missing Blue pilot. Full Fun EP02 render remains blocked by missing approved Rūdis/Buksis/Lucis model sheets and unverified Music master. |
 | Publicēšana | TikTok publicēta 1 Fun epizode pēc lietotāja apstiprinājuma. Publicēšanas vārti Python sistēmā ir manuāli. | IN_PROGRESS | Oficiālo API piekļuves, atsevišķu kanālu kontu un publicēšanas atļauju pārbaude; automātiska publicēšana paliek izslēgta. |
 
 ## 3. Tehniskā infrastruktūra un automatizācija
@@ -939,3 +939,32 @@ STATUS CORRECTION — 2026-12-31 20:14 UTC
 - ReelSDK claims 2 free no-sign-up shorts/day, 30–60s, but the free generator is English/Spanish slideshow-style content, not premium 3D; the API requires Google sign-in and prepaid credit. No authorized connector exists and browser automation is unavailable at the current wallet balance. Not callable in this run.
 - IMA Studio advertises free/no-card generation, but its terms do not guarantee commercial suitability, permit anonymized content use for service improvement and give the platform promotional rights over publicly shared outputs. Not approved for Studio business content.
 - No new authorized zero-cost route for full Fun/Kid episodes found. Full details in docs/VIDEO_RENDERING_ZERO_GPU.md. €0 budget unchanged.
+
+
+## Studio Operator execution — 2027-01-01 19:56 UTC
+
+### Verified results
+- GitHub Actions Studio Bot Tests run 53191215063: **97 tests passed**, production audit passed. Queue: **20 items**, **13 complete briefs**, **0 verified assets**, **0 blocked items**. A later title-only queue update triggered run 53191310509; it is queued for confirmation.
+- Mechanic run 53186883421: **3 MP4 exports** (LV/RU/EN), each 8.00 seconds, 720×1280, 24fps, AAC stereo 48kHz. Full FFmpeg decode passed. Editorial acceptance failed because the clip is only a close-up rotor animation and does not explain the complete airflow path or meet the 60–75 second brief. QA report: [mechanic_cloud_render_qa_2027-01-01.md](../reports/mechanic_cloud_render_qa_2027-01-01.md). No publication.
+- Fun EP02 screenplay rewritten to canonical Rūdis/Buksis/Lucis continuity and EP01 portal cliffhanger. The non-canonical legacy draft was preserved under production/fun/archive/. Queue title aligned to “Divi palīgi un viens espresso”. Script is ready; full render is blocked pending approved model sheets/turnarounds and verified Music use.
+- Kid priority pilot “The Missing Blue Flower” added to queue with a complete 4:00 English screenplay in production/kid/missing-blue.md. Existing Drive drafts are 15.999-second portrait MP4s, conflicting with the launch package's 10-second landscape description; visual/source-model review remains pending.
+- Kid Bunny Stars 30-second vertical 3D prototype run 53190788388: dependency install passed; Blender render step is still running. No artifact, audio or final QA result is available yet. Do not count as complete until downloaded and inspected.
+- Canva H3 Max attempt was blocked by the monthly AI quota; no paid upgrade or retry. €0 spent.
+
+### Queue snapshot
+- Total: 20.
+- Published statuses already in queue: 7 (not new publications from this run).
+- Script-ready: 11.
+- Ideas: 2.
+- New public posts this run: **0**.
+- Verified new full episodes this run: **0**.
+
+### Owner-only blockers
+- Confirm correct Fun publishing channel/language destination; the accessible @gatisjonaksFun channel currently shows Russian-language content and no Latvian EP01.
+- Supply approved Rūdis/Buksis/Lucis model sheets or explicitly approve a new draft model design for review.
+- Confirm whether the two existing Kid “The Missing Blue” Drive drafts define the canonical Rabbit/Bird look and whether the full master is 16:9.
+- Supply/identify an approved original Music master for Kid/Fun; the searched Music folder contains teaser/reel MP4s but no separate audio master.
+- Owner approval remains required for publication.
+
+### Exact next action
+Poll Kid render run 53190788388. If successful, download its artifact, inspect sampled frames and full LV/RU/EN playback/metadata, record a QA report and keep it private pending adult review. Then use the Missing Blue screenplay as the next full-length Kid production candidate; do not claim a finished 4-minute episode until the complete master exists and passes QA.
