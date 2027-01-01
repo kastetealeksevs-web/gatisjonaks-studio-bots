@@ -53,7 +53,7 @@ def cylinder(name, loc, radius, depth, material):
     return o
 
 def key(obj, frame, prop="location"):
-    getattr(obj, prop).keyframe_insert(data_path=prop, frame=frame)
+    obj.keyframe_insert(data_path=prop, frame=frame)
 
 # World and soft cinematic lighting
 world=bpy.data.worlds.new("Deep blue bedtime sky") if not bpy.data.worlds else bpy.data.worlds[0]
