@@ -85,7 +85,7 @@ The original four drafts remain in Drive unchanged. Review the revised versions'
 ## 10. Supply canonical Eņģeļi bija aizņemti model sheets or approve an authorised free route
 
 - The canonical Fun Production Bible defines Rūdis, Buksis and Lucis and locks their silhouettes, wardrobe, proportions and voices.
-- The EP01 full MP4 is available as a visual reference, but no source model sheets, turnarounds or 3D model assets were found in the repository. The production bible itself says character concept art/turnarounds are blocked until image generation is available.
+- The EP01 full MP4 is available as a visual reference, but no source model sheets, turnarounds or 3D model assets were found in the repository or by exact-name searches for Rūdis, Buksis and Lucis in connected Drive. The production bible itself says character concept art/turnarounds are blocked until image generation is available.
 - The first EP02 draft was off-canon and has been replaced with a canon-aligned continuation. Do not render using invented substitute characters.
 - Owner can provide existing source model sheets/3D assets in the Studio Drive folder, or explicitly approve a genuinely free model-creation route when one is available. Do not use paid credits or paid subscriptions.
 - Canonical production bible: https://docs.google.com/document/d/15fDyEf2cXSDAlQ1TIfrHLJIPzcTYndPuMhOyRO60s1g/edit
