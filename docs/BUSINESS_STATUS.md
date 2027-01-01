@@ -968,3 +968,7 @@ STATUS CORRECTION — 2026-12-31 20:14 UTC
 
 ### Exact next action
 Poll Kid render run 53190788388. If successful, download its artifact, inspect sampled frames and full LV/RU/EN playback/metadata, record a QA report and keep it private pending adult review. Then use the Missing Blue screenplay as the next full-length Kid production candidate; do not claim a finished 4-minute episode until the complete master exists and passes QA.
+
+
+## Live Kid job-log fetch — 2027-01-01 19:58:02 UTC
+- Read-only GitHub action `fetch_workflow_job_logs` for job 164715422867 (run 53190788388) returned exact error `404 BlobNotFound` while the job remained in progress. This is GitHub log-blob unavailability, not a Blender render failure. No artifact was listed and no side effect occurred. Do not retry log retrieval until the run reaches a terminal state; continue polling the same run.
