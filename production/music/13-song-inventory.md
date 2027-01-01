@@ -24,7 +24,7 @@
 | 13 | Awaiting source | Not yet verified | Not located | Not checked | X |
 
 ## Files already located
-- [Rising Above.mp4](https://drive.google.com/file/d/1xtUsRuZfEPJ8D8NS67lF96CSTQFDIzaq/view) — video file, not confirmed as the original audio master.
+- [Rising Above.mp4](https://drive.google.com/file/d/1xtUsRuZfEPJ8D8NS67lF96CSTQFDIzaq/view) — 4:18.01 MP4, 824x1464 at 10fps, H.264 High, AAC stereo 48kHz at 194 kb/s. Full FFmpeg decode passed. It is a candidate source recording, not confirmed as the original audio master or rights-cleared. Independent cross-correlation confirms all four current teaser audio tracks match this file (correlation 0.9941–0.9943, best offsets 5–15 seconds).
 - [RISE ABOVE Reel v1](https://drive.google.com/file/d/1blwb3qwwa9_bAfCk2-oWThVSe1B9idkk/view) — existing teaser video; not the corrected audio-led teaser.
 - [Still Standing assets ZIP](https://drive.google.com/file/d/1qytMMrh0gtMcR0G4T2ab1SaiJWvj4SxX/view) — archive contains a short MP4 and thumbnail, not a verified master audio file.
 - Drive search on 29 Dec 2026 returned no audio-MIME files. This is a limitation of the searched Drive inventory, not proof that masters do not exist elsewhere.
