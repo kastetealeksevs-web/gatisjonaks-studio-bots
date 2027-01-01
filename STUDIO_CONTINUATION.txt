@@ -730,3 +730,8 @@ SESSION UPDATE — 2027-01-01 19:32 UTC
 - Fun EP02 was rewritten to canon (Rūdis, Buksis, Lucis) and script-audit tests passed. Model sheets/turnarounds remain absent; EP01 MP4 is only reference. Runtime needs owner confirmation: production bible says 6:05 pilot, available EP01 full file is 2:00.12.
 - Mechanic run 53186883421 remains in progress at Blender render; no artifact yet.
 - Next: poll Mechanic run; inspect final artifact after success. No publishing or paid tools.
+
+
+## RISE ABOVE source visual inspection — 2027-01-01 19:33 UTC
+- Sampled the 4:18.01 Drive candidate at 0s, 120s and 240s. The same still image and text layout persists; it is not a dynamic animated film. The AAC audio is the full 4:18 recording and matches all four teaser audio tracks.
+- The file may be the current full-song video, but it is not a premium cinematic visual asset and is not confirmed as the original audio master or rights-cleared. Do not treat it as the final release visual or publish it without owner confirmation.
