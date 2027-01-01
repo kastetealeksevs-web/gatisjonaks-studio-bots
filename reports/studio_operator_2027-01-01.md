@@ -66,3 +66,33 @@ Visual samples were extracted at 0/3/6/9/12/14s for LV1 and 0/7/14s for LV2/EN/R
 - Remote workbench initially returned `FileNotFoundError: [Errno 2] No such file or directory: 'ffprobe'`; installed the free `imageio-ffmpeg` package and used its bundled FFmpeg binary.
 - OpenCV import then failed with `libGL.so.1: cannot open shared object file`; recovered by using FFmpeg frame extraction and Pillow only.
 - Attempted to transfer the temporary analysis copy to the local container; `curl: (6) Could not resolve host: backend.composio.dev`. No local file was created; all media QA was completed in the remote sandbox instead. Drive originals were not changed.
+
+
+## Channel launch-package and reference-media audit — 2027-01-01 19:25 UTC
+
+Read-only Drive exports reviewed:
+- Music launch package: https://docs.google.com/document/d/1BjelZ3hvLrvBfAPDqIjww3b6QQP_-FggW99jyYKDIzc/edit
+- Fun launch package: https://docs.google.com/document/d/1NYFji69oh4M6iguQgH8gZsh1cZXhvXs5bwzfzLpzp0o/edit
+- Kid launch package: https://docs.google.com/document/d/11y0xx9BjMZwQhdDzylwBY6niClk5eVYvpuf2xrpmTfs/edit
+- Mechanic launch package: https://docs.google.com/document/d/1eejxEu798HfyMJLvwegbGAUU71Q62Lj3FOoXuJ_VAnw/edit
+
+### Release conflict / missing source
+- Music package (2026-12-26) says RISE ABOVE was already used on Instagram and should not be reposted; it lists STILL STANDING as the next release concept. This conflicts with the current execution plan's RISE ABOVE full-song release at 2027-01-02 18:00 Ireland unless the earlier use was only a teaser/snippet.
+- Drive searches by RISE name returned only MP4 teaser/Reel files. Searches for audio/mpeg and audio/wav returned no files; no named RISE ABOVE rights document was found.
+- This is an owner-only release gate: confirm the actual intended track, whether prior Instagram use was a snippet, the original master location, rights ownership/control, and exact distributor/release destination/metadata. No full song publication or release-readiness claim before confirmation.
+
+### Fun reference and queue alignment
+- Fun launch package distinguishes short-form “Rajona Protokols” from the premium flagship “Eņģeļi bija aizņemti”.
+- Existing EP01 full reference: ANGeLI_BIJA_AIZNEMTI_EP01_FULL_2MIN.mp4, 46,239,851 bytes, 2:00.12, 1280x720, 24fps, H.264 High, AAC stereo 48kHz; full FFmpeg decode succeeded.
+- EP01 short reference: 9,610,274 bytes, 15.00s, 1080x1920, 30fps, H.264 High, AAC stereo 48kHz; full decode succeeded.
+- Sampled EP01 frames show the established cinematic 3D cast and multi-scene visual language. The EP02 “Lucifera maiņas diena” brief is consistent with the premium flagship series. Added missing queue item fun-angel-ep02 as script_ready; recommended 16:9 master to match the verified full EP01, subject to final format lock.
+- No EP02 render exists.
+
+### Kid reference and full-episode choice
+- Kid launch package targets 2–4-year-old preschool stories at 2–4 minutes and 5–8-year-old stories at 4–6 minutes, with distinct age bands.
+- Existing “The Missing Blue” draft: 739,475 bytes, 16.00s, 720x1280, 30fps, H.264 Constrained Baseline, AAC stereo 96kHz; full decode succeeded. Sampled frames show a flat, simple graphic/2D style, not the premium soft-3D look specified for the new cloudlet story.
+- The best current full Kid episode candidate is “Mazais mākonis, kas pazaudēja lietu”: ages 3–5, 3:20–3:40 per language, 9:16 premium soft 3D, three separate LV/RU/EN voice tracks, no subtitles/on-screen text. The 30s bunny and 50–65s Moon scripts are short-form companions, not full episodes. Queue notes were updated accordingly.
+- No new Kid render exists.
+
+### Mechanic scope note
+- The Mechanic launch package's top priority is “Never Open a Hot Coolant Cap” (safety-first); the current “Turbo: kā gaiss nonāk motorā” render is a separate existing queue task. Continue the current Turbo render to completion, but do not conflate it with the launch package's coolant-safety priority.
