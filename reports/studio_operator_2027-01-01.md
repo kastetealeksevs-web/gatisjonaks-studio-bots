@@ -135,3 +135,8 @@ The production bible's EP01 cliffhanger has Lucis requesting two personal assist
 ### Additional tool recovery notes
 - Open-source faster-whisper installation completed, but local transcription failed with `open() got an unexpected keyword argument 'metadata_errors'`; no transcript was produced. Canonical Fun Production Bible supplied the authoritative cast instead.
 - First bulk cross-correlation attempt crashed the remote workbench while using full 15-second windows. Retried with 5-second, 2kHz windows; all four variants matched successfully. No Drive file was modified.
+
+
+## RISE ABOVE source visual inspection — 2027-01-01 19:33 UTC
+- Sampled the 4:18.01 Drive candidate at 0s, 120s and 240s. The same still image and text layout persists; it is not a dynamic animated film. The AAC audio is the full 4:18 recording and matches all four teaser audio tracks.
+- The file may be the current full-song video, but it is not a premium cinematic visual asset and is not confirmed as the original audio master or rights-cleared. Do not treat it as the final release visual or publish it without owner confirmation.
