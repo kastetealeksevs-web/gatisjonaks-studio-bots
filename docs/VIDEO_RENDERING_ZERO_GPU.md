@@ -77,3 +77,19 @@ Other routes checked:
 - Cloudflare Workers AI video models are third-party billable providers, not covered by the Workers Free 10,000-Neuron daily allocation. Example: FLUX 3 Video HD is $0.15/video; Gemini Omni output is $12 per 1M tokens. https://developers.cloudflare.com/ai/models/black-forest-labs/flux-3-video/ and https://developers.cloudflare.com/ai/models/google/gemini-omni-1-2-flash/ and https://developers.cloudflare.com/workers-ai/platform/pricing/
 
 Conclusion: no currently authorized, callable, zero-cost cloud route for full Fun/Kid episodes was found on 2027-01-01. Keep those items BLOCKED until an actual free generation route can be invoked without owner credentials, paid wallet use or a manual browser session. Continue with the existing free GitHub Actions Blender proof pipeline for short 3D prototypes, but do not claim a full episode from a short proof.
+
+
+## Additional free-route audit — 2027-01-01 19:42 UTC
+
+### ReelSDK
+- Public page claims 2 free no-sign-up shorts/day, 30–60s, 1080x1920, no card; after that $0.30/short. The free no-sign-up route offers six English voices and ten Spanish voices, not Latvian/Russian. It creates a finished slideshow-style short with AI pictures, voice, captions and music, not premium 3D animation. Source: https://reelsdk.com/best/ai-text-to-video-generators-no-sign-up/
+- Terms say users keep rights to inputs and outputs, and its music is CC0; files are deleted after 7 days and links are public to anyone who has them. API access requires Google sign-in and an API key; prepaid credit starts at $5, with a limited $0.50 free credit for the first 3 new accounts per IP/day. Sources: https://reelsdk.com/terms and https://reelsdk.com/privacy
+- No ReelSDK connector is available in authorized tools; the no-sign-up web form requires browser interaction, and the available browser wallet is negative. Do not use an undocumented endpoint or create a new account. Not currently callable in this automation.
+
+### IMA Studio
+- Landing page advertises free/no-card video generation, but also refers to free-trial eligibility and paid model credits. Source: https://imastudio.com/ai-video-generator
+- Terms retain user ownership but explicitly say AI output rights depend on law, Ima gives no guarantee of commercial suitability, and user is solely responsible for legal risk. Ima may use content in aggregated/anonymized form to improve services; public sharing grants additional promotional/display rights. Sources: https://imastudio.com/terms-and-conditions
+- This is not a sufficiently clear commercial-use/privacy basis for Gatisjonaks Studio's business content. Do not submit Studio scripts, characters or audio.
+
+### Conclusion
+No new authorized zero-cost route for full Fun/Kid episodes was found. ReelSDK is limited to short 30–60s English/Spanish slideshow-style videos and is not callable without browser interaction; IMA Studio's terms are too ambiguous for commercial Studio use. Keep the existing €0 constraint. Continue the GitHub Actions Blender proof pipeline for Mechanic, and do not claim a full episode from a short proof.
