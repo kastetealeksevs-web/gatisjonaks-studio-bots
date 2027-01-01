@@ -183,6 +183,7 @@ scene.render.resolution_percentage=100
 scene.render.fps=24
 scene.frame_start=1
 scene.frame_end=FRAMES-1
+scene.render.image_settings.media_type="VIDEO"
 scene.render.image_settings.file_format="FFMPEG"
 scene.render.ffmpeg.format="MPEG4"
 scene.render.ffmpeg.codec="H264"
