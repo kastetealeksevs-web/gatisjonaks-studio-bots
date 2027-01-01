@@ -696,3 +696,14 @@ SESSION UPDATE — 2027-01-01 19:25 UTC
 - Queue now 18 items (7 published, 9 script_ready, 2 idea). No new posts/revenue.
 - Mechanic run 53186883421 remains in progress at the Blender render step; no artifact or final QA yet.
 - Next: poll run 53186883421; after completion inspect the artifact and update its exact status. Keep all new assets private until QA and owner publication approval.
+
+
+SESSION UPDATE — 2027-01-01 19:29 UTC
+- Canonical Fun Production Bible v0.1 was found in connected Drive and read. It defines Rūdis, Buksis and Lucis; the EP01 cliffhanger has Lucis requesting two personal assistants and the portal pulling Rūdis/Buksis into the café.
+- The first EP02 draft was off-canon (Gabriels, Metatrons, Lucifer, Artis; unrelated studio-shift premise). Replaced it with a canon-aligned 5:30 episode “Divi palīgi, viena kafejnīca”, continuing the EP01 cliffhanger and matching the 5–7 minute target. Queue note updated. Do not use the previous draft.
+- No canonical character model sheets/turnarounds or 3D model assets are present in the repository; EP01 MP4 is only a visual reference. Exact model continuity remains blocked until source assets or an approved free model-creation route is available.
+- Music release conflict remains: RISE ABOVE already used on Instagram per 2026-12-26 launch package, while current plan schedules a 2027-01-02 full-song release; no original audio master or rights doc found in Drive. Owner confirmation required.
+- Fun and Kid actual renders remain 0. Kid full episode candidate is the 3:20–3:40 soft-3D cloudlet story, not the 30s/50–65s shorts.
+- Mechanic run 53186883421 remains in progress at the Blender render step. The queue update and Fun script correction triggered new Studio Bot Tests; inspect the latest test run after completion.
+- Evidence: reports/studio_operator_2027-01-01.md; canonical bible: https://docs.google.com/document/d/15fDyEf2cXSDAlQ1TIfrHLJIPzcTYndPuMhOyRO60s1g/edit
+- Next: verify latest Studio Bot Tests, then poll Mechanic run 53186883421. No publication or paid tool use.
