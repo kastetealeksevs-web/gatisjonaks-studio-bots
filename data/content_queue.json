@@ -167,7 +167,7 @@
           "publish_approved": false
         }
       ],
-      "production_note": "Four revised unpublished drafts uploaded to the Music Drive folder. All four passed full FFmpeg decode; stream metadata is 15s, 720x1280, 30fps H.264 High, AAC stereo 48kHz. Sampled-frame visual QA passed after mobile-width localized hooks were added without clipping and the release end card remained visible. Full human playback approval, final caption/privacy confirmation and owner publication gate remain pending. Full-song embargo remains until 2027-01-02 18:00 Ireland time.",
+      "production_note": "Four revised unpublished drafts uploaded to Drive. Independent full FFmpeg decode passed for all four: 15.00s, 720x1280, H.264 High, 30fps, AAC stereo 48kHz. Audio decode/level checks passed: LV1 peak -6.3 dB/RMS -22.9 dB; LV2 peak -6.7 dB/RMS -22.2 dB; EN and RU peak -6.3 dB/RMS -22.9 dB. Independent frame sampling: LV2 shows the strongest scene progression and passes sampled-frame layout; LV1/EN/RU repeat the central image and need visual revision for scene variation/lyric text size. Full human playback/listening, final caption/privacy confirmation and owner publication approval remain pending. All files remain private and unpublished; full-song embargo until 2027-01-02 18:00 Ireland.",
       "revised_draft_assets": [
         {
           "language": "lv",
@@ -182,7 +182,7 @@
           "video_codec": "H.264 High",
           "audio_codec": "AAC stereo 48 kHz",
           "technical_qa": "Full FFmpeg decode passed; 15.00s, 720x1280, 30fps, H.264 High, AAC stereo 48kHz. Mean audio -22.9 dB; peak -6.3 dB.",
-          "visual_review": "PASS on sampled frames: localized three-line hook fits mobile width without clipping; contrast panel is clear; release end card remains visible. Full human playback approval pending.",
+          "visual_review": "NEEDS_REVISION: independent 6-frame sampling (0/3/6/9/12/14s) found the same central image repeated through the middle and small lyric/body text; title and release end card remain visible. Full human playback/listening pending.",
           "publish_approved": false,
           "unpublished": true,
           "mean_audio_db": -22.9,
@@ -201,7 +201,7 @@
           "video_codec": "H.264 High",
           "audio_codec": "AAC stereo 48 kHz",
           "technical_qa": "Full FFmpeg decode passed; 15.00s, 720x1280, 30fps, H.264 High, AAC stereo 48kHz. Mean audio -22.2 dB; peak -6.7 dB.",
-          "visual_review": "PASS on sampled frames: localized three-line hook fits mobile width without clipping; contrast panel is clear; release end card remains visible. Full human playback approval pending.",
+          "visual_review": "PASS on sampled frames: title-to-hero-image-to-lightning end-card progression is visible; localized hook and release end card fit the frame. Some small body text remains; full human playback/listening pending.",
           "publish_approved": false,
           "unpublished": true,
           "mean_audio_db": -22.2,
@@ -220,7 +220,7 @@
           "video_codec": "H.264 High",
           "audio_codec": "AAC stereo 48 kHz",
           "technical_qa": "Full FFmpeg decode passed; 15.00s, 720x1280, 30fps, H.264 High, AAC stereo 48kHz. Mean audio -22.9 dB; peak -6.3 dB.",
-          "visual_review": "PASS on sampled frames: localized three-line hook fits mobile width without clipping; contrast panel is clear; release end card remains visible. Full human playback approval pending.",
+          "visual_review": "NEEDS_REVISION: independent sampling at 0/7/14s found the same central image repeated with limited scene variation and small lyric/body text; release date/time end card is visible. Full human playback/listening pending.",
           "publish_approved": false,
           "unpublished": true,
           "mean_audio_db": -22.9,
@@ -239,13 +239,25 @@
           "video_codec": "H.264 High",
           "audio_codec": "AAC stereo 48 kHz",
           "technical_qa": "Full FFmpeg decode passed; 15.00s, 720x1280, 30fps, H.264 High, AAC stereo 48kHz. Mean audio -22.9 dB; peak -6.3 dB.",
-          "visual_review": "PASS on sampled frames: localized three-line hook fits mobile width without clipping; contrast panel is clear; release end card remains visible. Full human playback approval pending.",
+          "visual_review": "NEEDS_REVISION: independent sampling at 0/7/14s found the same central image repeated with limited scene variation and small lyric/body text; release date/time end card is visible. Full human playback/listening pending.",
           "publish_approved": false,
           "unpublished": true,
           "mean_audio_db": -22.9,
           "peak_audio_db": -6.3
         }
-      ]
+      ],
+      "independent_review_2027_01_01": {
+        "reviewed_at": "2027-01-01 19:22 UTC",
+        "technical": "PASS: all four full FFmpeg decodes; 15s 720x1280 30fps H.264 High; AAC stereo 48kHz.",
+        "visual": {
+          "lv1": "NEEDS_REVISION: repeated central image and small lyric/body text.",
+          "lv2": "PASS on sampled frames: title, hero image and lightning end card; small body text remains.",
+          "en": "NEEDS_REVISION: repeated central image and small lyric/body text.",
+          "ru": "NEEDS_REVISION: repeated central image and small lyric/body text."
+        },
+        "audio": "PCM extraction confirmed 48kHz stereo, 15s; peaks -6.3 to -6.7 dB and RMS -22.2 to -22.9 dB. Subjective listening by owner remains pending.",
+        "publish": "NOT_APPROVED; private Drive drafts only."
+      }
     },
     {
       "id": "kid-bunny-counts-stars",
