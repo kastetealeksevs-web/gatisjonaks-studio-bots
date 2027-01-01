@@ -96,3 +96,15 @@ Read-only Drive exports reviewed:
 
 ### Mechanic scope note
 - The Mechanic launch package's top priority is “Never Open a Hot Coolant Cap” (safety-first); the current “Turbo: kā gaiss nonāk motorā” render is a separate existing queue task. Continue the current Turbo render to completion, but do not conflate it with the launch package's coolant-safety priority.
+
+
+## Fun canon correction — 2027-01-01 19:29 UTC
+
+Read the canonical Fun Production Bible v0.1 (27 Dec 2026): https://docs.google.com/document/d/15fDyEf2cXSDAlQ1TIfrHLJIPzcTYndPuMhOyRO60s1g/edit
+
+It defines only three principal characters for the current arc:
+- Rūdis — confident disaster, compact/broad, warm ivory uniform with cobalt accents.
+- Buksis — anxious operator, taller/narrower, pale-blue neat uniform.
+- Lucis — calm Devil, tallest, burgundy/charcoal coat, restrained movement.
+
+The production bible's EP01 cliffhanger has Lucis requesting two personal assistants; Rūdis and Buksis are pulled through the portal. The first EP02 draft in the repository used Gabriels, Metatrons, Lucifer and Artis and a disconnected studio-shift premise. That was a continuity error. It has been replaced with a canon-aligned 5:30 episode, “Divi palīgi, viena kafejnīca”, which starts immediately after the portal cliffhanger and advances the series arc. The queue item remains script_ready, not asset_ready. The canonical character model sheets/turnarounds are not available in the repository; the EP01 full MP4 is the only current visual reference, so exact model continuity remains a render blocker.
