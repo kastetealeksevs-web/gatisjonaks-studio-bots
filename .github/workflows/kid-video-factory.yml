@@ -1,0 +1,88 @@
+name: Kid Bunny Stars 3D Factory
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/kid-video-factory.yml"
+      - "production/render/kid_bunny_stars.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio-kid-bunny-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout Studio
+        uses: actions/checkout@v4
+      - name: Install free render and voice tools
+        run: |
+          timeout 8m sudo apt-get update -o Acquire::Retries=2 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20
+          if ! command -v blender >/dev/null 2>&1; then
+            timeout 32m sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends blender ffmpeg espeak-ng fonts-dejavu-core libegl1
+          else
+            sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg espeak-ng fonts-dejavu-core libegl1
+          fi
+          blender --version
+          ffmpeg -version | head -n 1
+          espeak-ng --version
+      - name: Render 30-second 3D bunny animation
+        env:
+          OUTPUT_DIR: output
+          RENDER_FRAMES: "720"
+        run: |
+          mkdir -p output
+          LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless blender -b -t 2 --python production/render/kid_bunny_stars.py
+          test -s output/kid-bunny-stars-visual.mp4
+          ffprobe -v error -show_entries format=duration,size -of json output/kid-bunny-stars-visual.mp4 > output/qa-visual.json
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path("output/kid-bunny-stars-visual.mp4")
+          q=json.loads(pathlib.Path("output/qa-visual.json").read_text())
+          assert p.stat().st_size > 100000, p.stat().st_size
+          assert 29.5 <= float(q["format"]["duration"]) <= 30.5, q
+          print("PASS: 30-second visual render",p.stat().st_size,"bytes")
+          PY
+      - name: Generate separate LV RU EN narration and mux
+        run: |
+          espeak-ng -v lv+f3 -s 125 -p 58 -a 165 -w output/voice-lv.wav "Oho! Cik daudz zvaigžņu! Es tās saskaitīšu. Viena, divas, trīs! Katra zvaigznīte mirdz debesīs. Kur jūs palikāt? Te jūs esat! Ar labu nakti, zvaigznītes. Lai jums skaisti sapņi."
+          espeak-ng -v ru+f3 -s 125 -p 58 -a 165 -w output/voice-ru.wav "Ого! Сколько звёзд! Я их сосчитаю. Раз, два, три! Каждая звёздочка сияет в небе. Куда вы спрятались? Вот вы где! Спокойной ночи, звёздочки. Пусть вам снятся добрые сны."
+          espeak-ng -v en-us+f3 -s 125 -p 58 -a 165 -w output/voice-en.wav "Wow! So many stars! I will count them. One, two, three! Every little star is shining in the sky. Where did you go? There you are! Good night, little stars. Have lovely dreams."
+          for lang in lv ru en; do
+            ffmpeg -hide_banner -loglevel error -y -i output/kid-bunny-stars-visual.mp4 -i "output/voice-${lang}.wav" \
+              -map 0:v:0 -map 1:a:0 -af "apad=pad_dur=30,aresample=48000,pan=stereo|c0=c0|c1=c0,loudnorm=I=-18:LRA=10:TP=-2" \
+              -t 30 -c:v copy -c:a aac -ar 48000 -ac 2 -b:a 160k -movflags +faststart "output/kid-bunny-stars-${lang}.mp4"
+            ffprobe -v error -show_entries stream=codec_type,width,height,avg_frame_rate,sample_rate,channels -show_entries format=duration,size -of json "output/kid-bunny-stars-${lang}.mp4" > "output/qa-${lang}.json"
+          done
+          python - <<'PY'
+          import json, pathlib
+          for lang in ("lv","ru","en"):
+              p=pathlib.Path(f"output/kid-bunny-stars-{lang}.mp4")
+              q=json.loads(pathlib.Path(f"output/qa-{lang}.json").read_text())
+              streams=q["streams"]
+              video=next(x for x in streams if x.get("codec_type")=="video")
+              audio=next(x for x in streams if x.get("codec_type")=="audio")
+              assert p.stat().st_size > 100000, (lang,p.stat().st_size)
+              assert (video["width"],video["height"])==(720,1280), (lang,video)
+              assert video["avg_frame_rate"]=="24/1", (lang,video)
+              assert audio["sample_rate"]=="48000" and audio["channels"]==2, (lang,audio)
+              assert 29.5 <= float(q["format"]["duration"]) <= 30.5, (lang,q)
+              print("PASS",lang,p.stat().st_size,"bytes",q["format"]["duration"],"seconds")
+          PY
+          for lang in lv ru en; do ffmpeg -v error -i "output/kid-bunny-stars-${lang}.mp4" -f null -; done
+          echo "PASS: full LV/RU/EN decode"
+          for mark in 1 5 10 15 20 25 29; do ffmpeg -hide_banner -loglevel error -y -ss "$mark" -i output/kid-bunny-stars-lv.mp4 -frames:v 1 "output/frame-lv-${mark}s.png"; done
+      - name: Upload Kid episode proof and QA
+        uses: actions/upload-artifact@v4
+        with:
+          name: gatisjonaks-kid-bunny-stars-3d-trilingual-30s
+          path: output/
+          if-no-files-found: error
+          retention-days: 14
