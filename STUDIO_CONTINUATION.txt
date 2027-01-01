@@ -754,3 +754,10 @@ SESSION UPDATE — 2027-01-01 19:34 UTC
 - Queue title/caption aligned to the new Fun script; queue remains 18 items (7 published, 9 script_ready, 2 idea).
 - Mechanic run 53186883421 remains in Blender render step; no artifact or final QA yet.
 - Next: poll Mechanic run and complete artifact QA if successful. No publishing or paid tools.
+
+
+## 2027-01-01 19:35 UTC — Public Svoij Putj Short reconciled
+- Public channel metadata confirms the Svoij Putj Short was uploaded 2027-01-01, is 15 seconds, and links to the existing full song. It was missing from the queue.
+- Added queue item music-svoij-putj-short-2027-01-01 with status published and direct URL https://www.youtube.com/shorts/5uJ71VuzgTo. No new post was created by this run.
+- Queue now: 19 items total — 8 published, 9 script_ready, 2 idea.
+- This Short promotes an existing track; it is not counted as a fourth original song.
