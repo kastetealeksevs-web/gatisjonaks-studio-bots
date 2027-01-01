@@ -122,3 +122,16 @@ The production bible's EP01 cliffhanger has Lucis requesting two personal assist
 - Canonical Fun Production Bible v0.1 gives the EP01 pilot screenplay a target runtime of 6:05 and the series target of 5–7 minutes.
 - The available file labelled ANGELI_BIJA_AIZNEMTI_EP01_FULL_2MIN.mp4 is only 2:00.12. The EP02 canon-aligned script is currently 5:30 to match the production bible, not the shorter available MP4.
 - Owner must confirm whether the 2-minute EP01 file is an abridged public cut or the actual final series runtime before the EP02 runtime is locked. Do not silently change the production-bible target or assume the short file is a full 6-minute episode.
+
+
+## RISE ABOVE candidate-source verification — 2027-01-01 19:32 UTC
+
+- Located the existing Drive file [Rising Above.mp4](https://drive.google.com/file/d/1xtUsRuZfEPJ8D8NS67lF96CSTQFDIzaq/view).
+- Metadata: 10,024,141 bytes; 4:18.01; 824x1464 at 10fps; H.264 High; AAC stereo 48kHz, 194 kb/s. Full FFmpeg decode passed.
+- Compared 5-second 2kHz mono windows using normalized cross-correlation. All four revised teaser audio streams match the candidate recording: LV1 0.99434 at 5.0s; LV2 0.99411 at 15.0s; EN 0.99434 at 5.0s; RU 0.99434 at 5.0s. This verifies that the teaser audio comes from the same recording, not that the MP4 is the original master or that rights are cleared.
+- No standalone WAV/MP3 master or named rights document was found. Keep the candidate and teaser drafts private until the owner confirms the source identity, rights and release destination.
+- The 2026-12-26 Music launch package's “already used on Instagram, do not repost” note may refer to a teaser, while the 2026-12-30–2027-01-02 Reels pack explicitly authorises teaser-only promotion before 2027-01-02 18:00 Ireland and prohibits the full song before then. Treat this as an owner confirmation point, not proof of a release conflict.
+
+### Additional tool recovery notes
+- Open-source faster-whisper installation completed, but local transcription failed with `open() got an unexpected keyword argument 'metadata_errors'`; no transcript was produced. Canonical Fun Production Bible supplied the authoritative cast instead.
+- First bulk cross-correlation attempt crashed the remote workbench while using full 15-second windows. Retried with 5-second, 2kHz windows; all four variants matched successfully. No Drive file was modified.
