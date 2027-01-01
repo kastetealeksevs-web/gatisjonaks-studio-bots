@@ -898,3 +898,8 @@ STATUS CORRECTION — 2026-12-31 20:14 UTC
 - Drive contains Rising Above.mp4, 4:18.01, 824x1464 at 10fps, H.264 High, AAC stereo 48kHz/194kbps; full decode passed.
 - All four revised teaser audio tracks match this candidate by normalized cross-correlation (0.9941–0.9943). This proves same-recording identity, not ownership or original-master status. No standalone WAV/MP3 master or rights document found.
 - Keep teaser drafts private until owner confirms the candidate recording, rights and release destination. The pre-release Reels pack permits teaser promotion only before 2027-01-02 18:00 Ireland; full song remains embargoed until then.
+
+
+## RISE ABOVE source visual inspection — 2027-01-01 19:33 UTC
+- Sampled the 4:18.01 Drive candidate at 0s, 120s and 240s. The same still image and text layout persists; it is not a dynamic animated film. The AAC audio is the full 4:18 recording and matches all four teaser audio tracks.
+- The file may be the current full-song video, but it is not a premium cinematic visual asset and is not confirmed as the original audio master or rights-cleared. Do not treat it as the final release visual or publish it without owner confirmation.
