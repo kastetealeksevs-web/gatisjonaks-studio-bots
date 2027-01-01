@@ -113,7 +113,7 @@ jobs:
               -vf "$vf" -map 0:v:0 -map 1:a:0 -af "apad=pad_dur=8,aresample=48000,pan=stereo|c0=c0|c1=c0,loudnorm=I=-16:LRA=11:TP=-1.5" \
               -t 8 -c:v libx264 -preset veryfast -crf 20 -c:a aac -ar 48000 -ac 2 -b:a 192k -movflags +faststart "output/turbo-air-power-${lang}.mp4"
             test -s "output/captions-${lang}.srt"
-            ffprobe -v error -show_entries stream=codec_type,width,height,avg_frame_rate -show_entries format=duration,size -of json "output/turbo-air-power-${lang}.mp4" > "output/qa-${lang}.json"
+            ffprobe -v error -show_entries stream=codec_type,width,height,avg_frame_rate,sample_rate,channels -show_entries format=duration,size -of json "output/turbo-air-power-${lang}.mp4" > "output/qa-${lang}.json"
           done
           python - <<'PY'
           import json, pathlib
