@@ -46,4 +46,4 @@
 - Publish only after owner approval for the destination account.
 
 ## Current conclusion
-The 13-slot catalogue framework is recorded, but the 13-title inventory is **not complete**. Two names are known (RISE ABOVE and MOTIVATION); 11 titles and all original masters still require source verification. The next required source is the actual Music channel's Videos/Shorts list or the owner's original track archive.
+The 13-slot catalogue framework is recorded, but the 13-title inventory is **not complete**. Two names are known (RISE ABOVE and MOTIVATION); 11 titles and their original masters still require source verification. RISE ABOVE has a 4:18 MP4 candidate in Drive and the four current teaser audio streams match it, but the file is not confirmed as the original master or rights-cleared. The next required source is owner confirmation of this candidate and the actual Music channel's Videos/Shorts list or original track archive.
