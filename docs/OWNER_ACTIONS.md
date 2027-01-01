@@ -95,3 +95,15 @@ The original four drafts remain in Drive unchanged. Review the revised versions'
 - Canonical Fun Production Bible v0.1 gives the EP01 pilot screenplay a target runtime of 6:05 and the series target of 5–7 minutes.
 - The available file labelled ANGELI_BIJA_AIZNEMTI_EP01_FULL_2MIN.mp4 is only 2:00.12. The EP02 canon-aligned script is currently 5:30 to match the production bible, not the shorter available MP4.
 - Owner must confirm whether the 2-minute EP01 file is an abridged public cut or the actual final series runtime before the EP02 runtime is locked. Do not silently change the production-bible target or assume the short file is a full 6-minute episode.
+
+
+## 11. Confirm the full 13-song catalogue source
+
+- A public metadata-only check of the exact channel https://www.youtube.com/@gatisjonak returned 2 music videos and 3 Shorts, not 13 public song uploads:
+  - Motivation (Official Music Video): https://www.youtube.com/watch?v=DPd8R_zH1z8
+  - Svoij Putj (Свой путь): https://www.youtube.com/watch?v=GyrFc2Kmw9U
+  - Svoij Putj Short: https://www.youtube.com/shorts/5uJ71VuzgTo
+  - RISE ABOVE. The chorus is coming: https://www.youtube.com/shorts/GkkcdFNaUyE
+  - RISE ABOVE — Something is coming | Full release January 2: https://www.youtube.com/shorts/Oj4NXJpv4zs
+- The two public playlists (“Favorites” and “sss”) contain mostly third-party music videos; they are not evidence of Gatisjonak-owned tracks and must not be counted in the catalogue.
+- Owner must confirm whether the remaining 10 of the reported 13 songs are private/unlisted, distributed to YouTube Music under another listing, or stored in an external archive. Provide exact titles and original masters through the supported source path; do not infer titles from playlists.
