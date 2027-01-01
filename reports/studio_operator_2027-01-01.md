@@ -161,3 +161,11 @@ The production bible's EP01 cliffhanger has Lucis requesting two personal assist
 ## Source-audio analysis recovery note — 2027-01-01 19:35 UTC
 - An optional PCM loudness/clipping measurement of the 4:18 candidate caused the remote workbench to crash before producing output. The workbench reported `WorkbenchCrashed` and loss of in-memory state. No Drive file was changed and no partial output was written to Drive.
 - No retry was made because the required identity check and full decode had already passed; subjective listening and detailed loudness analysis remain pending. Do not treat the absence of that optional measurement as audio approval.
+
+
+## Fun EP01 publication evidence check — 2027-01-01 19:36 UTC
+- The public Gatisjonaks Fun YouTube channel currently lists 4 videos and 6 Shorts, all unrelated Russian New Year/short-form titles; no Eņģeļi bija aizņemti EP01 is listed.
+- Public search for the exact EP01 title on YouTube/Instagram returned no results; TikTok profile extraction is unsupported by the metadata tool and the web index blocks TikTok. This does not prove the episode was never posted elsewhere, but no public URL was verified.
+- The private Drive MP4 (2:00.12, 1280x720, 24fps, H.264 High, AAC stereo 48kHz) full-decodes successfully. It is not publication evidence.
+- To comply with the no-unverified-publication rule, queue item fun-angel-ep01 was changed from published to script_ready, publication_status=UNVERIFIED, and a canon-derived EP01 brief was added. Existing MP4 remains a private draft reference.
+- Owner action: if EP01 was posted on Instagram/TikTok or another channel, provide the public URL and platform; only then restore published status. Queue now 19 items: 7 published, 10 script_ready, 2 idea.
