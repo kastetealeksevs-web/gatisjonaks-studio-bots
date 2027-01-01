@@ -2,7 +2,7 @@
 
 **Inventory state:** IN_PROGRESS / source verification required.
 **Owner-reported catalogue size:** 13 songs on the channel.
-**Verified named titles:** RISE ABOVE and MOTIVATION. MOTIVATION was recovered from prior owner conversation; the owner previously reported an audio fragment in the phone's Music folder, but that file is not accessible in the current project workspace. The exact titles of the other 11 songs and the original master files remain unverified.
+**Verified named titles:** RISE ABOVE, MOTIVATION, and Svoij Putj (Свой путь). A fresh public metadata-only listing of the exact channel https://www.youtube.com/@gatisjonak returned 2 music videos and 3 Shorts: Motivation (Official Music Video), Svoij Putj (Свой путь) | Gatisjonak Music, Svoij Putj Short, and two RISE ABOVE pre-release Shorts. The owner's reported catalogue size is 13, but 10 additional titles are not visible in the public Videos/Shorts listing and remain unverified; they may be private, unlisted or off-platform. Do not infer them from playlists.
 **Important:** Do not confuse the Gatisjonak Music channel with similarly named external artists. Do not import unrelated catalogue titles. Do not edit or replace pre-2020 videos.
 
 ## Track register
@@ -11,7 +11,7 @@
 |---:|---|---|---|---|---|
 | 01 | RISE ABOVE | Current Studio release campaign and Drive video asset | Master audio not independently located | Owner confirmation required | … rebuild teaser with actual master audio |
 | 02 | MOTIVATION | Recovered from prior owner conversation; owner previously reported an original audio fragment in the phone's Music folder | Master not supplied or independently located | Not checked | X |
-| 03 | Awaiting source | Not yet verified | Not located | Not checked | X |
+| 05 | Awaiting source | Not yet verified | Not located | Not checked | X |
 | 04 | Awaiting source | Not yet verified | Not located | Not checked | X |
 | 05 | Awaiting source | Not yet verified | Not located | Not checked | X |
 | 06 | Awaiting source | Not yet verified | Not located | Not checked | X |
