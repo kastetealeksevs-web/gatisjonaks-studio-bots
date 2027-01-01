@@ -62,3 +62,18 @@ The Space's published `agents.md` was fetched and inspected. It explicitly state
 4. Download the MP4 and place it in the Studio media workspace for codec, duration, resolution, aspect ratio, playback and visual QA.
 
 No API token, paid credit or subscription has been used. No generation has yet been performed, so no video asset is claimed as complete.
+
+
+## Fresh zero-cost route audit — 2027-01-01
+
+The earlier Wan 2.2 conclusion remains unchanged: the public Space is documented as free, but its API instructions require an owner HF token for the user's own quota. The current authorized Studio secrets do not expose an HF token, so no generation is attempted. The documented free quota is 2 minutes/day anonymous or 5 minutes/day on a free account; this is a small shared quota, not a production pipeline. See https://huggingface.co/docs/hub/spaces-zerogpu and https://huggingface.co/docs/hub/spaces-agents.
+
+Other routes checked:
+- Canva H3 Max: monthly AI quota exhausted; reset reported as 2027-01-20 UTC. No retry or paid upgrade.
+- Runway: connected Free workspace has 480 plan credits but no available video-generation model in the fresh model listing. Do not upgrade.
+- Google Gemini video API: Composio Instant tool is explicitly priced at $0.023/sec at 360p; no use.
+- Google Vids: official Google offer allows up to 25 AI video generations at no cost through 2027-01-31 for personal Google/Workspace accounts: https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/. However, the connected Google Drive integration has no Vids-create action. Current browser automation is metered and TinyFish wallet was read-only checked at -$2.288 USD with auto-reload unconfigured; do not use or top up.
+- Google Flow: official help lists 50 daily credits for non-subscribers, but only through the interactive Flow UI; no authorized free cloud-generation API is exposed in the connected tools. https://support.google.com/flow/answer/16526234?hl=en
+- Cloudflare Workers AI video models are third-party billable providers, not covered by the Workers Free 10,000-Neuron daily allocation. Example: FLUX 3 Video HD is $0.15/video; Gemini Omni output is $12 per 1M tokens. https://developers.cloudflare.com/ai/models/black-forest-labs/flux-3-video/ and https://developers.cloudflare.com/ai/models/google/gemini-omni-1-2-flash/ and https://developers.cloudflare.com/workers-ai/platform/pricing/
+
+Conclusion: no currently authorized, callable, zero-cost cloud route for full Fun/Kid episodes was found on 2027-01-01. Keep those items BLOCKED until an actual free generation route can be invoked without owner credentials, paid wallet use or a manual browser session. Continue with the existing free GitHub Actions Blender proof pipeline for short 3D prototypes, but do not claim a full episode from a short proof.
