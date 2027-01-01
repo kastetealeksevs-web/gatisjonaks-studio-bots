@@ -1,176 +1,185 @@
-# Gatisjonaks Fun EP02 — Divi palīgi, viena kafejnīca
+# Gatisjonaks Fun EP02 — Divi palīgi un viens espresso
 
-**Series:** Eņģeļi bija aizņemti  
-**Status:** revised canon-aligned screenplay; no render exists.  
-**Target runtime:** 5:30 (within the 5–7 minute production-bible target).  
-**Language:** Latvian master. English/Russian adaptations only after the Latvian timing and jokes are locked.  
-**Format:** 16:9 master, recommended to match the verified EP01 full master (1280x720, 24fps). A separate 9:16 cut-down may be created after the full master passes QA.  
-**Continuity source:** Gatisjonaks Fun Production Bible v0.1, 27 Dec 2026. EP02 begins immediately after EP01's cliffhanger: Lucis has requested two personal assistants and the portal pulls Rūdis and Buksis into the café.
+**Status:** canonical Latvian screenplay draft, aligned to the 27 Dec 2026 Production Bible. Not rendered, not QA-approved, not published.  
+**Target runtime:** 5:50–6:10.  
+**Continuity:** begins immediately after EP01 “Nepareizais pasūtījums” cliffhanger.  
+**Cast:** Rūdis, Buksis, Lucis, barista, two café customers, system voice. No replacement characters or redesigns.
 
-## Canonical character cast
+## Episode purpose
 
-- **Rūdis — the confident disaster:** compact, slightly top-heavy, warm ivory uniform with cobalt accents, crooked ID badge, expressive eyebrows, quick gestures, fast confident speech. He bluffs and over-explains but is not stupid.
-- **Buksis — the anxious operator:** taller and narrower than Rūdis, pale-blue neat uniform, careful hands, alert eyes, hesitant but precise voice. He notices details and tries to follow procedure.
-- **Lucis — the calm Devil:** tallest, elegant and composed, tailored burgundy/charcoal coat, restrained crimson detail, controlled expressions and economical movement. His humour comes from calm competence, not aggression.
-- **Barista and customers:** supporting human roles only. Keep designs original and visually secondary. Do not introduce a new recurring character in this episode.
+Rūdis and Buksis have fallen through the portal and become Lucis's requested personal assistants. Lucis gives them a simple first shift at the café. Rūdis tries to lead without listening; Buksis tries to follow procedure without understanding the real problem. Their competing systems turn a calm queue into a tiny bureaucratic disaster. Lucis demonstrates a simple method: listen, write, confirm, deliver. The clerks finally work together, but a new celestial dispatch alert hints that their “assistant” role may be more complicated than expected.
 
-Do not use Gabriels, Metatrons, Artis or a separate Lucifer character. The EP01 canon is Rūdis, Buksis and Lucis.
+## Canonical character and visual locks
 
-## Episode premise
+- **Rūdis:** compact, slightly top-heavy, forward-leaning, broad expressive hands; warm ivory celestial office uniform with saturated cobalt accents, crooked ID badge and one rolled sleeve; quick, restless movement, overconfident grin, expressive eyebrows. His halo shape and scale remain unchanged.
+- **Buksis:** taller and narrower than Rūdis, slightly hunched, long careful fingers, pale-blue neat office uniform, tidy collar and aligned badge; cautious reaches, tiny recoils, worried glances and delayed reactions.
+- **Lucis:** tallest, elegant, balanced, relaxed shoulders; tailored dark burgundy and charcoal coat with restrained crimson detail and small integrated horns; economical movement, controlled expressions and a restrained half-smile.
+- Preserve head/body ratios, eye spacing, clothing, accessories, height relationships and voice identities from EP01. Do not invent costume changes, extra fingers or new signature props.
+- The café is warm, lived-in and slightly imperfect. It must feel distinct from the luminous ivory/pale-gold/cool-blue celestial dispatch hall.
 
-Immediately after the EP01 cliffhanger, Rūdis and Buksis land in the café where Lucis has started working. Lucis calmly accepts them as his two assistants. He gives them one ordinary task: help the café serve its queue. Rūdis invents an elaborate celestial queue system, Buksis tries to apply it correctly, and the café becomes more chaotic. Buksis then notices a simple order-number mistake. Lucis uses the clerks' different strengths to restore order. The episode ends with a new celestial notice: the original request for two guardian angels is still unresolved, so the clerks cannot return home yet.
+## Scene 1 — The assistants arrive | 00:00–00:40
 
-## Scene plan
+**Shot 1 (00:00–00:08):** Continue from EP01's hard cut. The portal opens above the café counter. A slow-motion wide shot reveals Rūdis and Buksis tumbling out of the light. Lucis calmly steps aside with two cups in his hands.
 
-### Scene 1 — The assistants arrive (0:00–0:40)
-
-**Visual/action:** Continue from EP01's final portal shot. Rūdis and Buksis drop out of a small portal beside the café counter, landing in a stack of empty takeaway cups. Lucis calmly holds a tray and watches them. The barista pauses mid-order.
+**Shot 2 (00:08–00:18):** Rūdis lands behind the counter in a stack of napkins. Buksis lands sitting upright in an empty chair, still holding a dispatch form. A spoon rolls to a stop beside him.
 
 **Dialogue:**
-- Rūdis: “Es pieprasu oficiālu paskaidrojumu!”
-- Buksis: “Mēs laikam esam… piegādāti.”
-- Lucis: “Laipni lūgti. Jūs esat mani palīgi.”
-- Rūdis: “Es neesmu palīgs. Es esmu vecākais dispečers.”
-- Lucis: “Lieliski. Tad tu vari sākt ar krūzītēm.”
-- Buksis: “Vai ir instrukcija?”
-- Lucis: “Jā. Nesalauziet neko.”
+- RŪDIS: “Es pieprasu mīkstāku portālu!”
+- BUKSIS: “Es pieprasu portālu ar margām.”
+- LUCIS: “Lieliski. Abi esat ieradušies.”
+- RŪDIS: “Mēs neesam ieradušies. Mēs esam piespiedu kārtā piegādāti.”
+- LUCIS: “Tieši tā. Tagad jūs strādājat pie manis.”
 
-**Camera:** Wide café establishing shot, quick but controlled reaction close-ups, then a slow push-in on Lucis's calm face. Preserve the EP01 character silhouettes and proportions.
+**Shot 3 (00:18–00:40):** Barista stares at the two new arrivals. Lucis places the cups down without spilling a drop. Hold on Buksis slowly noticing that his badge is now upside down.
 
-### Scene 2 — One simple task (0:40–1:25)
+## Scene 2 — First instructions | 00:40–01:20
 
-**Visual/action:** Lucis points out the queue, the order slips and the pickup counter. The barista is overwhelmed but not in danger. Rūdis takes the instruction as a management appointment. Buksis carefully studies the order slips.
+**Shot 4 (00:40–00:52):** Medium three-shot behind the counter. Lucis points to the queue, the order slips and the pickup shelf. Keep the geography clear.
 
-**Dialogue:**
-- Lucis: “Palīdziet ar pasūtījumiem. Klausieties klientus. Neskarieties pie kases.”
-- Rūdis: “Skaidrs. Nepieciešama sistēma.”
-- Buksis: “Viņš teica klausīties klientus.”
-- Rūdis: “Tā ir sistēmas pirmā sadaļa.”
-- Barista: “Man tikai vajag, lai pasūtījumi nonāk pie pareizajiem cilvēkiem.”
-- Lucis: “Tas ir viss uzdevums.”
-
-**Camera:** Medium two-shot for Rūdis and Buksis, insert shots of order slips, then a calm close-up of Lucis. Let the pause after “Tas ir viss uzdevums” land.
-
-### Scene 3 — Rūdis improves the queue (1:25–2:15)
-
-**Visual/action:** Rūdis takes a stack of order slips and announces a “celestial priority protocol”. He assigns customers numbers, then sub-numbers, then priority categories. He uses his halo as a paper holder. The queue becomes harder to understand. Buksis tries to keep the numbers in order.
+**Shot 5 (00:52–01:08):** Rūdis straightens his badge and assumes a commanding stance. Buksis searches for a written procedure.
 
 **Dialogue:**
-- Rūdis: “No šī brīža mums ir trīs rindas: parastā, steidzamā un emocionāli steidzamā.”
-- Buksis: “Kā atšķiras steidzamā no emocionāli steidzamās?”
-- Rūdis: “Pēc sejas.”
-- Klients: “Es tikai gribēju vienu kafiju.”
-- Rūdis: “Tad jums ir vienkāršākais pieteikums.”
-- Buksis: “Bet jums ir numurs septiņi, nevis septiņi A.”
-- Rūdis: “A nozīmē autoritāte.”
+- LUCIS: “Trīs lietas. Klausieties klientu. Pierakstiet pasūtījumu. Pārbaudiet, kam tas paredzēts.”
+- RŪDIS: “Skaidrs. Es pārņemšu vadību.”
+- BUKSIS: “Vai ir veidlapa vadības pārņemšanai?”
+- LUCIS: “Nē.”
+- BUKSIS: “Tad šī maiņa jau ir ārpus procedūras.”
 
-**Visual gag:** Two customers receive the same number. Rūdis confidently declares this “shared priority”. Buksis sees the mistake but cannot get a word in.
+**Shot 6 (01:08–01:20):** Lucis gives them each one simple order slip. Rūdis holds his like an official decree. Buksis checks both sides for hidden instructions.
 
-**Camera:** Controlled lateral move along the queue, inserts of mismatched slips and reactions. Avoid frantic cutting.
+## Scene 3 — Rūdis reorganises the queue | 01:20–02:10
 
-### Scene 4 — Buksis notices the real problem (2:15–3:05)
-
-**Visual/action:** Buksis steps back and studies the original order slips. He notices that two orders have similar customer names but different receipt numbers. The drinks are ready; the pickup labels were swapped. He quietly points this out to the barista.
+**Shot 7 (01:20–01:34):** Rūdis steps in front of the queue and announces a new system. He creates imaginary priority levels based on how serious each customer looks.
 
 **Dialogue:**
-- Buksis: “Pagaidi. Te nav trīs dažādas rindas. Te ir divi sajaukti pasūtījumi.”
-- Barista: “Kā tu to zini?”
-- Buksis: “Pēc numuriem. Vārdi sakrīt, bet numuri ne.”
-- Rūdis: “Es arī to pamanīju.”
-- Buksis: “Tu tikko piešķīri vienam cilvēkam trīs prioritātes.”
-- Rūdis: “Es pamanīju ļoti plašā mērogā.”
+- RŪDIS: “No šī brīža rinda būs sakārtota. Pirmais līmenis: cilvēki ar svarīgu seju.”
+- KLIENTS 1: “Man vienkārši vajag kafiju.”
+- RŪDIS: “Tieši tā. Ļoti svarīgs gadījums.”
 
-**Camera:** Close-up on Buksis's finger tracing the receipt number, then a reaction shot of the barista. Keep the receipt text added in post and legible; do not generate readable UI text inside the artwork.
-
-### Scene 5 — Lucis gives them the right jobs (3:05–4:10)
-
-**Visual/action:** Lucis does not take over immediately. He gives Rūdis a simple task: keep the queue calm and explain the delay honestly. He gives Buksis the order slips and asks him to match numbers. Rūdis uses his charisma to calm the customers; Buksis sorts the orders. Lucis finishes the handover and checks the drinks.
+**Shot 8 (01:34–01:50):** Buksis tries to number the customers but writes the same number on three slips. He notices and tries to correct them, making the slips even less readable.
 
 **Dialogue:**
-- Lucis: “Rūdi, runā ar cilvēkiem. Buksi, pārbaudi numurus.”
-- Rūdis: “Beidzot uzdevums, kas atbilst manam statusam.”
-- Lucis: “Tu vari sākt ar atvainošanos.”
-- Rūdis (to customers): “Cienījamie klienti, ir notikusi neliela administratīva… kafijas situācija.”
-- Buksis: “Pasūtījums 14 ir gatavs. Pasūtījums 15 vēl tiek gatavots.”
-- Klients: “Paldies. Tagad vismaz saprotu, kas notiek.”
-- Lucis: “Redzat? Vienkārši.”
+- BUKSIS: “Lūdzu, nosauciet savu pasūtījuma numuru.”
+- KLIENTS 2: “Es vēl neko neesmu pasūtījis.”
+- BUKSIS: “Tad jums ir nulles numurs. Tas ir ļoti reti.”
 
-**Visual/action:** The queue starts moving. Rūdis stops inventing categories. Buksis hands each correct order to the correct customer. The barista smiles with relief.
+**Shot 9 (01:50–02:10):** The queue now has two “first” customers and one person waiting for a number that does not exist. Lucis watches for one quiet beat, then steps in.
 
-**Camera:** Smooth tracking along the counter, medium two-shot of the clerks cooperating, restrained push-in on Lucis as he sees the problem resolved.
+## Scene 4 — Lucis's four-step method | 02:10–03:05
 
-### Scene 6 — The first shift (4:10–5:05)
-
-**Visual/action:** The café is calm again. The barista offers the three a drink. Rūdis tries to claim it as an official celestial expense. Buksis asks whether a receipt is required. Lucis accepts the coffee and quietly reminds them they are still on duty.
+**Shot 10 (02:10–02:24):** Lucis gently moves Rūdis aside and takes one order. The camera holds on his calm eye contact and precise hand movements.
 
 **Dialogue:**
-- Barista: “Paldies. Bez jums man būtu bijis grūti.”
-- Rūdis: “Lūdzu. Mēs esam profesionāla komanda.”
-- Buksis: “Vai par kafiju jāiesniedz izdevumu atskaite?”
-- Lucis: “Nē. Šoreiz es samaksāšu.”
-- Rūdis: “Tātad mums ir arī darba labumi?”
-- Lucis: “Jums ir darbs.”
-- Buksis: “Tas nav gluži tas pats.”
-- Lucis: “Tieši tā.”
+- LUCIS: “Vārds?”
+- KLIENTS 1: “Anna.”
+- LUCIS: “Pasūtījums?”
+- KLIENTS 1: “Kapučīno. Bez cukura.”
+- LUCIS: “Atkārtoju: Anna, kapučīno bez cukura. Pareizi?”
+- KLIENTS 1: “Jā.”
+- LUCIS: “Tad pierakstām.”
 
-**Camera:** Warm medium-wide café shot, then small reaction close-ups. The comedy is dry and character-led, not loud.
+**Shot 11 (02:24–02:40):** Insert sequence: Lucis writes the name, drink and one clear note. He places the slip in a visible order lane. Buksis watches closely.
 
-### Scene 7 — The original mistake is still open (5:05–5:30)
-
-**Visual/action:** A small celestial notification appears on Lucis's phone or a discreet floating notice. The message says the original dispatch for two guardian angels is still unresolved. Rūdis and Buksis see it and exchange a worried look. Lucis calmly pockets the notice and returns to the counter.
+**Shot 12 (02:40–02:55):** Lucis asks Buksis to repeat the order. Buksis does so perfectly. Rūdis tries to interrupt, then notices nobody is confused.
 
 **Dialogue:**
-- Buksis: “Vai tas nozīmē, ka mēs varam doties mājās?”
-- Rūdis: “Lūdzu, pasaki, ka jā.”
-- Lucis: “Nē. Jūsu sākotnējais pasūtījums vēl nav izpildīts.”
-- Rūdis: “Bet mēs taču esam šeit!”
-- Lucis: “Jā. Un tagad jūs esat darbā.”
-- Buksis: “Cik ilgi?”
-- Lucis: “Līdz kļūda būs izlabota.”
-- Rūdis: “Es pieprasu pārsūdzību.”
-- Lucis: “Rinda ir tur.”
+- BUKSIS: “Anna. Kapučīno. Bez cukura.”
+- LUCIS: “Labi. Tagad pārbaudi, vai tas ir viņas.”
+- RŪDIS: “Bet kur palika prioritāšu sistēma?”
+- LUCIS: “Tā bija ļoti prioritāri jāatceļ.”
 
-**Final visual punchline:** Lucis points calmly to the café queue. Rūdis looks at the line, then at Buksis. Hard cut to black on a quiet celestial notification ping.
+**Shot 13 (02:55–03:05):** A customer smiles as the correct cup reaches the pickup shelf. The queue begins moving again.
 
-**End card:** “EŅĢEĻI BIJA AIZŅEMTI — EP02” / “Turpinājums sekos”.
+## Scene 5 — Delivery chaos | 03:05–04:10
 
-## Audio and Music-channel integration rules
+**Shot 14 (03:05–03:20):** Rūdis volunteers to deliver drinks. He carries two cups with exaggerated confidence, elbows out, moving too quickly.
 
-- Dialogue is the priority. Record clean Latvian dialogue first, then time animation to the performance.
-- Rūdis: energetic mid-range voice, quick rhythm and confident emphasis; never sound stupid.
-- Buksis: slightly lighter, hesitant voice, precise diction and nervous pauses; keep him intelligible.
-- Lucis: low-mid register, warm controlled delivery, dry timing and clean pauses.
-- Never imitate a real person's voice without permission.
-- Use only original Studio-created ambience and foley or assets with verified rights.
-- The production bible suggests a short theme based on “Rising Above”, but the source master and rights are not currently verified. Do not use that track until the owner confirms the source and rights. If no approved Music asset is available, use dialogue and original minimal ambience only.
-- Keep dialogue clearly above ambience. No stock music, external sound libraries or platform audio.
+**Shot 15 (03:20–03:35):** Buksis reads the slips aloud but mixes up the names because he has written them on the wrong side. Rūdis hands a tea to the cappuccino customer and a cappuccino to the tea customer.
 
-## Visual direction
+**Dialogue:**
+- KLIENTS 1: “Es pasūtīju kapučīno.”
+- RŪDIS: “Jā. Šis ir kapučīno ar tējas perspektīvu.”
+- BUKSIS: “Tas nav nekāds dzēriens.”
+- RŪDIS: “Vēl nav. Bet mēs esam pionieri.”
 
-Premium original 3D feature-animation aesthetic: dimensional characters, readable silhouettes, nuanced skin/fabric shading, expressive eyes, physically coherent lighting, soft atmospheric depth and motivated camera movement. Preserve the exact EP01 character designs, head-to-body ratios, eye spacing, wardrobe colours, accessories, height relationships and voice identities. Rūdis is shorter and broader than Buksis; Buksis is taller and narrow; Lucis is tallest and composed. Use the same café continuity established in EP01. No random costume changes, extra fingers, shifting facial features, inconsistent props or unexplained lighting changes.
+**Shot 16 (03:35–03:52):** Lucis stops the handover before anyone drinks. He checks the slips and cups, then swaps them correctly. No spill, no danger, just a clean visual gag.
 
-**Format recommendation:** 16:9 full master to match EP01. Optional 9:16 excerpts only after the full master passes QA.
+**Dialogue:**
+- LUCIS: “Vispirms pārbaudi vārdu. Tad dzērienu. Tad nodod.”
+- RŪDIS: “Es pārbaudīju.”
+- BUKSIS: “Tu pārbaudīji, vai vāciņš ir uzlikts.”
+- RŪDIS: “Tas arī ir svarīgi.”
 
-## Caption draft
+**Shot 17 (03:52–04:10):** Lucis gives each clerk one clear task. Buksis handles slips; Rūdis carries one cup at a time. Their work becomes noticeably calmer.
 
-Lucis dabūja divus palīgus. Kafejnīca to vēl nezina. 😈 #EngeliBijaAiznemti #GatisjonaksFun #Animacija
+## Scene 6 — The first successful shift | 04:10–05:10
 
-## Publication gate
+**Shot 18 (04:10–04:24):** A short visual montage: Buksis listens and writes; Rūdis checks the name before carrying the cup; Lucis prepares drinks. Keep camera movement motivated and preserve character silhouettes.
 
-- [ ] Rūdis, Buksis and Lucis match the canonical production bible and EP01 models.
-- [ ] Episode starts directly after EP01's portal cliffhanger.
-- [ ] Final runtime is 5–7 minutes; target 5:30.
-- [ ] Full master is 16:9 and visually matches EP01; any 9:16 cut-down is a separate export.
-- [ ] Every scene has actual character and camera movement; no still-image slideshow.
-- [ ] Latvian dialogue timing, pronunciation, lip sync, acting and continuity pass.
-- [ ] All generated/recorded voices are original or properly authorised.
-- [ ] Music and sound effects use only verified original Studio assets; otherwise omit music.
-- [ ] Full MP4 playback, audio mix, frame continuity, readable post-production text and final metadata pass QA.
-- [ ] Keep private until the owner approves the exact publication and account/channel destination.
+**Shot 19 (04:24–04:40):** The queue clears. The barista looks at the now-organised counter, surprised.
 
-## Open blockers
+**Dialogue:**
+- BARISTA: “Jūs abi… patiesībā palīdzējāt.”
+- BUKSIS: “Mēs izpildījām četrus soļus.”
+- RŪDIS: “Un es izveidoju sistēmu.”
+- BUKSIS: “Tu atcēli savu sistēmu.”
+- RŪDIS: “Tā bija ļoti elastīga sistēma.”
 
-- The previous EP02 draft used non-canonical names (Gabriels, Metatrons, Lucifer, Artis) and an unrelated studio-shift premise. It has been replaced with a canon-aligned continuation.
-- No final character model sheets or turnarounds are available in the repository; the EP01 full master is the current visual reference.
-- No free callable cloud video-generation route is currently available. No render exists.
-- The original “Rising Above” theme source and rights remain unverified; do not use it.
+**Shot 20 (04:40–04:55):** Lucis gives them each a simple apron. Rūdis looks offended by the uniform; Buksis checks whether the badge is straight.
+
+**Dialogue:**
+- LUCIS: “Jūs varat palikt. Vismaz līdz maiņas beigām.”
+- RŪDIS: “Mēs esam debesu biroja darbinieki.”
+- LUCIS: “Šeit jums būs jāiemācās strādāt ar cilvēkiem.”
+- BUKSIS: “Vai cilvēkiem ir instrukcija?”
+- LUCIS: “Nē. Tāpēc klausāmies.”
+
+**Shot 21 (04:55–05:10):** Lucis turns to serve the next customer. Rūdis and Buksis exchange a glance and, for once, start the next task without arguing.
+
+## Scene 7 — A new dispatch alert | 05:10–05:55
+
+**Shot 22 (05:10–05:25):** The café is calm. A faint celestial notification chime comes from the dispatch form Buksis still carries. The paper lights up with a small official seal.
+
+**Shot 23 (05:25–05:38):** Close on the notice. Add readable text in post-production only: “JAUNS PASŪTĪJUMS: DIVI SARGEŅĢEĻI UZ ZEMI.” Buksis reads it twice.
+
+**Dialogue:**
+- BUKSIS: “Rūdi… mums ir jauns pasūtījums.”
+- RŪDIS: “Lieliski. Šoreiz es neko nespiedīšu.”
+- LUCIS: “Tu to teici arī iepriekš.”
+- RŪDIS: “Un šoreiz es to domāju.”
+
+**Shot 24 (05:38–05:55):** Lucis calmly takes the form. He looks at the two clerks, then at the portal icon. A small, knowing half-smile. Cut to the café door as a soft portal glow appears behind the frosted glass.
+
+**Final dialogue:**
+- LUCIS: “Tad laikam mums būs jāapmāca nākamie.”
+- BUKSIS: “Mēs paši vēl neesam pabeiguši apmācību.”
+- RŪDIS: “Tieši tāpēc mums vajag palīgus.”
+
+**End card:** “GATISJONAKS FUN — EP02: DIVI PALĪGI UN VIENS ESPRESSO” / “Turpinājums sekos”.
+
+## Audio and Music integration
+
+- Dialogue first. Use original Latvian voice recordings or authorised generated voices; never imitate a real person.
+- Keep Rūdis energetic and confident, Buksis hesitant but precise, Lucis measured and dry. Preserve the voice identities established in EP01.
+- Use only an approved original track from the Gatisjonak Music catalogue after the master and usage permission are verified. The production bible's “Rising Above” theme is only a candidate, not an automatic approval.
+- If no approved Music track is confirmed, omit music. Do not add stock music, external sound libraries or unapproved generated effects.
+- Original foley may be recorded for paper, cups, footsteps, counter activity and the portal. Keep it below dialogue.
+- The café must sound warm and natural; the celestial notification motif should match EP01.
+
+## Production and QC gates
+
+1. Confirm the existing EP01 character models/turnarounds and lock Rūdis, Buksis and Lucis before final animation. Do not invent replacement designs.
+2. Build an animatic with temporary timing for the 24 shots; preserve the EP01 cliffhanger continuity.
+3. Use the existing café location and props where available; do not introduce unexplained visual changes.
+4. Record/authorised-generate the Latvian dialogue and time the animation to the actual performances.
+5. Render complete 5:50–6:10 master with actual character movement and motivated camera motion. No still-image slideshow.
+6. Review all shots for character continuity, hand/finger integrity, facial drift, readable post-produced text, lip-sync, dialogue clarity, sound rights and complete MP4 playback.
+7. Create short promotional excerpts only after the full episode passes QA.
+8. Keep unpublished until the full episode passes QA and Gatis gives publication approval.
+
+## Current blockers
+
+- The canonical Production Bible is in Google Drive, but no approved front/side/three-quarter/back model sheets were found in the repository or the Drive searches performed on 2027-01-01. Existing EP01 MP4s are reference material, not editable model files.
+- A 30-second EP01 clip and a 2-minute EP01 file exist in Drive, but they do not prove that the EP02 models are available as reusable assets.
+- No approved Music master has yet been confirmed for this episode.
+- Full render and publication remain blocked until model continuity and audio permissions are verified.
