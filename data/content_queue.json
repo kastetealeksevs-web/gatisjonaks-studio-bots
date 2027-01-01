@@ -58,7 +58,8 @@
       ],
       "asset_path": "",
       "publish_approved": false,
-      "production_brief": "production/kid/meness-seko.md"
+      "production_brief": "production/kid/meness-seko.md",
+      "production_note": "50–65-second 9:16 educational short about perspective, not a full episode. Latvian master; factual explanation reviewed in the production brief. No render yet; free cloud generation route unavailable."
     },
     {
       "id": "mechanic-first-concept",
@@ -275,7 +276,7 @@
       "asset_path": "",
       "publish_approved": false,
       "production_brief": "production/kid/zakis-skaita-zvaigznes.md",
-      "production_note": "30 sec 9:16; four 8-sec Flow clips with final clip trimmed to 6 sec; separate LV/RU/EN voice tracks; no subtitles."
+      "production_note": "30-second 9:16 short-form companion for ages 3–5, not a full episode. Three separate LV/RU/EN audio versions; no subtitles. No render yet; free cloud generation route unavailable."
     },
     {
       "id": "music-13-song-teaser-framework",
@@ -346,7 +347,8 @@
       ],
       "asset_path": "",
       "publish_approved": false,
-      "production_brief": "production/kid/mazais-makonis-3valodas-3min.md"
+      "production_brief": "production/kid/mazais-makonis-3valodas-3min.md",
+      "production_note": "Primary full Kid episode candidate per the launch package: ages 3–5, 3:20 target per language, 9:16 premium soft 3D, three separate LV/RU/EN voice tracks, no subtitles/on-screen text. No render yet; free cloud generation route unavailable."
     },
     {
       "id": "mechanic-coolant-3min-trilingual",
@@ -531,6 +533,25 @@
         "Instagram": "https://www.instagram.com/reel/DhhBZDavD06/"
       },
       "verification_note": "Public Instagram Reel verified from connected account media listing on 2026-12-29."
+    },
+    {
+      "id": "fun-angel-ep02",
+      "channel": "Gatisjonaks Fun",
+      "series": "Eņģeļi bija aizņemti",
+      "title": "Eņģeļi bija aizņemti | 2. sērija: Lucifera maiņas diena",
+      "language": "lv",
+      "status": "script_ready",
+      "caption": "Luciferam uzticēja vienu mierīgu maiņu. Kļūda. 😈",
+      "hashtags": [
+        "EņģeļiBijaAizņemti",
+        "GatisjonaksFun",
+        "Animācija",
+        "LatvianComedy"
+      ],
+      "asset_path": "",
+      "publish_approved": false,
+      "production_brief": "production/fun/engeli-ep02.md",
+      "production_note": "4–5 min premium 3D flagship episode. Reuse EP01 cast and character designs; 16:9 is recommended to match the verified 2:00.12 EP01 full master. Final format and voice/music rights must be locked before render. No render yet; free cloud generation route unavailable."
     }
   ]
 }
