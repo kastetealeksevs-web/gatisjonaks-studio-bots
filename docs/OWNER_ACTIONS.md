@@ -85,7 +85,7 @@ The original four drafts remain in Drive unchanged. Review the revised versions'
 ## 10. Supply canonical Eņģeļi bija aizņemti model sheets or approve an authorised free route
 
 - The canonical Fun Production Bible defines Rūdis, Buksis and Lucis and locks their silhouettes, wardrobe, proportions and voices.
-- The EP01 full MP4 is available as a visual reference, but no source model sheets, turnarounds or 3D model assets were found in the repository or by exact-name searches for Rūdis, Buksis and Lucis in connected Drive. The production bible itself says character concept art/turnarounds are blocked until image generation is available.
+- The EP01 full MP4 is available as a visual reference, but no source model sheets, turnarounds or 3D model assets were found in the repository or by exact-name searches for Rūdis, Buksis and Lucis in connected Drive. The production bible itself says character concept art/turnarounds are blocked until image generation is available. The EP02 screenplay was rewritten on 2027-01-01 to follow the canonical Rūdis/Buksis/Lucis cast and EP01 cliffhanger; the non-canonical legacy draft is archived under production/fun/archive/.
 - The first EP02 draft was off-canon and has been replaced with a canon-aligned continuation. Do not render using invented substitute characters.
 - Owner can provide existing source model sheets/3D assets in the Studio Drive folder, or explicitly approve a genuinely free model-creation route when one is available. Do not use paid credits or paid subscriptions.
 - Canonical production bible: https://docs.google.com/document/d/15fDyEf2cXSDAlQ1TIfrHLJIPzcTYndPuMhOyRO60s1g/edit
@@ -93,7 +93,7 @@ The original four drafts remain in Drive unchanged. Review the revised versions'
 
 ## Fun EP01 runtime confirmation — 2027-01-01 19:31 UTC
 - Canonical Fun Production Bible v0.1 gives the EP01 pilot screenplay a target runtime of 6:05 and the series target of 5–7 minutes.
-- The available file labelled ANGELI_BIJA_AIZNEMTI_EP01_FULL_2MIN.mp4 is only 2:00.12. The EP02 canon-aligned script is currently 5:30 to match the production bible, not the shorter available MP4.
+- The available file labelled ANGELI_BIJA_AIZNEMTI_EP01_FULL_2MIN.mp4 is only 2:00.12. The EP02 canon-aligned script now targets 5:50–6:10 and a 16:9 master, within the production bible's 5–7 minute episode range, not the shorter available MP4.
 - Owner must confirm whether the 2-minute EP01 file is an abridged public cut or the actual final series runtime before the EP02 runtime is locked. Do not silently change the production-bible target or assume the short file is a full 6-minute episode.
 
 
@@ -121,3 +121,12 @@ The original four drafts remain in Drive unchanged. Review the revised versions'
 - Public Gatisjonaks Fun channel @gatisjonaksFun currently exposes 4 videos and 6 Shorts; sampled titles are Russian-language New Year/short-form content. No Latvian Eņģeļi bija aizņemti EP01 is visible.
 - This may be a language/brand mismatch or a different channel than the intended Latvian Fun destination. Do not publish the Latvian EP02 to this channel until the owner confirms the correct channel/account and language strategy.
 - The private EP01 Drive file remains a draft reference; no public publication URL has been verified.
+
+
+## 13. Confirm Kid “The Missing Blue” source design and music
+
+- The connected Kid Launch Package identifies “The Missing Blue” as the priority 4-minute pilot for ages 5–8, with Rabbit and Bird, English narration, captions and original gentle instrumental: https://docs.google.com/document/d/11y0xx9BjMZwQhdDzylwBY6niClk5eVYvpuf2xrpmTfs/edit
+- Two existing private Drive drafts were found: [Enhanced v1](https://drive.google.com/file/d/1FJn6biKtGyvrCUEmmAJNydoliB27Wdlj/view) and [original](https://drive.google.com/file/d/11eJr1xj-cCB2ryJEeW1ru7nSna9Rf2J9/view). Drive metadata reports each as 15.999 seconds, 720×1280 portrait. This conflicts with the launch document's description of a 10-second landscape draft.
+- Owner should confirm whether these two files establish the canonical Rabbit/Bird appearance and whether the full 4-minute master should be 16:9. The current 4-minute script is in production/kid/missing-blue.md. No approved model sheets were found in the searched Kid Drive folder.
+- The Music folder search found no separate audio master (WAV/MP3) for an approved gentle Kid track. The files named RISE_ABOVE are video teasers/reels; the Music launch package says the track has already been used on Instagram. Do not repurpose it as a new release without a rights/use decision.
+- Keep all Kid drafts private until the character reference, music source, age suitability and Made for Kids settings are reviewed. Do not publish without full playback QA and owner approval.
