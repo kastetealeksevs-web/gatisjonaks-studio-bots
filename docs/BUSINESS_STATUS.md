@@ -856,3 +856,10 @@ STATUS CORRECTION — 2026-12-31 20:14 UTC
 - Satura rinda: 17 ieraksti, 7 published, 8 script_ready, 2 idea. Šajā sesijā nav jaunu publicējumu vai ieņēmumu.
 - Pilna pierādījumu atskaite: [reports/studio_operator_2027-01-01.md](../reports/studio_operator_2027-01-01.md).
 - Nākamā darbība: pārbaudīt run 53186883421 un lejupielādēt artefaktu tikai pēc success; izpildīt pilnu FFmpeg un 9 kadru vizuālo QA. 8 sekunžu proof nedrīkst uzdot par pilnu Mechanic epizodi.
+
+
+## 2027-01-01 19:24 UTC — Music independent QA and Mechanic retry
+- RISE ABOVE four private teaser drafts were downloaded read-only from Drive and independently full-decoded. All four are 15s, 720x1280, H.264 High, 30fps, AAC stereo 48kHz. Peak audio -6.3 to -6.7 dBFS; RMS -22.2 to -22.9 dBFS.
+- Sampled visual review: LV2 has the best scene progression and passes sampled layout; LV1/EN/RU need revision due to repeated central image and small lyric/body text. Full owner playback/listening and exact posting approval remain pending. No file was overwritten or published.
+- Mechanic replacement run 53186883421 is still rendering after dependency installation; no artifact or final QA yet.
+- Evidence: [studio_operator_2027-01-01.md](../reports/studio_operator_2027-01-01.md). Queue and owner checklist now include the independent QA results.
