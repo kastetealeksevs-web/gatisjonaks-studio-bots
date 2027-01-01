@@ -83,7 +83,7 @@ This is a moving animated short film with continuous action, character acting, e
 - [ ] Owner approves final export and publication separately.
 
 ## Current blockers and next action
-1. A 4:18 Drive file named Rising Above.mp4 is located and its AAC audio matches all four revised teaser audio streams by normalized cross-correlation (0.9941–0.9943). It is only a candidate source recording, not confirmed as the original master or rights-cleared. The standalone WAV/MP3 master and rights evidence remain missing. Owner must confirm the source identity and permissions before any new audio edit; do not invent lyrics or substitute another song.
+1. A 4:18 Drive file named Rising Above.mp4 is located and its AAC audio matches all four revised teaser audio streams by normalized cross-correlation (0.9941–0.9943). Sampled frames at 0s, 120s and 240s show a repeated static image/text layout, not a dynamic cinematic music video. It is only a candidate source recording, not confirmed as the original master or rights-cleared. The standalone WAV/MP3 master and rights evidence remain missing. Owner must confirm the source identity and permissions before any new audio edit; do not invent lyrics or substitute another song.
 2. No finished animated MP4 is attached to this repository. A script is not a rendered film.
 3. Production tool and free rendering path must be confirmed before committing to a render. Do not start a paid plan or spend money.
 4. Astro prepares the animation/shot pipeline and a low-resolution proof render; ChatGPT reviews the scene/story/continuity evidence. Final publication waits for Gatis.
