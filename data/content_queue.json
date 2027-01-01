@@ -168,7 +168,7 @@
           "publish_approved": false
         }
       ],
-      "production_note": "Four revised unpublished drafts uploaded to Drive. Independent full FFmpeg decode passed for all four: 15.00s, 720x1280, H.264 High, 30fps, AAC stereo 48kHz. Audio decode/level checks passed: LV1 peak -6.3 dB/RMS -22.9 dB; LV2 peak -6.7 dB/RMS -22.2 dB; EN and RU peak -6.3 dB/RMS -22.9 dB. Independent frame sampling: LV2 shows the strongest scene progression and passes sampled-frame layout; LV1/EN/RU repeat the central image and need visual revision for scene variation/lyric text size. Full human playback/listening, final caption/privacy confirmation and owner publication approval remain pending. All files remain private and unpublished; full-song embargo until 2027-01-02 18:00 Ireland.",
+      "production_note": "Four revised unpublished drafts uploaded to Drive. Independent full FFmpeg decode passed for all four: 15.00s, 720x1280, H.264 High, 30fps, AAC stereo 48kHz. Audio decode/level checks passed: LV1 peak -6.3 dB/RMS -22.9 dB; LV2 peak -6.7 dB/RMS -22.2 dB; EN and RU peak -6.3 dB/RMS -22.9 dB. Independent frame sampling: LV2 shows the strongest scene progression and passes sampled-frame layout; LV1/EN/RU repeat the central image and need visual revision for scene variation/lyric text size. Full human playback/listening, final caption/privacy confirmation and owner publication approval remain pending. All files remain private and unpublished; full-song embargo until 2027-01-02 18:00 Ireland. Audio identity check: all four teaser tracks match the 4:18 Drive candidate Rising Above.mp4 by normalized cross-correlation (0.9941–0.9943); owner must still confirm source/master status and rights.",
       "revised_draft_assets": [
         {
           "language": "lv",
@@ -257,7 +257,34 @@
           "ru": "NEEDS_REVISION: repeated central image and small lyric/body text."
         },
         "audio": "PCM extraction confirmed 48kHz stereo, 15s; peaks -6.3 to -6.7 dB and RMS -22.2 to -22.9 dB. Subjective listening by owner remains pending.",
-        "publish": "NOT_APPROVED; private Drive drafts only."
+        "publish": "NOT_APPROVED; private Drive drafts only.",
+        "audio_identity": {
+          "candidate_file": "Rising Above.mp4",
+          "drive_file_id": "1xtUsRuZfEPJ8D8NS67lF96CSTQFDIzaq",
+          "duration_seconds": 258.01,
+          "video": "824x1464, 10fps, H.264 High",
+          "audio": "AAC stereo 48kHz, 194kbps",
+          "full_decode": "PASS",
+          "teaser_match": {
+            "LV1": {
+              "offset_seconds": 5,
+              "correlation": 0.99434
+            },
+            "LV2": {
+              "offset_seconds": 15,
+              "correlation": 0.99411
+            },
+            "EN": {
+              "offset_seconds": 5,
+              "correlation": 0.99434
+            },
+            "RU": {
+              "offset_seconds": 5,
+              "correlation": 0.99434
+            }
+          },
+          "rights_status": "NOT VERIFIED; owner confirmation required"
+        }
       }
     },
     {
