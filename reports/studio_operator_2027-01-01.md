@@ -156,3 +156,8 @@ The production bible's EP01 cliffhanger has Lucis requesting two personal assist
 - Added queue item music-svoij-putj-short-2027-01-01 with status published and direct URL https://www.youtube.com/shorts/5uJ71VuzgTo. No new post was created by this run.
 - Queue now: 19 items total — 8 published, 9 script_ready, 2 idea.
 - This Short promotes an existing track; it is not counted as a fourth original song.
+
+
+## Source-audio analysis recovery note — 2027-01-01 19:35 UTC
+- An optional PCM loudness/clipping measurement of the 4:18 candidate caused the remote workbench to crash before producing output. The workbench reported `WorkbenchCrashed` and loss of in-memory state. No Drive file was changed and no partial output was written to Drive.
+- No retry was made because the required identity check and full decode had already passed; subjective listening and detailed loudness analysis remain pending. Do not treat the absence of that optional measurement as audio approval.
