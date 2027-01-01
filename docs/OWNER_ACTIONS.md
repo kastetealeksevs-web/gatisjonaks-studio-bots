@@ -89,3 +89,9 @@ The original four drafts remain in Drive unchanged. Review the revised versions'
 - The first EP02 draft was off-canon and has been replaced with a canon-aligned continuation. Do not render using invented substitute characters.
 - Owner can provide existing source model sheets/3D assets in the Studio Drive folder, or explicitly approve a genuinely free model-creation route when one is available. Do not use paid credits or paid subscriptions.
 - Canonical production bible: https://docs.google.com/document/d/15fDyEf2cXSDAlQ1TIfrHLJIPzcTYndPuMhOyRO60s1g/edit
+
+
+## Fun EP01 runtime confirmation — 2027-01-01 19:31 UTC
+- Canonical Fun Production Bible v0.1 gives the EP01 pilot screenplay a target runtime of 6:05 and the series target of 5–7 minutes.
+- The available file labelled ANGELI_BIJA_AIZNEMTI_EP01_FULL_2MIN.mp4 is only 2:00.12. The EP02 canon-aligned script is currently 5:30 to match the production bible, not the shorter available MP4.
+- Owner must confirm whether the 2-minute EP01 file is an abridged public cut or the actual final series runtime before the EP02 runtime is locked. Do not silently change the production-bible target or assume the short file is a full 6-minute episode.
