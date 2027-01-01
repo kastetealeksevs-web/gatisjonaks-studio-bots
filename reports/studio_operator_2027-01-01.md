@@ -169,3 +169,8 @@ The production bible's EP01 cliffhanger has Lucis requesting two personal assist
 - The private Drive MP4 (2:00.12, 1280x720, 24fps, H.264 High, AAC stereo 48kHz) full-decodes successfully. It is not publication evidence.
 - To comply with the no-unverified-publication rule, queue item fun-angel-ep01 was changed from published to script_ready, publication_status=UNVERIFIED, and a canon-derived EP01 brief was added. Existing MP4 remains a private draft reference.
 - Owner action: if EP01 was posted on Instagram/TikTok or another channel, provide the public URL and platform; only then restore published status. Queue now 19 items: 7 published, 10 script_ready, 2 idea.
+
+
+## Mechanic run log visibility — 2027-01-01 19:40 UTC
+- Replacement run 53186883421 remains in the Blender render step after dependency installation succeeded. A read-only attempt to fetch its live job log returned `404 BlobNotFound` at 19:40:25 UTC; GitHub has not exposed the log blob while the job is still running.
+- No retry, cancellation or duplicate render was started. Next action is to poll the same run and fetch logs/artifacts only after it reaches a terminal state.
