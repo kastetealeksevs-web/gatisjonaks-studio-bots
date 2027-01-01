@@ -80,3 +80,12 @@ The original four drafts remain in Drive unchanged. Review the revised versions'
 - Owner must confirm that the 2027-01-02 release is still intended, whether the earlier Instagram use was only a snippet, where the actual original master is stored, who owns/controls its rights, and the exact distributor/release destination and metadata.
 - Do not publish the full song or claim release readiness until these facts are confirmed. Keep the four teaser drafts private; LV1/EN/RU require visual revision, LV2 awaits full playback and owner approval.
 - Source launch package: https://docs.google.com/document/d/1BjelZ3hvLrvBfAPDqIjww3b6QQP_-FggW99jyYKDIzc/edit
+
+
+## 10. Supply canonical Eņģeļi bija aizņemti model sheets or approve an authorised free route
+
+- The canonical Fun Production Bible defines Rūdis, Buksis and Lucis and locks their silhouettes, wardrobe, proportions and voices.
+- The EP01 full MP4 is available as a visual reference, but no source model sheets, turnarounds or 3D model assets were found in the repository. The production bible itself says character concept art/turnarounds are blocked until image generation is available.
+- The first EP02 draft was off-canon and has been replaced with a canon-aligned continuation. Do not render using invented substitute characters.
+- Owner can provide existing source model sheets/3D assets in the Studio Drive folder, or explicitly approve a genuinely free model-creation route when one is available. Do not use paid credits or paid subscriptions.
+- Canonical production bible: https://docs.google.com/document/d/15fDyEf2cXSDAlQ1TIfrHLJIPzcTYndPuMhOyRO60s1g/edit
