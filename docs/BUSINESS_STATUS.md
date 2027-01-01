@@ -919,3 +919,11 @@ STATUS CORRECTION — 2026-12-31 20:14 UTC
 - Added queue item music-svoij-putj-short-2027-01-01 with status published and direct URL https://www.youtube.com/shorts/5uJ71VuzgTo. No new post was created by this run.
 - Queue now: 19 items total — 8 published, 9 script_ready, 2 idea.
 - This Short promotes an existing track; it is not counted as a fourth original song.
+
+
+## Fun EP01 publication evidence check — 2027-01-01 19:36 UTC
+- The public Gatisjonaks Fun YouTube channel currently lists 4 videos and 6 Shorts, all unrelated Russian New Year/short-form titles; no Eņģeļi bija aizņemti EP01 is listed.
+- Public search for the exact EP01 title on YouTube/Instagram returned no results; TikTok profile extraction is unsupported by the metadata tool and the web index blocks TikTok. This does not prove the episode was never posted elsewhere, but no public URL was verified.
+- The private Drive MP4 (2:00.12, 1280x720, 24fps, H.264 High, AAC stereo 48kHz) full-decodes successfully. It is not publication evidence.
+- To comply with the no-unverified-publication rule, queue item fun-angel-ep01 was changed from published to script_ready, publication_status=UNVERIFIED, and a canon-derived EP01 brief was added. Existing MP4 remains a private draft reference.
+- Owner action: if EP01 was posted on Instagram/TikTok or another channel, provide the public URL and platform; only then restore published status. Queue now 19 items: 7 published, 10 script_ready, 2 idea.
