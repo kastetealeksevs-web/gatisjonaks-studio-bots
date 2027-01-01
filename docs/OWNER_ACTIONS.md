@@ -70,3 +70,13 @@ The original four drafts remain in Drive unchanged. Review the revised versions'
 - All four: 15.00s, 720x1280, H.264 High, 30fps, AAC stereo 48kHz. PCM extraction confirmed audio stream; peaks ranged -6.3 to -6.7 dB and RMS -22.2 to -22.9 dB.
 - No files were overwritten or published. Keep full song embargoed until 2027-01-02 18:00 Ireland time.
 - Detailed report: [studio_operator_2027-01-01.md](../reports/studio_operator_2027-01-01.md)
+
+
+## 9. Confirm RISE ABOVE release identity, master and rights before 2027-01-02
+
+- The current BUSINESS_EXECUTION_PLAN schedules RISE ABOVE for 2027-01-02 at 18:00 Ireland time and embargoes the full song until then.
+- The connected Drive Music launch package dated 2026-12-26 says: “RISE ABOVE” is already used on Instagram and should not be reposted; it names “Still Standing” as the next release concept. This conflicts with the current RISE ABOVE release plan unless the earlier Instagram use was only a teaser/snippet.
+- Read-only Drive search found only RISE ABOVE MP4 teaser/Reel files; no audio/mpeg or audio/wav master and no named RISE ABOVE rights document was found.
+- Owner must confirm that the 2027-01-02 release is still intended, whether the earlier Instagram use was only a snippet, where the actual original master is stored, who owns/controls its rights, and the exact distributor/release destination and metadata.
+- Do not publish the full song or claim release readiness until these facts are confirmed. Keep the four teaser drafts private; LV1/EN/RU require visual revision, LV2 awaits full playback and owner approval.
+- Source launch package: https://docs.google.com/document/d/1BjelZ3hvLrvBfAPDqIjww3b6QQP_-FggW99jyYKDIzc/edit
