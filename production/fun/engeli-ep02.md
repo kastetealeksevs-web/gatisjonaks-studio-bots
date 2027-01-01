@@ -2,6 +2,7 @@
 
 **Status:** canonical Latvian screenplay draft, aligned to the 27 Dec 2026 Production Bible. Not rendered, not QA-approved, not published.  
 **Target runtime:** 5:50–6:10.  
+**Master format:** 16:9 landscape.  
 **Continuity:** begins immediately after EP01 “Nepareizais pasūtījums” cliffhanger.  
 **Cast:** Rūdis, Buksis, Lucis, barista, two café customers, system voice. No replacement characters or redesigns.
 
@@ -183,3 +184,24 @@ Rūdis and Buksis have fallen through the portal and become Lucis's requested pe
 - A 30-second EP01 clip and a 2-minute EP01 file exist in Drive, but they do not prove that the EP02 models are available as reusable assets.
 - No approved Music master has yet been confirmed for this episode.
 - Full render and publication remain blocked until model continuity and audio permissions are verified.
+
+
+## Scene plan
+
+The 24-shot sequence follows seven continuous scenes: portal arrival; first instructions; Rūdis reorganises the queue; Lucis demonstrates the four-step order method; delivery confusion; the first successful shift; a new celestial dispatch alert. Runtime target 5:50–6:10.
+
+## Visual direction
+
+Premium stylised 3D animation with expressive, readable character acting, consistent silhouettes and motivated camera movement. Use warm café lighting, restrained celestial portal glow, clean staging, tactile props and no still-image slideshow. Preserve the canonical EP01 models, clothing, proportions and voice identities.
+
+## Caption draft
+
+Lucis dabūja divus palīgus. Kafejnīca to vēl nezina. 😈 #GatisjonaksFun #EņģeļiBijaAizņemti
+
+## Publication gate
+
+- Full 5:50–6:10 16:9 master exists and plays end to end.
+- Rūdis, Buksis and Lucis match the approved EP01 models and voices in every shot.
+- Dialogue, lip-sync, sound, text and scene continuity pass full QA.
+- Any music is an approved original Music master; otherwise omit it.
+- Gatis approves the exact platform, channel, caption and publication before release.
